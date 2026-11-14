@@ -654,6 +654,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 ───────────────────────────────────────────── */
 .footer {
   flex-shrink: 0;
+  margin-top: auto;
   border-top: 1px solid var(--line);
   padding: 6px 20px;
   display: flex;

@@ -23,18 +23,17 @@ export function AppShell({ dark, mobileOpen, setMobileOpen, sidebar, header, chi
         <main className="main-area">
           {header}
           {children}
+          <footer className="footer">
+            <div className="footer-row">
+              <img src={wordmarkSrc} alt="My Daily Walk With God" className="footer-wordmark" />
+              <span className="footer-sep">·</span>
+              <span className="footer-tagline">Read His Word · Sing His Praise · Pray Without Ceasing · Grow Every Day</span>
+              <span className="footer-sep">·</span>
+              <span className="footer-credit">Built by <a href="https://tech.ellines.co.ke" target="_blank" rel="noopener noreferrer">Ellines Tech</a></span>
+            </div>
+          </footer>
         </main>
       </div>
-
-      <footer className="footer">
-        <div className="footer-row">
-          <img src={wordmarkSrc} alt="My Daily Walk With God" className="footer-wordmark" />
-          <span className="footer-sep">·</span>
-          <span className="footer-tagline">Read His Word · Sing His Praise · Pray Without Ceasing · Grow Every Day</span>
-          <span className="footer-sep">·</span>
-          <span className="footer-credit">Built by <a href="https://tech.ellines.co.ke" target="_blank" rel="noopener noreferrer">Ellines Tech</a></span>
-        </div>
-      </footer>
     </div>
   )
 }
