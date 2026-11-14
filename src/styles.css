@@ -185,7 +185,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 0 var(--space-2) var(--space-6);
 }
 .brand-wordmark {
-  width: 160px;
+  width: 128px;
   object-fit: contain;
   opacity: .92;
 }
@@ -217,7 +217,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .profile-chip small { color: var(--muted); margin-top: 2px; }
 
 /* Nav */
-.nav-list { display: flex; flex-direction: column; gap: 18px; }
+.nav-list { display: flex; flex-direction: column; gap: 18px; overflow-y: auto; flex: 1; }
 .nav-heading, .eyebrow {
   font-size: 9px;
   letter-spacing: 1.7px;
