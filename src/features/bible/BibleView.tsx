@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, Bookmark, BookOpen, Check, Search, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, Bookmark, BookOpen, Check, ChevronLeft, ChevronRight, Search, ShieldCheck } from 'lucide-react'
 import { books, sampleVerses } from '../../content'
 import type { BookmarkItem } from '../../types'
+import { AudioPlayer } from '../../components/bible/AudioPlayer'
 
 interface Props {
   t: Record<string, string>
@@ -17,6 +18,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   const [selectedBook, setSelectedBook] = useState<string | null>(initialBook)
   const [selectedChapter, setSelectedChapter] = useState<number | null>(initialChapter)
   const [highlight, setHighlight] = useState(false)
+  const [activeVerseIndex, setActiveVerseIndex] = useState<number | null>(null)
   const [chapterNote, setChapterNote] = useState(() => {
     if (initialBook && initialChapter) {
       return localStorage.getItem(`daily-walk-notes-${initialBook}-${initialChapter}`) ?? ''
@@ -56,12 +58,14 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   const handleSelectBook = (name: string) => {
     setSelectedBook(name)
     setSelectedChapter(null)
+    setActiveVerseIndex(null)
     setChapterNote('')
     setChapterNoteSaved(false)
   }
 
   const handleSelectChapter = (ch: number) => {
     setSelectedChapter(ch)
+    setActiveVerseIndex(null)
     if (selectedBook) {
       const key = `daily-walk-notes-${selectedBook}-${ch}`
       setChapterNote(localStorage.getItem(key) ?? '')
@@ -126,6 +130,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
       {/* Reading frame */}
       {selectedBook && selectedChapter && (() => {
         const verses = getVerses()
+        const bookData = books.find(b => b.name === selectedBook)!
         return (
           <>
             <button className="back-button" onClick={() => setSelectedChapter(null)}>
@@ -137,11 +142,19 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
               <p className="notice" style={{ marginTop: 10 }}>
                 <ShieldCheck size={16} /> {t.noteOnContent}
               </p>
+              <AudioPlayer
+                verses={verses}
+                bookTitle={`${selectedBook} Chapter ${selectedChapter}`}
+                onVerseChange={setActiveVerseIndex}
+              />
               {verses.length > 0 ? (
                 <div className={`verse-sample ${highlight ? 'highlighted' : ''}`}>
                   <p className="eyebrow" style={{ marginTop: 16 }}>{t.sampleVerses}</p>
                   {verses.map(v => (
-                    <p key={v.verse} className="verse-line">
+                    <p
+                      key={v.verse}
+                      className={`verse-line${activeVerseIndex !== null && verses.indexOf(v) === activeVerseIndex ? ' verse-reading' : ''}`}
+                    >
                       <span className="verse-num">{v.verse}</span> {v.text}
                     </p>
                   ))}
@@ -149,6 +162,22 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
               ) : (
                 <p className="subtext" style={{ marginTop: 16 }}>No sample verses available for this chapter. Full text will load when the content pack is installed.</p>
               )}
+              <div className="chapter-nav-row">
+                <button
+                  className="chapter-nav-btn"
+                  disabled={selectedChapter === 1}
+                  onClick={() => handleSelectChapter(selectedChapter - 1)}
+                >
+                  <ChevronLeft size={16} /> Previous Chapter
+                </button>
+                <button
+                  className="chapter-nav-btn"
+                  disabled={selectedChapter === bookData.chapters}
+                  onClick={() => handleSelectChapter(selectedChapter + 1)}
+                >
+                  Next Chapter <ChevronRight size={16} />
+                </button>
+              </div>
               <div className="reading-actions">
                 <button className="secondary-button" onClick={addBookmark}>
                   <Bookmark size={14} /> {t.bookmark}
