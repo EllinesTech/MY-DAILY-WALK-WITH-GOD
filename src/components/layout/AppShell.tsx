@@ -13,21 +13,24 @@ interface Props {
 export function AppShell({ dark, mobileOpen, setMobileOpen, sidebar, header, children }: Props) {
   return (
     <div className={dark ? 'app-shell dark' : 'app-shell light'}>
-      {sidebar}
+      <div className="app-body">
+        {sidebar}
 
-      {mobileOpen && (
-        <button className="scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation" />
-      )}
+        {mobileOpen && (
+          <button className="scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation" />
+        )}
 
-      <main className="main-area">
-        {header}
-        {children}
-        <footer className="footer">
-          <img src={wordmarkSrc} alt="My Daily Walk With God" className="footer-wordmark" />
-          <span className="footer-tagline">Read His Word · Sing His Praise · Pray Without Ceasing · Grow Every Day</span>
-          <span className="footer-credit">Built by <a href="https://tech.ellines.co.ke" target="_blank" rel="noopener noreferrer">Ellines Tech</a></span>
-        </footer>
-      </main>
+        <main className="main-area">
+          {header}
+          {children}
+        </main>
+      </div>
+
+      <footer className="footer">
+        <img src={wordmarkSrc} alt="My Daily Walk With God" className="footer-wordmark" />
+        <span className="footer-tagline">Read His Word · Sing His Praise · Pray Without Ceasing · Grow Every Day</span>
+        <span className="footer-credit">Built by <a href="https://tech.ellines.co.ke" target="_blank" rel="noopener noreferrer">Ellines Tech</a></span>
+      </footer>
     </div>
   )
 }
