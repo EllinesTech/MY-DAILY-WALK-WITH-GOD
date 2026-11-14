@@ -277,7 +277,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   gap: 11px;
   padding: 0 10px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   text-align: left;
   position: relative;
   transition: background var(--transition-fast), color var(--transition-fast);
@@ -442,7 +442,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 8px 0;
 }
 .welcome-row h1 em { color: var(--gold); font-weight: 500; font-style: italic; }
-.subtext { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 7px 0 0; }
+.subtext { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 7px 0 0; }
 
 /* Welcome badge: emblem in a glowing ring */
 .welcome-badge {
@@ -486,12 +486,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   text-transform: uppercase;
 }
 .hero-content h2 {
-  font: 500 clamp(23px,3vw,33px)/1.2 'Playfair Display', serif;
+  font: 500 clamp(20px,2.5vw,28px)/1.2 'Playfair Display', serif;
   margin: 17px 0 7px;
   max-width: 440px;
 }
 .hero-ref { font-size: 11px; color: var(--gold); margin: 0 0 13px; }
-.hero-copy { font-size: 12px; line-height: 1.7; color: var(--color-text-secondary); max-width: 390px; }
+.hero-copy { font-size: 13px; line-height: 1.7; color: var(--color-text-secondary); max-width: 390px; }
 .primary-button {
   display: inline-flex;
   align-items: center;
@@ -546,7 +546,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items: flex-end;
   margin: 36px 0 14px;
 }
-.section-title h2 { font: 500 22px 'Playfair Display'; margin: 0; }
+.section-title h2 { font: 500 20px 'Playfair Display'; margin: 0; }
 .muted { color: var(--muted); font-size: 10px; }
 
 /* Quick grid */
@@ -788,7 +788,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Editor panels */
 .editor-panel { margin-top: var(--space-5); }
-.editor-panel label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+.editor-panel label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
 .editor-panel textarea {
   display: block;
   width: 100%;
@@ -798,7 +798,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: var(--radius-md);
   padding: 13px;
   color: var(--text);
-  font: 12px/1.7 'DM Sans';
+  font: 14px/1.7 'DM Sans';
   outline: none;
   transition: border-color var(--transition-fast);
 }
@@ -823,8 +823,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .settings-list > div:last-child { border: 0; }
 .settings-list b, .settings-list small { display: block; }
-.settings-list b { font-size: 12px; }
-.settings-list small { font-size: 10px; color: var(--muted); margin-top: 4px; }
+.settings-list b { font-size: 13px; }
+.settings-list small { font-size: 11px; color: var(--muted); margin-top: 4px; }
 .settings-list svg { color: var(--gold); }
 .secondary-button {
   background: var(--panel2);
@@ -845,10 +845,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 ───────────────────────────────────────────── */
 @media (max-width: 900px) {
   .sidebar { width: 220px; }
-  .quick-grid { grid-template-columns: repeat(2,1fr); }
-  .book-grid { grid-template-columns: repeat(3,1fr); }
   .hero-content { max-width: 68%; }
-  .feature-grid { grid-template-columns: repeat(2,1fr); }
 }
 
 /* ─────────────────────────────────────────────
@@ -877,22 +874,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .offline         { display: none; }
 
   /* Pages */
-  .page { padding: 28px 16px 48px; }
-  .welcome-row h1, h1 { font-size: 30px; }
+  .page { padding: 24px 16px 48px; }
+  .welcome-row h1, h1 { font-size: 24px; }
   .welcome-badge { width: 54px; height: 54px; }
   .welcome-badge-emblem { width: 34px; height: 34px; }
   .hero-card { min-height: 300px; }
   .hero-content { padding: 24px 20px; max-width: 100%; }
   .hero-art { width: 60%; opacity: .4; }
   .hero-copy { max-width: 270px; }
-  .quick-grid { gap: var(--space-2); }
+  .quick-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
   .quick-card { padding: 13px; min-height: 136px; }
   .bottom-grid { grid-template-columns: 1fr; }
-  .book-grid { grid-template-columns: repeat(2,1fr); }
+  .book-grid { grid-template-columns: repeat(2, 1fr); }
   .feature-grid { grid-template-columns: 1fr; }
   .section-title .muted { display: none; }
   .reading-panel { padding: 20px; }
-  .scripture { font-size: 19px; }
+  .scripture { font-size: 17px; }
 
   /* Footer stacks */
   .footer { gap: var(--space-2); padding: 18px 16px; }
@@ -900,7 +897,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   /* Situations grid on mobile */
   .situations-grid { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
-  .situation-card { padding: 12px; font-size: var(--font-size-xs); }
   .situation-detail { padding: 0; }
   .detail-section { padding: 14px; }
   .scripture-text { font-size: var(--font-size-base); }
@@ -961,7 +957,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.8rem;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text);
   transition: border-color var(--transition-fast), transform var(--transition-fast);
@@ -1185,7 +1181,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   letter-spacing: 0.8px;
 }
 .journal-entry-text {
-  font-size: 0.85rem;
+  font-size: 14px;
   line-height: 1.75;
   color: var(--muted);
   margin: 0;
@@ -1225,7 +1221,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text);
 }
@@ -1242,7 +1238,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin-top: 4px;
 }
 .bookmark-note p {
-  font-size: 0.8rem;
+  font-size: 13px;
   color: var(--muted);
   margin: 5px 0 0;
   line-height: 1.65;
@@ -1299,6 +1295,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
    Responsive — 900px additions
 ───────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .situations-grid { grid-template-columns: repeat(2, 1fr); }
   .chapter-grid { grid-template-columns: repeat(8, 1fr); }
 }
