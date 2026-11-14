@@ -1409,11 +1409,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Highlighted verse during audio playback */
 .verse-reading {
-  border-left: 3px solid var(--gold);
+  background: rgba(255, 215, 0, 0.3);
+  border-left: 3px solid gold;
   padding-left: 10px;
   margin-left: -13px;
-  background: rgba(201, 168, 76, 0.07);
-  border-radius: 0 4px 4px 0;
+  border-radius: 2px;
   transition: background 0.3s ease;
 }
 

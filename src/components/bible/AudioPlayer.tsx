@@ -56,7 +56,8 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
   const [speed, setSpeed] = useState<Speed>(1)
   const [gender, setGender] = useState<Gender>('female')
   // voices state is only used for rendering; callbacks read voicesRef
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
+  // voicesReady: true once voice loading has been attempted (or timed out)
+  const [voicesReady, setVoicesReady] = useState(false)
 
   // Refs mirror state so callbacks always see the latest values without stale closures
   const playingRef = useRef(false)
@@ -68,21 +69,60 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
   // cancelledRef prevents the onend callback from advancing after a stop/pause
   const cancelledRef = useRef(false)
 
-  // Load voices — getVoices() is empty on first call in Chrome; use onvoiceschanged
+  // Load voices — getVoices() is empty on first call in Chrome; use onvoiceschanged.
+  // Firefox/Safari load voices synchronously so voiceschanged never fires — poll as fallback.
   useEffect(() => {
-    if (!hasSpeech) return
+    if (!hasSpeech) {
+      setVoicesReady(true)
+      return
+    }
+
+    let pollInterval: ReturnType<typeof setInterval> | null = null
+    let timeoutHandle: ReturnType<typeof setTimeout> | null = null
+    let settled = false
+
+    const settle = (v: SpeechSynthesisVoice[]) => {
+      if (settled) return
+      settled = true
+      if (pollInterval !== null) { clearInterval(pollInterval); pollInterval = null }
+      if (timeoutHandle !== null) { clearTimeout(timeoutHandle); timeoutHandle = null }
+      voicesRef.current = v
+      setVoicesReady(true)
+      console.log('[AudioPlayer] Voices settled:', v.length, 'voices. English voices:',
+        v.filter(x => x.lang.startsWith('en')).map(x => `${x.name} (${x.lang})`))
+    }
+
     const load = () => {
       const v = window.speechSynthesis.getVoices()
-      if (v.length > 0) {
-        voicesRef.current = v   // always update ref immediately
-        setVoices(v)            // also update state so gender pickers re-render if needed
-        console.log('[AudioPlayer] Voices loaded:', v.length, 'voices. English voices:',
-          v.filter(x => x.lang.startsWith('en')).map(x => `${x.name} (${x.lang})`))
-      }
+      if (v.length > 0) settle(v)
     }
+
+    // Attempt immediate load (works in Firefox/Safari where voices are synchronous)
     load()
+
+    // voiceschanged event (Chrome / Edge)
     window.speechSynthesis.addEventListener('voiceschanged', load)
-    return () => window.speechSynthesis.removeEventListener('voiceschanged', load)
+
+    // Polling fallback: check every 200ms in case voiceschanged never fires
+    if (!settled) {
+      pollInterval = setInterval(load, 200)
+    }
+
+    // Hard timeout: after 3s, mark ready even if no voices loaded (some sandboxed environments)
+    timeoutHandle = setTimeout(() => {
+      if (!settled) {
+        settled = true
+        if (pollInterval !== null) clearInterval(pollInterval)
+        setVoicesReady(true)
+        console.warn('[AudioPlayer] Voice loading timed out after 3s — continuing without loaded voices.')
+      }
+    }, 3000)
+
+    return () => {
+      window.speechSynthesis.removeEventListener('voiceschanged', load)
+      if (pollInterval !== null) clearInterval(pollInterval)
+      if (timeoutHandle !== null) clearTimeout(timeoutHandle)
+    }
   }, [])
 
   // Keep speed/gender refs in sync with state
@@ -257,7 +297,9 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
   const speeds: Speed[] = [0.75, 1, 1.25, 1.5]
 
   const verseCounter =
-    playing && currentVerseIndex !== null
+    !voicesReady
+      ? 'Loading voices…'
+      : playing && currentVerseIndex !== null
       ? `Verse ${currentVerseIndex + 1} of ${verses.length}`
       : currentVerseIndex !== null
       ? `Paused — Verse ${currentVerseIndex + 1}`
@@ -314,7 +356,7 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
       ))}
 
       <span className="ap-verse-counter">
-        {voices.length === 0 ? 'Loading voices…' : verseCounter}
+        {verseCounter}
       </span>
     </div>
   )

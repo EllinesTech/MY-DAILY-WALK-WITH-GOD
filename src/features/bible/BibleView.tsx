@@ -30,6 +30,12 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   const [verses, setVerses] = useState<VerseEntry[]>([])
   const [versesLoading, setVersesLoading] = useState(false)
 
+  // Scroll the highlighted verse into view when activeVerseIndex changes
+  useEffect(() => {
+    if (activeVerseIndex === null) return
+    document.querySelector('.verse-reading')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [activeVerseIndex])
+
   const filteredBooks = useMemo(
     () => books.filter(book => book.name.toLowerCase().includes(query.toLowerCase())),
     [query]
