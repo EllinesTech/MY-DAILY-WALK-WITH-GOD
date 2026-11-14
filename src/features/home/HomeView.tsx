@@ -1,0 +1,91 @@
+import { BookOpen, Bookmark, ChevronRight, Heart, Music2, NotebookPen, Sparkles } from 'lucide-react'
+import emblemSrc from '../../assets/logo-emblem.png'
+import { devotion } from '../../content'
+import { formatDateLocale, todayUTC } from '../../utils/date'
+import type { SectionId } from '../../types'
+
+interface Props {
+  lang: string
+  saved: string[]
+  toggleSaved: (item: string) => void
+  setActive: (id: SectionId) => void
+}
+
+export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
+  const todayLabel = formatDateLocale(todayUTC(), lang).toUpperCase()
+
+  return (
+    <div className="page">
+      <section className="welcome-row">
+        <div>
+          <p className="eyebrow">{todayLabel}</p>
+          <h1>Make room for <em>God</em> today.</h1>
+          <p className="subtext">A little time in His Word can shape your whole day.</p>
+        </div>
+        <div className="welcome-badge">
+          <img src={emblemSrc} alt="" className="welcome-badge-emblem" />
+        </div>
+      </section>
+
+      <section className="hero-card">
+        <div className="hero-content">
+          <span className="gold-label"><Sparkles size={13} /> TODAY'S DEVOTION</span>
+          <h2>{devotion.title}</h2>
+          <p className="hero-ref">{devotion.reference}</p>
+          <p className="hero-copy">Trust God with the things you understand and the things you do not. Let Him guide your next step.</p>
+          <button className="primary-button" onClick={() => setActive('devotion')}>
+            Begin today's devotion <ChevronRight size={16} />
+          </button>
+        </div>
+        <div className="hero-art">
+          <div className="sun-disc" />
+          <div className="hill hill-back" />
+          <div className="hill hill-front" />
+          <div className="cross-art">†</div>
+        </div>
+      </section>
+
+      <div className="section-title">
+        <div><p className="eyebrow">YOUR DAILY RHYTHM</p><h2>Spend time with God</h2></div>
+        <span className="muted">One step at a time</span>
+      </div>
+
+      <section className="quick-grid">
+        <button className="quick-card" onClick={() => setActive('bible')}>
+          <div className="quick-icon amber"><BookOpen size={20} /></div>
+          <b>Read the Bible</b><span>Explore Scripture in simple English</span><ChevronRight size={16} />
+        </button>
+        <button className="quick-card" onClick={() => setActive('prayers')}>
+          <div className="quick-icon rose"><Heart size={20} /></div>
+          <b>Prayer centre</b><span>Talk with God, honestly and freely</span><ChevronRight size={16} />
+        </button>
+        <button className="quick-card" onClick={() => setActive('hymns')}>
+          <div className="quick-icon blue"><Music2 size={20} /></div>
+          <b>Hymns & worship</b><span>Give thanks through song</span><ChevronRight size={16} />
+        </button>
+        <button className="quick-card" onClick={() => setActive('journal')}>
+          <div className="quick-icon green"><NotebookPen size={20} /></div>
+          <b>My journal</b><span>Keep notes from your walk</span><ChevronRight size={16} />
+        </button>
+      </section>
+
+      <section className="bottom-grid">
+        <div className="panel verse-panel">
+          <div className="panel-head"><span className="eyebrow">WORD TO CARRY</span><Bookmark size={17} /></div>
+          <h3>"Trust in the Lord with all your heart."</h3>
+          <p>Proverbs 3:5</p>
+          <button className="text-button" onClick={() => toggleSaved('Proverbs 3:5')}>
+            {saved.includes('Proverbs 3:5') ? 'Saved to bookmarks ✓' : 'Save this verse'} <ChevronRight size={14} />
+          </button>
+        </div>
+        <div className="panel progress-panel">
+          <div className="panel-head"><span className="eyebrow">YOUR JOURNEY</span><span className="muted">A gentle beginning</span></div>
+          <div className="progress-number">01 <small>/ 365</small></div>
+          <p>Every day is a new opportunity to grow closer to God.</p>
+          <div className="progress-track"><span /></div>
+          <small className="muted">Day one of your 2026 walk</small>
+        </div>
+      </section>
+    </div>
+  )
+}
