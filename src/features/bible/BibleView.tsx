@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
-import { ArrowLeft, Bookmark, BookOpen, Check, ChevronLeft, ChevronRight, Search, ShieldCheck } from 'lucide-react'
-import { books, sampleVerses } from '../../content'
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowLeft, Bookmark, BookOpen, Check, ChevronLeft, ChevronRight, Search } from 'lucide-react'
+import { books } from '../../content'
 import type { BookmarkItem } from '../../types'
 import { AudioPlayer } from '../../components/bible/AudioPlayer'
+import { getChapterVerses, type VerseEntry } from '../../data/bible'
 
 interface Props {
   t: Record<string, string>
@@ -26,17 +27,31 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     return ''
   })
   const [chapterNoteSaved, setChapterNoteSaved] = useState(false)
+  const [verses, setVerses] = useState<VerseEntry[]>([])
+  const [versesLoading, setVersesLoading] = useState(false)
 
   const filteredBooks = useMemo(
     () => books.filter(book => book.name.toLowerCase().includes(query.toLowerCase())),
     [query]
   )
 
-  const getVerses = () => {
-    if (!selectedBook || !selectedChapter) return []
-    const key = `${selectedBook}-${selectedChapter}`
-    return sampleVerses[key] ?? []
-  }
+  // Load verses whenever book or chapter changes
+  useEffect(() => {
+    if (!selectedBook || !selectedChapter) {
+      setVerses([])
+      return
+    }
+    let cancelled = false
+    setVersesLoading(true)
+    setVerses([])
+    getChapterVerses(selectedBook, selectedChapter).then(result => {
+      if (!cancelled) {
+        setVerses(result)
+        setVersesLoading(false)
+      }
+    })
+    return () => { cancelled = true }
+  }, [selectedBook, selectedChapter])
 
   const addBookmark = () => {
     if (!selectedBook || !selectedChapter) return
@@ -102,7 +117,6 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
               </div>
             )
           })}
-          <p className="notice"><ShieldCheck size={16} /> Scripture text is not bundled yet. We will use a verified, legally distributable translation and clearly label every edition.</p>
         </>
       )}
 
@@ -129,7 +143,6 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
 
       {/* Reading frame */}
       {selectedBook && selectedChapter && (() => {
-        const verses = getVerses()
         const bookData = books.find(b => b.name === selectedBook)!
         return (
           <>
@@ -139,9 +152,6 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
             <div className="panel reading-panel reading-frame">
               <span className="gold-label">{t.scripture}</span>
               <h2 className="reading-book-title">{selectedBook} {t.chapterList} {selectedChapter}</h2>
-              <p className="notice" style={{ marginTop: 10 }}>
-                <ShieldCheck size={16} /> {t.noteOnContent}
-              </p>
               <AudioPlayer
                 verses={verses}
                 bookTitle={`${selectedBook} Chapter ${selectedChapter}`}
@@ -163,7 +173,9 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                   Next Chapter <ChevronRight size={16} />
                 </button>
               </div>
-              {verses.length > 0 ? (
+              {versesLoading ? (
+                <p className="subtext" style={{ marginTop: 16 }}>Loading…</p>
+              ) : verses.length > 0 ? (
                 <div className={`verse-sample ${highlight ? 'highlighted' : ''}`}>
                   <p className="eyebrow" style={{ marginTop: 16 }}>{t.sampleVerses}</p>
                   {verses.map((v, i) => (
@@ -176,7 +188,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                   ))}
                 </div>
               ) : (
-                <p className="subtext" style={{ marginTop: 16 }}>No sample verses available for this chapter. Full text will load when the content pack is installed.</p>
+                <p className="subtext" style={{ marginTop: 16 }}>No verses found for this chapter.</p>
               )}
               <div className="reading-actions">
                 <button className="secondary-button" onClick={addBookmark}>
