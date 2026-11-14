@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { formatDateLocale, todayUTC } from './utils/date'
 import {
   BookOpen, CalendarDays, ChevronRight, CircleHelp, Heart, Home, Library,
   ListChecks, Menu, Moon, Music2, Search, Settings, ShieldCheck, Sparkles, Sun,
@@ -35,9 +36,8 @@ function formatDate(iso: string) {
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })
 }
 
-function todayLabel() {
-  const d = new Date()
-  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })
+function todayLabel(lang: string) {
+  return formatDateLocale(todayUTC(), lang)
 }
 
 function getLang(): Lang {
@@ -434,7 +434,7 @@ function App() {
           <div className="page">
             <section className="welcome-row">
               <div>
-                <p className="eyebrow">SATURDAY · 14 NOVEMBER 2026</p>
+                <p className="eyebrow">{todayLabel(lang).toUpperCase()}</p>
                 <h1>Make room for <em>God</em> today.</h1>
                 <p className="subtext">A little time in His Word can shape your whole day.</p>
               </div>
@@ -507,7 +507,7 @@ function App() {
 
         {active === 'devotion' && (
           <div className="page narrow">
-            <p className="eyebrow">{devotion.dateLabel} · 14 NOVEMBER 2026</p>
+            <p className="eyebrow">{devotion.dateLabel} · {todayLabel(lang).toUpperCase()}</p>
             <h1>{devotion.title}</h1>
             <div className="panel reading-panel">
               <span className="gold-label">READ · {devotion.reference}</span>
@@ -522,8 +522,8 @@ function App() {
                 <CalendarDays size={14} />
                 <span>{devotion.editionLabel} · {devotion.edition}</span>
               </div>
-              <button className="primary-button" onClick={() => toggleSaved('Daily devotion · 14 Nov 2026')}>
-                {saved.includes('Daily devotion · 14 Nov 2026') ? 'Devotion saved ✓' : 'Save this devotion'} <Bookmark size={15} />
+              <button className="primary-button" onClick={() => toggleSaved(`Daily devotion · ${todayLabel(lang)}`)}>
+                {saved.includes(`Daily devotion · ${todayLabel(lang)}`) ? 'Devotion saved ✓' : 'Save this devotion'} <Bookmark size={15} />
               </button>
             </div>
           </div>
@@ -715,7 +715,7 @@ function App() {
             <h1>My spiritual journal</h1>
             <p className="subtext">Capture what you are learning, what you are thankful for, and what you want to pray about.</p>
             <div className="panel editor-panel">
-              <div className="journal-date-header">{todayLabel()}</div>
+              <div className="journal-date-header">{todayLabel(lang)}</div>
               <label htmlFor="journal">{t.todayEntry}</label>
               <textarea id="journal" value={journal} onChange={e => setJournal(e.target.value)} placeholder={t.journalPlaceholder} rows={8} />
               <button className="primary-button" onClick={saveJournalEntry}>{t.saveEntry} <Check size={15} /></button>
