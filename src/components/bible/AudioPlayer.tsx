@@ -47,26 +47,38 @@ function pickVoice(voices: SpeechSynthesisVoice[], gender: Gender): SpeechSynthe
   )
 }
 
+// Quick guard — SSR or unusual browser environments may not have speechSynthesis
+const hasSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window
+
 export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: AudioPlayerProps) {
   const [playing, setPlaying] = useState(false)
   const [currentVerseIndex, setCurrentVerseIndex] = useState<number | null>(null)
   const [speed, setSpeed] = useState<Speed>(1)
   const [gender, setGender] = useState<Gender>('female')
+  // voices state is only used for rendering; callbacks read voicesRef
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
 
-  // Refs mirror state so callbacks always see the latest values
+  // Refs mirror state so callbacks always see the latest values without stale closures
   const playingRef = useRef(false)
   const currentIndexRef = useRef<number | null>(null)
   const speedRef = useRef<Speed>(1)
   const genderRef = useRef<Gender>('female')
+  // voicesRef is the key fix: speakVerse reads from here, never from the voices state closure
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([])
   // cancelledRef prevents the onend callback from advancing after a stop/pause
   const cancelledRef = useRef(false)
 
   // Load voices — getVoices() is empty on first call in Chrome; use onvoiceschanged
   useEffect(() => {
+    if (!hasSpeech) return
     const load = () => {
       const v = window.speechSynthesis.getVoices()
-      if (v.length > 0) setVoices(v)
+      if (v.length > 0) {
+        voicesRef.current = v   // always update ref immediately
+        setVoices(v)            // also update state so gender pickers re-render if needed
+        console.log('[AudioPlayer] Voices loaded:', v.length, 'voices. English voices:',
+          v.filter(x => x.lang.startsWith('en')).map(x => `${x.name} (${x.lang})`))
+      }
     }
     load()
     window.speechSynthesis.addEventListener('voiceschanged', load)
@@ -83,26 +95,49 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
    */
   const cancelSpeech = () => {
     cancelledRef.current = true
-    window.speechSynthesis.cancel()
+    if (hasSpeech) window.speechSynthesis.cancel()
   }
 
   /**
    * Speak a single verse text and call onEnd when it finishes.
-   * Uses Web Speech API only — no external dependency required.
-   * If voices haven't loaded yet, voice is left null so the browser uses its default.
+   * Reads voice list from voicesRef (not the voices state closure) so the
+   * callback chain always sees the most recent loaded voices even after re-renders.
+   *
+   * Smoke-test from browser console:
+   *   window.speechSynthesis.speak(new SpeechSynthesisUtterance('Hello, this is a test'))
    */
   const speakVerse = (text: string, onEnd: () => void) => {
+    if (!hasSpeech) {
+      console.warn('[AudioPlayer] speechSynthesis not available in this environment')
+      onEnd()
+      return
+    }
+
     const utter = new SpeechSynthesisUtterance(text)
     utter.rate = speedRef.current
 
-    // Only set voice when we actually have voices loaded; null means browser default
-    if (voices.length > 0) {
-      const picked = pickVoice(voices, genderRef.current)
-      utter.voice = picked  // null is fine — browser will use default
-    }
+    // Read from ref — never from the state closure — so we always get the latest voices
+    const currentVoices = voicesRef.current
+    const picked = currentVoices.length > 0 ? pickVoice(currentVoices, genderRef.current) : null
 
-    utter.onend = onEnd
-    utter.onerror = () => {
+    console.log('[AudioPlayer] Speaking verse, length:', text.length,
+      'voice:', picked ? `${picked.name} (${picked.lang})` : 'browser default',
+      'rate:', utter.rate,
+      'gender:', genderRef.current,
+      'voices loaded:', currentVoices.length)
+
+    if (picked) {
+      utter.voice = picked
+    }
+    // When picked is null (voices not yet loaded) we intentionally leave utter.voice
+    // at its default (null) — the browser will use its built-in default voice.
+
+    utter.onend = () => {
+      console.log('[AudioPlayer] Verse finished, advancing')
+      onEnd()
+    }
+    utter.onerror = (e) => {
+      console.error('[AudioPlayer] SpeechSynthesisUtterance error:', e.error, e)
       // On error, still advance so playback doesn't get stuck
       onEnd()
     }
@@ -114,13 +149,31 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
    * Begin sequential playback from startIndex.
    * Must be called synchronously from a click handler to satisfy the
    * browser's user-gesture requirement for speechSynthesis.
+   *
+   * IMPORTANT: playNext is defined as a local closure here, NOT as a component
+   * function. This means React re-renders triggered by setCurrentVerseIndex /
+   * setPlaying do NOT replace the playNext that is wired up in the utter.onend
+   * chain — the chain continues uninterrupted through component re-renders.
+   * Voice selection uses voicesRef (not the voices state) for the same reason.
    */
   const playFromIndex = (startIndex: number) => {
-    if (verses.length === 0) return
+    if (verses.length === 0) {
+      console.warn('[AudioPlayer] playFromIndex called with empty verses array')
+      return
+    }
+    if (!hasSpeech) {
+      console.warn('[AudioPlayer] speechSynthesis not available')
+      return
+    }
+
+    console.log('[AudioPlayer] Starting playback from verse index', startIndex,
+      'total verses:', verses.length)
+
     cancelledRef.current = false
     playingRef.current = true
     setPlaying(true)
 
+    // Local recursive closure — survives component re-renders without being replaced
     const playNext = (index: number) => {
       if (cancelledRef.current || index >= verses.length) {
         playingRef.current = false
@@ -128,11 +181,13 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
         currentIndexRef.current = null
         setCurrentVerseIndex(null)
         onVerseChange?.(null)
+        console.log('[AudioPlayer] Playback complete or cancelled at index', index)
         return
       }
       currentIndexRef.current = index
       setCurrentVerseIndex(index)
       onVerseChange?.(index)
+      console.log('[AudioPlayer] Playing verse index', index, ':', verses[index])
       speakVerse(verses[index].text, () => {
         if (!cancelledRef.current) {
           playNext(index + 1)
@@ -155,8 +210,11 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
     } else {
       // Start from the beginning or resume from the paused verse
       const startFrom = currentVerseIndex ?? 0
+      console.log('[AudioPlayer] Play pressed, starting from verse index', startFrom,
+        'verses available:', verses.length,
+        'speechSynthesis available:', hasSpeech)
       // Cancel any lingering speech first (synchronous, same gesture)
-      window.speechSynthesis.cancel()
+      if (hasSpeech) window.speechSynthesis.cancel()
       playFromIndex(startFrom)
     }
   }
@@ -176,7 +234,7 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
     if (playing) {
       // Restart from current verse at new speed — must stay synchronous (same gesture)
       const resumeFrom = currentIndexRef.current ?? 0
-      window.speechSynthesis.cancel()
+      if (hasSpeech) window.speechSynthesis.cancel()
       cancelledRef.current = false
       playFromIndex(resumeFrom)
     }
@@ -188,7 +246,7 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
     if (playing) {
       // Restart from current verse with new voice — must stay synchronous (same gesture)
       const resumeFrom = currentIndexRef.current ?? 0
-      window.speechSynthesis.cancel()
+      if (hasSpeech) window.speechSynthesis.cancel()
       cancelledRef.current = false
       playFromIndex(resumeFrom)
     }
@@ -255,7 +313,9 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
         </button>
       ))}
 
-      <span className="ap-verse-counter">{verseCounter}</span>
+      <span className="ap-verse-counter">
+        {voices.length === 0 ? 'Loading voices…' : verseCounter}
+      </span>
     </div>
   )
 }
