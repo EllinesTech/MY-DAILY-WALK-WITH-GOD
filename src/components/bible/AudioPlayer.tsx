@@ -1,11 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, Square } from 'lucide-react'
 
-declare const responsiveVoice: {
-  speak: (text: string, voice: string, options: { rate: number; onstart?: () => void; onend?: () => void }) => void
-  cancel: () => void
-}
-
 interface AudioPlayerProps {
   verses: Array<{ verse: number; text: string }>
   bookTitle: string
@@ -15,19 +10,24 @@ interface AudioPlayerProps {
 type Speed = 0.75 | 1 | 1.25 | 1.5
 type Gender = 'female' | 'male'
 
+// Preferred voice name fragments, tried in order
 const FEMALE_PREFS = [
   'Google UK English Female',
   'Samantha',
-  'Zira',
   'Karen',
   'Moira',
   'Fiona',
-  'Google',
+  'Zira',
   'Natural',
   'Neural',
+  'Google',
 ]
-const MALE_PREFS = ['Google UK English Male', 'Daniel', 'Alex']
-const MALE_LAST_RESORT = 'David'
+const MALE_PREFS = [
+  'Google UK English Male',
+  'Daniel',
+  'Alex',
+  'David',
+]
 
 function pickVoice(voices: SpeechSynthesisVoice[], gender: Gender): SpeechSynthesisVoice | null {
   const enVoices = voices.filter(v => v.lang.startsWith('en'))
@@ -38,17 +38,13 @@ function pickVoice(voices: SpeechSynthesisVoice[], gender: Gender): SpeechSynthe
     if (match) return match
   }
 
-  if (gender === 'male') {
-    const david = enVoices.find(v => v.name.includes(MALE_LAST_RESORT))
-    if (david) return david
-  }
-
-  // Fallbacks
-  const enUS = voices.find(v => v.lang === 'en-US')
-  if (enUS) return enUS
-  const enAny = voices.find(v => v.lang.startsWith('en'))
-  if (enAny) return enAny
-  return voices[0] ?? null
+  // Fallback: any en-US, then any English, then first available
+  return (
+    enVoices.find(v => v.lang === 'en-US') ??
+    enVoices[0] ??
+    voices[0] ??
+    null
+  )
 }
 
 export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: AudioPlayerProps) {
@@ -57,71 +53,68 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
   const [speed, setSpeed] = useState<Speed>(1)
   const [gender, setGender] = useState<Gender>('female')
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
-  const [rvReady, setRvReady] = useState(false)
 
+  // Refs mirror state so callbacks always see the latest values
   const playingRef = useRef(false)
   const currentIndexRef = useRef<number | null>(null)
   const speedRef = useRef<Speed>(1)
   const genderRef = useRef<Gender>('female')
+  // cancelledRef prevents the onend callback from advancing after a stop/pause
   const cancelledRef = useRef(false)
 
-  // Load voices
+  // Load voices — getVoices() is empty on first call in Chrome; use onvoiceschanged
   useEffect(() => {
     const load = () => {
       const v = window.speechSynthesis.getVoices()
-      if (v.length) setVoices(v)
+      if (v.length > 0) setVoices(v)
     }
     load()
     window.speechSynthesis.addEventListener('voiceschanged', load)
     return () => window.speechSynthesis.removeEventListener('voiceschanged', load)
   }, [])
 
-  // Load ResponsiveVoice script when online
-  useEffect(() => {
-    if (!navigator.onLine) return
-    if (typeof window !== 'undefined' && (window as unknown as Record<string, unknown>)['responsiveVoice']) {
-      setRvReady(true)
-      return
-    }
-    const s = document.createElement('script')
-    s.src = 'https://code.responsivevoice.org/responsivevoice.js?key=FREE'
-    s.onload = () => {
-      if (typeof (window as unknown as Record<string, unknown>)['responsiveVoice'] !== 'undefined') {
-        setRvReady(true)
-      }
-    }
-    document.head.appendChild(s)
-  }, [])
-
-  // Keep refs in sync
+  // Keep speed/gender refs in sync with state
   useEffect(() => { speedRef.current = speed }, [speed])
   useEffect(() => { genderRef.current = gender }, [gender])
 
+  /**
+   * Cancel any ongoing speech immediately. Marks cancelledRef so the onend
+   * callbacks will not advance to the next verse.
+   */
   const cancelSpeech = () => {
     cancelledRef.current = true
-    if (rvReady && navigator.onLine) {
-      try { responsiveVoice.cancel() } catch { /* ignore */ }
-    }
     window.speechSynthesis.cancel()
   }
 
+  /**
+   * Speak a single verse text and call onEnd when it finishes.
+   * Uses Web Speech API only — no external dependency required.
+   * If voices haven't loaded yet, voice is left null so the browser uses its default.
+   */
   const speakVerse = (text: string, onEnd: () => void) => {
-    const rate = speedRef.current
-    const g = genderRef.current
+    const utter = new SpeechSynthesisUtterance(text)
+    utter.rate = speedRef.current
 
-    if (rvReady && navigator.onLine) {
-      const rvVoice = g === 'female' ? 'UK English Female' : 'UK English Male'
-      responsiveVoice.speak(text, rvVoice, { rate, onend: onEnd })
-    } else {
-      const utter = new SpeechSynthesisUtterance(text)
-      utter.rate = rate
-      const voice = pickVoice(voices, g)
-      if (voice) utter.voice = voice
-      utter.onend = onEnd
-      window.speechSynthesis.speak(utter)
+    // Only set voice when we actually have voices loaded; null means browser default
+    if (voices.length > 0) {
+      const picked = pickVoice(voices, genderRef.current)
+      utter.voice = picked  // null is fine — browser will use default
     }
+
+    utter.onend = onEnd
+    utter.onerror = () => {
+      // On error, still advance so playback doesn't get stuck
+      onEnd()
+    }
+
+    window.speechSynthesis.speak(utter)
   }
 
+  /**
+   * Begin sequential playback from startIndex.
+   * Must be called synchronously from a click handler to satisfy the
+   * browser's user-gesture requirement for speechSynthesis.
+   */
   const playFromIndex = (startIndex: number) => {
     if (verses.length === 0) return
     cancelledRef.current = false
@@ -150,19 +143,20 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
     playNext(startIndex)
   }
 
+  // ── Button handlers ──────────────────────────────────────────────────────
+
   const handlePlayPause = () => {
     if (playing) {
-      // Pause: cancel current speech, keep verse position
-      cancelledRef.current = true
-      if (rvReady && navigator.onLine) {
-        try { responsiveVoice.cancel() } catch { /* ignore */ }
-      }
-      window.speechSynthesis.cancel()
+      // Pause: stop speech but remember the current verse position
+      cancelSpeech()
       playingRef.current = false
       setPlaying(false)
+      // Don't clear currentVerseIndex so Resume knows where to restart
     } else {
-      // Resume or start from beginning
+      // Start from the beginning or resume from the paused verse
       const startFrom = currentVerseIndex ?? 0
+      // Cancel any lingering speech first (synchronous, same gesture)
+      window.speechSynthesis.cancel()
       playFromIndex(startFrom)
     }
   }
@@ -180,11 +174,11 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
     setSpeed(s)
     speedRef.current = s
     if (playing) {
+      // Restart from current verse at new speed — must stay synchronous (same gesture)
       const resumeFrom = currentIndexRef.current ?? 0
-      cancelSpeech()
+      window.speechSynthesis.cancel()
       cancelledRef.current = false
-      // small delay to let cancel complete
-      setTimeout(() => playFromIndex(resumeFrom), 80)
+      playFromIndex(resumeFrom)
     }
   }
 
@@ -192,12 +186,15 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
     setGender(g)
     genderRef.current = g
     if (playing) {
+      // Restart from current verse with new voice — must stay synchronous (same gesture)
       const resumeFrom = currentIndexRef.current ?? 0
-      cancelSpeech()
+      window.speechSynthesis.cancel()
       cancelledRef.current = false
-      setTimeout(() => playFromIndex(resumeFrom), 80)
+      playFromIndex(resumeFrom)
     }
   }
+
+  // ── Render ───────────────────────────────────────────────────────────────
 
   const speeds: Speed[] = [0.75, 1, 1.25, 1.5]
 

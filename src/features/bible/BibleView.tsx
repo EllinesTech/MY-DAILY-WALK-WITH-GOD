@@ -147,21 +147,6 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                 bookTitle={`${selectedBook} Chapter ${selectedChapter}`}
                 onVerseChange={setActiveVerseIndex}
               />
-              {verses.length > 0 ? (
-                <div className={`verse-sample ${highlight ? 'highlighted' : ''}`}>
-                  <p className="eyebrow" style={{ marginTop: 16 }}>{t.sampleVerses}</p>
-                  {verses.map(v => (
-                    <p
-                      key={v.verse}
-                      className={`verse-line${activeVerseIndex !== null && verses.indexOf(v) === activeVerseIndex ? ' verse-reading' : ''}`}
-                    >
-                      <span className="verse-num">{v.verse}</span> {v.text}
-                    </p>
-                  ))}
-                </div>
-              ) : (
-                <p className="subtext" style={{ marginTop: 16 }}>No sample verses available for this chapter. Full text will load when the content pack is installed.</p>
-              )}
               <div className="chapter-nav-row">
                 <button
                   className="chapter-nav-btn"
@@ -178,6 +163,21 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                   Next Chapter <ChevronRight size={16} />
                 </button>
               </div>
+              {verses.length > 0 ? (
+                <div className={`verse-sample ${highlight ? 'highlighted' : ''}`}>
+                  <p className="eyebrow" style={{ marginTop: 16 }}>{t.sampleVerses}</p>
+                  {verses.map((v, i) => (
+                    <p
+                      key={v.verse}
+                      className={`verse-line${activeVerseIndex !== null && i === activeVerseIndex ? ' verse-reading' : ''}`}
+                    >
+                      <span className="verse-num">{v.verse}</span> {v.text}
+                    </p>
+                  ))}
+                </div>
+              ) : (
+                <p className="subtext" style={{ marginTop: 16 }}>No sample verses available for this chapter. Full text will load when the content pack is installed.</p>
+              )}
               <div className="reading-actions">
                 <button className="secondary-button" onClick={addBookmark}>
                   <Bookmark size={14} /> {t.bookmark}
