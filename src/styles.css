@@ -19,8 +19,42 @@ html[data-fontsize="large"]  { font-size: 18px; }
   text-rendering: optimizeLegibility;
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
+html, body { margin: 0; min-width: 320px; height: 100%; }
+body { margin: 0; }
+#root { height: 100%; display: flex; flex-direction: column; }
 button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ─────────────────────────────────────────────
+   Custom scrollbars — global
+   Slim 6px gold-thumb scrollbars to match the
+   dark navy / gold accent design language.
+───────────────────────────────────────────── */
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 168, 76, 0.45) rgba(255, 255, 255, 0.04);
+}
+
+/* WebKit / Blink (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.45);
+  border-radius: 9999px;
+  transition: background 150ms ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 76, 0.75);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
 
 /* ─────────────────────────────────────────────
    Splash screen
@@ -80,10 +114,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   --muted: var(--color-text-secondary);
   --gold:  var(--color-accent-gold);
   --gold2: var(--color-accent-gold-light);
-  min-height: 100vh;
+  min-height: 100%;
   background: var(--bg);
   color: var(--text);
   display: flex;
+  flex: 1;
 }
 .app-shell.light {
   --bg:    #f5f2eb;
