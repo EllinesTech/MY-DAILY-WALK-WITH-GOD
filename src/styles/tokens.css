@@ -1,0 +1,84 @@
+/*
+ * Design Tokens — MY DAILY WALK WITH GOD
+ *
+ * Target viewports (all layouts must be intentional at these widths):
+ *   320px  — mobile  (small phone, minimum supported width)
+ *   768px  — tablet  (portrait iPad and similar)
+ *   1440px — desktop (standard widescreen)
+ *
+ * Use these CSS custom properties throughout the app.
+ * Never hardcode colour, spacing, or shadow values in component styles.
+ */
+
+:root {
+  /* Colour palette */
+  --color-bg-primary: #0F1729;
+  --color-bg-secondary: #1E2435;
+  --color-bg-card: #1a2140;
+  --color-bg-sidebar: #161d30;
+  --color-accent-gold: #C9A84C;
+  --color-accent-gold-light: #e0c06a;
+  --color-text-primary: #f0ede6;
+  --color-text-secondary: #9aa0b4;
+  --color-text-muted: #6b7280;
+  --color-border: rgba(255,255,255,0.08);
+  --color-focus: #C9A84C;
+
+  /* Typography */
+  --font-family-body: 'Georgia', 'Times New Roman', serif;
+  --font-family-ui: system-ui, -apple-system, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+[data-theme='light'] {
+  --color-bg-primary: #f8f6f0;
+  --color-bg-secondary: #edeae0;
+  --color-bg-card: #ffffff;
+  --color-bg-sidebar: #e8e4d8;
+  --color-text-primary: #1a1a2e;
+  --color-text-secondary: #4a4a6a;
+  --color-text-muted: #7a7a9a;
+  --color-border: rgba(0,0,0,0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
