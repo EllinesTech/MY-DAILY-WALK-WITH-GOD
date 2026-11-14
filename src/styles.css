@@ -308,32 +308,47 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Sidebar bottom */
 .sidebar-bottom {
   margin-top: auto;
-  padding: 0 4px 0;
   border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 0 0 0;
+  padding: 0 10px 0;
+}
+.light .sidebar-bottom {
+  background: rgba(0, 0, 0, 0.025);
+}
+.sidebar-ornament {
+  display: block;
+  text-align: center;
+  color: var(--gold);
+  font-size: 13px;
+  opacity: 0.7;
+  padding-top: 13px;
+  padding-bottom: 4px;
+  letter-spacing: 2px;
 }
 .verse-mini {
-  padding: 8px var(--space-2) 8px;
-  color: var(--muted);
-  font: italic 11.5px/1.6 'Playfair Display', serif;
-  opacity: .85;
+  padding: 14px 10px 10px;
+  color: var(--text);
+  font: italic 12.5px/1.7 'Playfair Display', serif;
+  opacity: 0.80;
 }
 .verse-mini small {
   display: block;
   color: var(--gold);
-  font: 600 10px/1.4 'DM Sans', sans-serif;
+  font: 600 11px/1.4 'DM Sans', sans-serif;
   font-style: normal;
-  margin-top: 5px;
+  margin-top: 7px;
   letter-spacing: 0.5px;
 }
 .version {
   display: block;
-  font-size: 8px;
-  letter-spacing: 1.3px;
+  font-size: 9px;
+  letter-spacing: 1.8px;
   color: var(--muted);
-  opacity: .6;
+  opacity: .65;
   text-transform: uppercase;
   text-align: center;
-  padding: 0 var(--space-2) 8px;
+  padding: 4px 10px 12px;
 }
 
 /* ─────────────────────────────────────────────
@@ -640,7 +655,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .footer {
   flex-shrink: 0;
   border-top: 1px solid var(--line);
-  padding: 6px 16px;
+  padding: 6px 20px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -653,9 +668,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   gap: 8px;
 }
 .footer-wordmark {
-  height: 16px;
+  height: 18px;
   object-fit: contain;
-  opacity: .45;
+  opacity: .6;
 }
 .footer-sep {
   color: var(--muted);
@@ -663,14 +678,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 10px;
 }
 .footer-tagline {
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 1.1px;
   color: var(--muted);
-  opacity: .7;
+  opacity: .75;
   text-transform: uppercase;
 }
 .footer-credit {
-  font-size: 9px;
+  font-size: 10px;
   color: var(--muted);
 }
 .footer-credit a {
@@ -908,7 +923,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   /* Footer stacks */
   .footer { gap: var(--space-2); padding: 5px 12px; }
-  .footer-tagline { font-size: 7px; }
+  .footer-tagline { font-size: 7.5px; }
 
   /* Situations grid on mobile */
   .situations-grid { grid-template-columns: 1fr 1fr; gap: var(--space-2); }

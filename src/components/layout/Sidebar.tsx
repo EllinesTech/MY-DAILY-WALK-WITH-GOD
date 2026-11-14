@@ -79,6 +79,7 @@ export function Sidebar({ active, mobileOpen, setActive, setMobileOpen, lang, ic
       </nav>
 
       <div className="sidebar-bottom">
+        <span className="sidebar-ornament">✦</span>
         <div className="verse-mini">
           "Draw near to God, and he will draw near to you."
           <small>James 4:8</small>
