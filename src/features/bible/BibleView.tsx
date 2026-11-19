@@ -55,6 +55,11 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
         setVerses(result)
         setVersesLoading(false)
       }
+    }).catch(() => {
+      if (!cancelled) {
+        setVerses([])
+        setVersesLoading(false)
+      }
     })
     return () => { cancelled = true }
   }, [selectedBook, selectedChapter])

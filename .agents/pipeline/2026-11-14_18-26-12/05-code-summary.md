@@ -35,9 +35,13 @@ New file following the same import pattern as `src/test/lang.test.ts` and `src/t
 - Romans 8 has 39 verses
 - 1 Corinthians 13 has 13 verses
 
+### 4. Code-review blocking finding F1 addressed (`src/features/bible/BibleView.tsx`)
+
+The verse-loading `useEffect` previously called `getChapterVerses(...).then(...)` with no `.catch()`. A dynamic-import failure (network error, corrupt chunk, offline on first load) would leave `versesLoading` stuck at `true`, showing a permanent spinner with no user feedback. Added a `.catch()` handler that sets `verses` to `[]` and `versesLoading` to `false` when the import fails, so the existing "No verses found for this chapter." fallback message is shown instead of an infinite spinner.
+
 ## Deviations from Design
 
-None. All three changes were implemented exactly as specified in the design. No files were added or removed beyond those listed in the design's files-changed table.
+The original design listed three files to change. After the code-review loop-back, `src/features/bible/BibleView.tsx` received one additional change (the `.catch()` handler) to address the blocking finding F1. All other aspects of the design are unchanged.
 
 ## Tests Run
 
@@ -48,16 +52,16 @@ vite v6.4.6 building for production...
 ✓ 1607 modules transformed.
 dist/registerSW.js                          0.13 kB
 dist/manifest.webmanifest                   0.42 kB
-dist/index.html                             0.76 kB │ gzip:     0.44 kB
+dist/index.html                             0.76 kB │ gzip:     0.43 kB
 dist/assets/logo-emblem-DaemhbB2.png    1,611.03 kB
 dist/assets/logo-wordmark-GshDhSAa.png  1,770.41 kB
 dist/assets/index-D195aaTW.css             28.93 kB │ gzip:     6.47 kB
-dist/assets/index-DQsBpKKz.js             274.85 kB │ gzip:    85.10 kB
+dist/assets/index-Bm-SL-rp.js             274.88 kB │ gzip:    85.12 kB
 dist/assets/bible-kjv-azVG7VBD.js       4,216.17 kB │ gzip: 1,233.61 kB
-✓ built in 2.26s
+✓ built in 2.22s
 PWA v0.21.2
 mode      generateSW
-precache  16 entries (11019.96 KiB)
+precache  16 entries (11019.99 KiB)
 files generated
   dist/sw.js
   dist/workbox-9c191d2f.js
@@ -72,15 +76,15 @@ No chunk-size warning present.
 ```
 RUN  v5.1.0 /home/redmask/Projects/MY-DAILY-WALK-WITH-GOD
 
-✓ src/test/date.test.ts       (3 tests)  29ms
-✓ src/test/situations.test.ts (2 tests)   8ms
-✓ src/test/lang.test.ts       (3 tests)   9ms
-✓ src/test/bible.test.ts     (12 tests) 199ms
+✓ src/test/lang.test.ts       (3 tests)   6ms
+✓ src/test/date.test.ts       (3 tests)  30ms
+✓ src/test/situations.test.ts (2 tests)   6ms
+✓ src/test/bible.test.ts     (12 tests) 146ms
 
 Test Files  4 passed (4)
      Tests  20 passed (20)
-  Start at  10:14:11
-  Duration  1.60s
+  Start at  10:34:50
+  Duration  1.12s
 
 Exit Code: 0
 ```
