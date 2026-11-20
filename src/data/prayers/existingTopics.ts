@@ -25,24 +25,25 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Thanksgiving is the act of gratefully acknowledging what God has done for us. It is not dependent on our circumstances but on our trust in God\'s goodness and faithfulness. Scripture calls us to give thanks in every situation, not just when things go well. A thankful heart keeps us close to God and helps us see His hand at work in our lives.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Shukrani ni kutambua kwa moyo wa fadhili yote ambacho Mungu amefanya kwa ajili yetu. Haitegemei hali zetu za maisha, bali imani yetu katika wema na uaminifu wa Mungu. Maandiko yanatuita kushukuru katika kila hali, si tu pale mambo yanapokwenda vizuri. Moyo wa shukrani hutuweka karibu na Mungu, na hutusaidia kuona mkono Wake unapotenda katika maisha yetu.',
     prayerEnglish:
       'Heavenly Father, I come before You with a heart full of gratitude. Thank You for the gift of life, for Your mercy that is new every morning, and for Your faithfulness that never fails. Thank You for provision, protection, and the people You have placed in my life. Help me to never take Your blessings for granted, and to worship You in all circumstances. In Jesus\' name, Amen.',
     prayerKiswahili:
       'Baba wa mbinguni, nakuja mbele Yako na moyo wa shukrani. Asante kwa kipawa cha uhai, kwa rehema Yako inayohuishwa kila asubuhi, na kwa uaminifu Wako usiokoma. Asante kwa riziki, ulinzi, na watu ulioweka katika maisha yangu. Nisaidie nisichukulie baraka Zako kwa urahisi, na kukuabudu katika hali zote. Kwa jina la Yesu, Amina.',
     hymnEnglish: {
       title: 'Now Thank We All Our God',
-      author: 'Martin Rinkart (translated by Catherine Winkworth)',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      author: 'Martin Rinkart, translated by Catherine Winkworth',
+      year: 1636,
+      source: 'Public domain (Rinkart, c. 1636; Winkworth translation, The Chorale Book for England, 1863)',
       lyrics:
-        'Now thank we all our God, with heart and hands and voices,\nWho wondrous things has done, in Whom this world rejoices;\nWho from our mothers\' arms has blessed us on our way\nWith countless gifts of love, and still is ours today.',
+        'Now thank we all our God, with heart and hands and voices,\nWho wondrous things has done, in Whom this world rejoices;\nWho from our mothers\' arms has blessed us on our way\nWith countless gifts of love, and still is ours today.\n\nO may this bounteous God through all our life be near us,\nWith ever joyful hearts and blessed peace to cheer us;\nAnd keep us in His grace, and guide us when perplexed,\nAnd free us from all ills in this world and the next.',
     },
     hymnKiswahili: {
       title: 'Bwana Asifiwe',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
         'Bwana asifiwe, kwa wema wake wote,\nMioyo yetu imejaa furaha;\nTunakushukuru, Mungu wa upendo,\nUpenzi wako ni wa milele.',
     },
@@ -57,13 +58,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Heavenly Father, I come before You with a heart full of gratitude. Thank You for the gift of life, for Your mercy that is new every morning, and for Your faithfulness that never fails.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Heavenly Father, before I ask for anything, I come to give You thanks. You are the Giver of every good and perfect gift, and every blessing I enjoy came from Your generous hand. Thank You for the breath in my lungs, the beating of my heart, and the new morning You have granted me once again.\n\nI thank You for Your mercy that is new every morning and Your faithfulness that reaches to the clouds. When I was faithless, You remained faithful. When I wandered, You sought me and brought me home. You have never once failed to keep Your word, and Your love has followed me all the days of my life.\n\nThank You, Lord, for the people You have placed in my life — family who have prayed for me, friends who have carried me, and even strangers who have shown Your kindness in small and unexpected ways. Thank You for the church, the family of God, where I have received encouragement, correction, and companionship on the way.\n\nFather, I confess how easily I take Your blessings for granted. I notice what is missing far more often than I notice what You have given. Forgive my grumbling spirit, and teach me the discipline of gratitude. Let thanksgiving become the rhythm of my heart, not an occasional act of politeness.\n\nI thank You, too, for the trials You have allowed, for the lessons I could not have learned any other way. You have worked all things together for good, and even my losses have become places where I found You near. You turned my mourning into dancing and my weeping into testimony.\n\nSo today I choose to enter Your gates with thanksgiving and Your courts with praise. I will bless Your name at all times, and Your praise shall continually be in my mouth. May my whole life be a thank-offering to You, until the day I stand before Your throne and join the endless song of the grateful. In Jesus\' name, Amen.',
     reflectionQuestion: 'What specific blessing will you thank God for today?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Rinkart c. 1636; Winkworth translation 1863). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -90,7 +92,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Worship is the response of our hearts to who God is — His holiness, His love, and His greatness. It is more than singing hymns; it includes our attitude, our obedience, and the way we live our lives. True worship flows from a heart that knows God and desires to honour Him above all else.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Ibada ni majibu ya mioyo yetu kwa Mungu aliye — utakatifu Wake, upendo Wake, na utukufu Wake. Ni zaidi ya kuimba nyimbo takatifu; inajumuisha mtazamo wetu, utii wetu, na njia tunayoishi maisha yetu. Ibada ya kweli hutoka katika moyo unayemjua Mungu na unayemtaka kumtukuza kuliko kila kitu kingine.',
     prayerEnglish:
       'Lord God, I bow before You in worship today. You are holy, mighty, and worthy of all praise. I offer You my life as an act of worship. May my words, my thoughts, and my actions honour You this day. Help me to worship You not only with my lips but with my whole life. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -98,16 +101,16 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'Holy, Holy, Holy! Lord God Almighty',
       author: 'Reginald Heber',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1827,
+      source: 'Public domain, published in Hymns Written and Adapted to the Weekly Church Service of the Year (1827)',
       lyrics:
-        'Holy, holy, holy! Lord God Almighty!\nEarly in the morning our song shall rise to Thee;\nHoly, holy, holy! Merciful and mighty!\nGod in three Persons, blessed Trinity!',
+        'Holy, holy, holy! Lord God Almighty!\nEarly in the morning our song shall rise to Thee;\nHoly, holy, holy! Merciful and mighty!\nGod in three Persons, blessed Trinity!\n\nHoly, holy, holy! All the saints adore Thee,\nCasting down their golden crowns around the glassy sea;\nCherubim and seraphim falling down before Thee,\nWhich wert, and art, and evermore shalt be.',
     },
     hymnKiswahili: {
       title: 'Mtakatifu, Mtakatifu',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
         'Mtakatifu, mtakatifu, Bwana Mungu wa nguvu,\nTunakuabudu asubuhi na jioni;\nMtakatifu, mtakatifu, mwenye huruma na nguvu,\nMungu wa utukufu, tunakusujudia.',
     },
@@ -122,13 +125,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord God, I bow before You in worship today. You are holy, mighty, and worthy of all praise.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Lord God, I come to worship You this day. Before I bring my requests, I bring my reverence. You are the King eternal, immortal, invisible, the only wise God, and You alone are worthy to receive glory and honour and power.\n\nYou created all things, and by You all things hold together. The heavens declare Your glory, and the earth is full of Your riches. Yet in Your mercy, You have called me, a creature of dust, to know You, to love You, and to come boldly into Your presence through the blood of Jesus.\n\nForgive me, Father, for the times my worship has been shallow, the times I have honoured You with my lips while my heart was far away. Forgive the moments I sought my own pleasure, my own comfort, and my own glory rather than Yours. Create in me a clean heart, and renew a right spirit within me.\n\nI offer You my life as a living sacrifice. Take my words, and let them speak truth; take my thoughts, and make them obedient to Christ; take my hands, my time, my resources, and my relationships, and let all of them serve Your kingdom. Let my work be worship, my rest be worship, and my serving be worship.\n\nLord, teach me to worship You in spirit and in truth — not relying on feelings, forms, or music, but on the truth of who You are revealed in Your Word and the inward work of Your Holy Spirit. When I do not feel like praising You, remind me that You remain the same, worthy of praise in my brightest days and my darkest nights.\n\nAs I go through this day, let every ordinary act become an offering. May my whole life be a continual act of worship, acceptable to You through Jesus Christ, to whom be glory for ever and ever. Amen.',
     reflectionQuestion: 'In what practical way can you offer your everyday life as an act of worship to God this week?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Heber, 1827). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -155,7 +159,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'God is called the LORD who heals (Exodus 15:26), and throughout Scripture He shows His care for the sick. While healing is not always instant or physical in the way we expect, God promises to be with us in our suffering and to work all things for good. Prayer, faith, and community are all part of how God brings healing to His people.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Mungu anaitwa BWANA aponyaye (Kutoka 15:26), na katika Maandiko yote anaonyesha hanga lake kwa wanaougua. Ingawa uponyaji si daima wa papo hapo au wa kimwili kama tunavyotarajia, Mungu anatuahidi kuwa yu pamoja nasi katika mateso yetu, na kwamba anafanya vitu vyote vifanye kwa mema. Sala, imani, na jumuiya ya waumini ni sehemu ya njia Mungu anayoponya watu Wake.',
     prayerEnglish:
       'Lord Jesus, I bring this sickness before You, trusting that You are the Great Physician. You know every detail of this condition. I ask for healing in Your mercy and according to Your will. Give strength where there is weakness, peace where there is fear, and hope where there is despair. Whether healing comes slowly or suddenly, may Your presence be felt throughout. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -163,16 +168,16 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'What a Friend We Have in Jesus',
       author: 'Joseph M. Scriven',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1855,
+      source: 'Public domain (written 1855; published in Social Hymns, 1865)',
       lyrics:
-        'What a friend we have in Jesus,\nAll our sins and griefs to bear!\nWhat a privilege to carry\nEverything to God in prayer!\nO what peace we often forfeit,\nO what needless pain we bear,\nAll because we do not carry\nEverything to God in prayer!',
+        'What a friend we have in Jesus,\nAll our sins and griefs to bear!\nWhat a privilege to carry\nEverything to God in prayer!\nO what peace we often forfeit,\nO what needless pain we bear,\nAll because we do not carry\nEverything to God in prayer!\n\nHave we trials and temptations?\nIs there trouble anywhere?\nWe should never be discouraged,\nTake it to the Lord in prayer.\nCan we find a friend so faithful\nWho will all our sorrows share?\nJesus knows our every weakness,\nTake it to the Lord in prayer.',
     },
     hymnKiswahili: {
       title: 'Yesu Ni Rafiki Yangu',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
         'Yesu ni rafiki yangu, anayebeba huzuni zangu,\nNina upendeleo wa kwenda kwa Mungu kwa sala;\nAmani ninayoipoteza, maumivu ninayoyabeba,\nYote yangeepukwa kwa sala kwa Mungu wangu.',
     },
@@ -187,13 +192,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord Jesus, I bring this sickness before You, trusting that You are the Great Physician. You know every detail of this condition.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Lord Jesus, Great Physician, I come to You in time of sickness. You went about doing good and healing all who were oppressed, and You are the same yesterday, today, and forever. I bring this body, this mind, and this spirit to You, asking for Your healing touch.\n\nYou know every detail of this condition — every symptom, every fear, every night without rest, every question without an answer. Nothing about this illness surprises You, and nothing about it is beyond Your power. As You touched lepers, opened blind eyes, and raised the paralyzed, I ask You to stretch out Your hand now.\n\nI pray for strength where there is weakness, energy where there is exhaustion, peace where there is anxious fear, and hope where there is despair. Calm the racing thoughts that come in the long hours of illness, and let Your presence fill the room. Be near to the one who suffers, and to those who love and watch and wait.\n\nFather, I ask for wisdom for every doctor, nurse, and caregiver involved in this care. Guide their hands, their decisions, and their words. Thank You for the gift of medicine; let skill and mercy work together for full recovery.\n\nI trust You even where I do not understand. Your ways are higher than my ways, and Your thoughts than my thoughts. Whether healing comes suddenly, slowly, or in ways I did not expect — even in the deeper healing of the heart and soul — I believe You are good and that You are working all things together for good.\n\nUntil the day when there is no more sickness, no more pain, and no more tears, I hold on to Your promise that nothing can separate me from Your love. Whether in weakness or in strength, let my life magnify You. In Jesus\' name, Amen.',
     reflectionQuestion: 'How can you invite God into your suffering rather than waiting until you feel better to pray?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Scriven, 1855). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -220,24 +226,25 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'God is a shield and a refuge for those who trust in Him. His protection does not always mean that nothing bad will happen, but that He is with us in every danger and that His purposes will not be thwarted. We can live with courage because our lives are in His hands.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Mungu ni ngao na makimbilio kwa wanaomwamini. Ulinzi Wake hauanishi daima kuwa chochote kibaya hakitatokea, bali kwamba Yeye yu pamoja nasi katika kila hatari, na kwamba makusudi Yake hayatafungwa. Tunaweza kuishi kwa ujasiri, kwa sababu maisha yetu yumo mikononi Mwake.',
     prayerEnglish:
       'Lord God, I ask for Your protection today — over my home, my family, my coming and going. Guard me from physical danger, from evil schemes, and from spiritual attack. Be my strong tower and my refuge. Help me not to live in fear, but in the confidence that my life is hidden in Christ. In Jesus\' name, Amen.',
     prayerKiswahili:
       'Bwana Mungu, ninakuomba ulinzi Wako leo — juu ya nyumba yangu, familia yangu, kutoka na kurudi kwangu. Ninda mbali na hatari za kimwili, njama za uovu, na mashambulizi ya kiroho. Kuwa ngome yangu na makimbilio yangu. Nisaidie asiishi katika hofu, bali katika imara kwamba maisha yangu yamefichwa katika Kristo. Kwa jina la Yesu, Amina.',
     hymnEnglish: {
       title: 'A Mighty Fortress Is Our God',
-      author: 'Martin Luther (translated by Frederick H. Hedge)',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      author: 'Martin Luther, translated by Frederick H. Hedge',
+      year: 1529,
+      source: 'Public domain (Luther, c. 1529; Hedge translation, 1853)',
       lyrics:
-        'A mighty fortress is our God, a bulwark never failing;\nOur helper He, amid the flood of mortal ills prevailing:\nFor still our ancient foe doth seek to work us woe;\nHis craft and power are great, and armed with cruel hate,\nOn earth is not his equal.',
+        'A mighty fortress is our God, a bulwark never failing;\nOur helper He, amid the flood of mortal ills prevailing:\nFor still our ancient foe doth seek to work us woe;\nHis craft and power are great, and armed with cruel hate,\nOn earth is not his equal.\n\nDid we in our own strength confide, our striving would be losing,\nWere not the right Man on our side, the Man of God\'s own choosing.\nDost ask who that may be? Christ Jesus, it is He;\nLord Sabaoth His Name, from age to age the same,\nAnd He must win the battle.',
     },
     hymnKiswahili: {
       title: 'Mungu Ni Ngome Yangu',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
         'Mungu ni ngome yangu, nguvu isiyoshindwa,\nNi msaada wangu katika taabu na machafuko;\nAdui wa zamani anatafuta kunidhuru,\nLakini Bwana ananilinda kwa mkono wake.',
     },
@@ -252,13 +259,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord God, I ask for Your protection today — over my home, my family, my coming and going. Guard me from physical danger, from evil schemes, and from spiritual attack.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Heavenly Father, my refuge and my fortress, I take shelter under Your wings today. You are my God, in whom I trust, and I commit to Your keeping this day myself, my household, and all that concerns me.\n\nKeep me, Lord, in my going out and my coming in. Guard my body from accident and injury; guard my home from intrusion and harm; guard my family wherever they are. Command Your angels concerning me, to keep me in all my ways, and let no plague come near my dwelling.\n\nFather, I ask for protection not only of the body but of the heart and mind. Guard my eyes from what would defile them, my ears from lies and gossip, and my thoughts from anxiety and darkness. Protect my relationships from strife, my reputation from slander, and my path from the snares laid by the enemy.\n\nYou are my strong tower; the righteous run into it and are safe. When fear knocks at my door, let faith answer. When danger threatens, remind me that my life is hidden with Christ in God, and that nothing can touch me except what first passes through Your hands.\n\nI pray too for those in dangerous places — the persecuted believer, the traveller, the night worker, and the child walking home alone. Cover them, Lord. And teach me to pair my prayers with wisdom: to lock my doors, drive with care, and take prudent counsel, for You have given me a sound mind and not a spirit of fear.\n\nI will say of the Lord, He is my refuge and my fortress. I will trust and not be afraid, for the Lord God is my strength and my song. Keep me in perfect peace, my mind stayed on You, today and always. In Jesus\' name, Amen.',
     reflectionQuestion: 'What area of your life are you trying to protect through worry rather than through prayer?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Luther c. 1529; Hedge translation 1853). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -285,7 +293,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Jesus came to set the captives free. Deliverance speaks of freedom from bondage — whether that is addiction, sinful patterns, oppression, or spiritual darkness. God\'s power is greater than any chain that holds us, and in Christ we have been given authority to walk in freedom. Deliverance is not a one-time event but an ongoing walk in the Spirit.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Yesu alikuja kuwakomboa wafungwa. Ukombozi unaumaanisha uhuru kutoka kwenye kifungo — iwe ni uraibu, mifumo ya dhambi, ukandamizaji, au giza la kiroho. Nguvu ya Mungu ni kubwa kuliko kila mnyororo unaotushikilia, na katika Kristo tumepewa mamlaka ya kutembea katika uhuru. Ukombozi si tukio la mara moja tu, bali safari endelevu ya kutembea katika Roho.',
     prayerEnglish:
       'Lord Jesus, I cry out to You for deliverance from every bondage in my life. Break every chain that holds me back from walking fully in Your will. Set me free from sin, from fear, from harmful patterns, and from any spiritual oppression. I declare that greater is He that is in me than he that is in the world. Lead me into the freedom that is mine in Christ. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -293,16 +302,16 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'O For a Thousand Tongues to Sing',
       author: 'Charles Wesley',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1739,
+      source: 'Public domain, published in Hymns and Sacred Poems (1739)',
       lyrics:
-        'O for a thousand tongues to sing my great Redeemer\'s praise,\nThe glories of my God and King, the triumphs of His grace!\nMy gracious Master and my God, assist me to proclaim,\nTo spread through all the earth abroad the honors of Thy name.',
+        'O for a thousand tongues to sing my great Redeemer\'s praise,\nThe glories of my God and King, the triumphs of His grace!\nMy gracious Master and my God, assist me to proclaim,\nTo spread through all the earth abroad the honors of Thy name.\n\nJesus! the name that charms our fears,\nThat bids our sorrows cease;\n\'Tis music in the sinner\'s ears,\n\'Tis life, and health, and peace.',
     },
     hymnKiswahili: {
       title: 'Yesu Amenifungua',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
         'Yesu amenifungua, minyororo imevunjwa,\nNimeokolewa kwa damu yake tukufu;\nSitashindwa tena, Bwana ndiye nguvu yangu,\nNatembea katika uhuru wake milele.',
     },
@@ -317,13 +326,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord Jesus, I cry out to You for deliverance from every bondage in my life. Break every chain that holds me back from walking fully in Your will.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Lord Jesus, You came to proclaim liberty to the captives and the opening of the prison to them that are bound. Today I cry out to You for deliverance, for I cannot free myself. The chains are real, and my own strength has failed again and again.\n\nI name before You the bondages that hold me — the sin that so easily besets me, the habits that shackle, the fears that paralyse, and the wounds of the past that still speak lies over my life. Search me, O God, and know my heart; try me and know my thoughts, and lead me in the way everlasting.\n\nBy Your blood and in Your name I renounce every chain. You disarmed the rulers and authorities and made a show of them openly on the cross. What You have loosed, no one can bind. So I declare freedom over my mind, my body, my will, and my emotions.\n\nLord, fill every empty place that deliverance opens up. When the house is swept and empty, let the Holy Spirit come and dwell there in fullness, so the old bondage finds no way back. Give me hunger for Your Word, delight in Your presence, and a life so occupied with You that there is no room left for the old chains.\n\nI ask for grace to walk in freedom daily. Deliverance is not one prayer but a daily walk — taking up my cross, resisting the devil so that he flees, staying accountable to trusted brothers and sisters, and fleeing temptation while clinging to You. Keep me from turning back to old bondages, for freedom is what Christ has made me for.\n\nHe whom the Son sets free is free indeed. I receive that freedom today, and I will use it to serve You in righteousness and love. Where the Spirit of the Lord is, there is liberty, and Your Spirit lives in me. In Jesus\' name, Amen.',
     reflectionQuestion: 'What specific bondage or harmful pattern are you ready to bring before God and renounce today?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Wesley, 1739). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
