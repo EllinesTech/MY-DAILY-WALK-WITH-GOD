@@ -653,14 +653,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
    Footer
 ───────────────────────────────────────────── */
 .footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
   flex-shrink: 0;
   margin-top: auto;
   border-top: 1px solid var(--line);
-  padding: 4px 12px;
+  padding: 10px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
   background: var(--bg);
 }
 .footer-verse-line {
@@ -689,18 +692,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .footer-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px 14px;
+  width: 100%;
+  min-width: 0;
 }
 .footer-wordmark {
-  height: 14px;
+  height: 18px;
   object-fit: contain;
   opacity: .6;
-}
-.footer-sep {
-  color: var(--muted);
-  opacity: .4;
-  font-size: 10px;
+  flex-shrink: 0;
 }
 .footer-tagline {
   font-size: 9px;
@@ -708,10 +711,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--muted);
   opacity: .75;
   text-transform: uppercase;
+  min-width: 0;
+  flex-shrink: 1;
 }
 .footer-credit {
   font-size: 10px;
   color: var(--muted);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .footer-credit a {
   color: var(--gold);
@@ -947,8 +954,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .scripture { font-size: 17px; }
 
   /* Footer stacks */
-  .footer { gap: 2px; padding: 4px 12px; }
-  .footer-tagline { font-size: 7.5px; }
+  .footer { gap: 4px; padding: 10px 16px; }
+  .footer-tagline { font-size: 9px; }
 
   /* Situations grid on mobile */
   .situations-grid { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
