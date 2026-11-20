@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import wordmarkSrc from '../../assets/logo-wordmark.png'
+import { DailyVerse } from './DailyVerse'
 
 interface Props {
   dark: boolean
@@ -24,6 +25,7 @@ export function AppShell({ dark, mobileOpen, setMobileOpen, sidebar, header, chi
           {header}
           {children}
           <footer className="footer">
+            <div className="footer-verse-line"><DailyVerse /></div>
             <div className="footer-row">
               <img src={wordmarkSrc} alt="My Daily Walk With God" className="footer-wordmark" />
               <span className="footer-sep">·</span>
