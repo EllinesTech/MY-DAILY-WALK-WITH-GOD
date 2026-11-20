@@ -360,7 +360,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'The Christian life involves a real spiritual conflict against unseen forces of evil. God has equipped every believer with spiritual armour — truth, righteousness, faith, salvation, the Word, and prayer. We fight not in our own strength but in the authority that Christ has already won through His death and resurrection. Victory belongs to those who stand firm in Christ.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Maisha ya Kikristo yana ushindani halisi wa kiroho dhidi ya nguvu za uovu zisizoonekana. Mungu amewavika kila mwumini silaha za kiroho — ukweli, haki, imani, wokovu, Neno, na sala. Hatupigi vita kwa nguvu zetu wenyewe, bali kwa mamlaka ambayo Kristo tayari aliishinda kwa kifo chake na ufufuo wake. Ushindi ni wa wanaosimama imara katika Kristo.',
     prayerEnglish:
       'Lord God, I put on the full armour of God today. I stand in truth, righteousness, and faith. I take up the shield of faith to extinguish every flaming arrow of the enemy. I declare that no weapon formed against me shall prosper. Strengthen me to stand firm, to resist the devil, and to walk in the authority given to me in Christ Jesus. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -368,16 +369,16 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'Stand Up, Stand Up for Jesus',
       author: 'George Duffield Jr.',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1858,
+      source: 'Public domain, published 1858 (in memoriam Rev. Dudley Tyng)',
       lyrics:
-        'Stand up, stand up for Jesus, ye soldiers of the cross;\nLift high His royal banner, it must not suffer loss.\nFrom victory unto victory His army shall He lead,\nTill every foe is vanquished, and Christ is Lord indeed.',
+        'Stand up, stand up for Jesus, ye soldiers of the cross;\nLift high His royal banner, it must not suffer loss.\nFrom victory unto victory His army shall He lead,\nTill every foe is vanquished, and Christ is Lord indeed.\n\nStand up, stand up for Jesus, the trumpet call obey;\nForth to the mighty conflict, in this His glorious day.\nYe that are brave, now serve Him against unnumbered foes;\nLet courage rise with danger, and strength to strength oppose.',
     },
     hymnKiswahili: {
       title: 'Simama Imara kwa Yesu',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
         'Simama imara kwa Yesu, mpiganaji wa msalaba,\nInua bendera yake tukufu juu mbinguni;\nKutoka ushindi hadi ushindi, yeye ataongoza jeshi,\nHadi kila adui atashindwa, na Kristo ndiye Bwana.',
     },
@@ -392,13 +393,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord God, I put on the full armour of God today. I stand in truth, righteousness, and faith.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Heavenly Father, before the battles of this day begin, I take my stand in the armour You have provided. I fasten the belt of truth around my waist; I refuse to fight on the enemy\'s ground of lies and half-truths, and I submit every thought to the truth of Your Word.\n\nI put on the breastplate of righteousness — not my own righteousness, which is as filthy rags, but the righteousness You have given me in Christ. Guard my heart, the wellspring of life, from the accusations and condemnation that the enemy hurls against me.\n\nI fit my feet with the readiness of the gospel of peace. Where You send me today, let me carry peace and not strife. I take up the shield of faith to extinguish the flaming arrows of doubt, fear, and temptation, and I raise the helmet of salvation to guard my mind, my imagination, and my identity in You.\n\nI take the sword of the Spirit, which is the Word of God. Teach me to wield it as You did in the wilderness — not in my own authority, but with the written and living Word. And having put on the whole armour, let me remain praying always, with all prayer and supplication in the Spirit, watching with all perseverance.\n\nFather, I remember that my struggle is not against flesh and blood. The difficult person, the opposing crowd, the frustrating circumstance — these are not my true enemies. Keep me from warring against people, and give me discernment to see the real conflict, so that my weapons are spiritual and not carnal.\n\nI do not fight for victory but from it; Christ has already disarmed the rulers and authorities and triumphed over them on the cross. So, having done all, I stand. Resist the devil in me today, Lord, and cause him to flee. Strengthen my hands for the battle, and let me stand firm until the day breaks and the shadows flee away. In Jesus\' name, Amen.',
     reflectionQuestion: 'Which piece of the armour of God do you most need to consciously put on today, and why?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Duffield, 1858). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -425,7 +427,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'The family is one of God\'s greatest gifts and one of the first institutions He established. Family relationships — however imperfect — are places where we learn love, patience, forgiveness, and faithfulness. God cares deeply about the health of our families and invites us to bring every family need to Him in prayer.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Familia ni mojawapo ya zawadi kubwa za Mungu, na miongoni mwa taasisi za kwanza alizoziweka. Mahusiano ya familia — hata yakiwa si kamili — ni mahali tunapojifunza upendo, subira, msamaha, na uaminifu. Mungu anajali sana afya ya familia zetu, na anatuita kumletea kila hitaji la familia yetu katika sala.',
     prayerEnglish:
       'Heavenly Father, I bring my family before You today. Unite our hearts in love and in faith. Protect every member from harm. Heal any broken relationships and restore what has been damaged. Help us to serve one another with patience and kindness. May our home be a place of peace, prayer, and Your presence. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -433,16 +436,16 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'Blest Be the Tie That Binds',
       author: 'John Fawcett',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1782,
+      source: 'Public domain, published in Fawcett\'s Hymns (1782)',
       lyrics:
-        'Blest be the tie that binds\nOur hearts in Christian love;\nThe fellowship of kindred minds\nIs like to that above.',
+        'Blest be the tie that binds\nOur hearts in Christian love;\nThe fellowship of kindred minds\nIs like to that above.\n\nBefore our Father\'s throne\nWe pour our ardent prayers;\nOur fears, our hopes, our aims are one,\nOur comforts and our cares.',
     },
     hymnKiswahili: {
       title: 'Familia ya Mungu',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
         'Familia ya Mungu, umoja wa upendo,\nTunashirikiana katika imani na furaha;\nKila mmoja analeta nguvu zake tofauti,\nPamoja tunakaa katika neema ya Bwana.',
     },
@@ -457,13 +460,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Heavenly Father, I bring my family before You today. Unite our hearts in love and in faith.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Heavenly Father, You set the solitary in families, and You have given us to one another. Today I bring my whole family before You — each member by name, each one known to You better than to me. I thank You for the gift of our home, imperfect as it is, and for every bond of love You have woven between us.\n\nLord, I pray for healing where our family is hurting. Where words have wounded, bring gentle restoration. Where silence has grown between us, give someone the courage to speak love first. Root out every bitterness before it grows, and teach us to forgive one another quickly, as You in Christ forgave us.\n\nI pray especially for the children of our family. Guard their hearts while they are still soft, give them faith that is their own and not merely borrowed, and let them see in us a living picture of Your kindness. Where any member has wandered from the faith, draw them home with cords of love.\n\nFather, let our home be a house of prayer and a place of peace. Set a guard over our door and our table, and let our conversation be full of grace. Where the world brings stress and noise into the house, let Your presence bring rest. May it be said of us, as of Joshua: as for me and my house, we will serve the Lord.\n\nI lift to You also our extended family — the parents who raised us, the siblings far away, the relatives estranged by old quarrels. Bring reconciliation where there has been division, patience where there has been friction, and honour between generations.\n\nBless our comings in and our goings out, our work and our rest, our bread and our cup. Make our family a shelter for the weary and a light for our neighbours, that all who enter may sense that God dwells here. In Jesus\' name, Amen.',
     reflectionQuestion: 'What is one specific step you can take this week to strengthen your family\'s faith together?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Fawcett, 1782). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -490,7 +494,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Marriage is a covenant relationship designed by God to reflect Christ\'s love for His church. It calls both partners to self-giving, faithfulness, and mutual respect. All marriages face seasons of difficulty, but God\'s grace is sufficient to renew, restore, and deepen the bond between husband and wife.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Ndoa ni uhusiano wa agano ulioundwa na Mungu kuashiria upendo wa Kristo kwa kanisa Lake. Inaita washirika wawili kujitoa, kuwa waaminifu, na kuheshimiana. Ndoa zote zinapitia nyakati za ugumu, lakini neema ya Mungu inatosha kuhuisha, kurejesha, na kuimarisha umoja kati ya mume na mke.',
     prayerEnglish:
       'Lord Jesus, I bring this marriage before You. Help us to love one another as You have loved us — selflessly, patiently, and faithfully. Where there is hurt, bring healing. Where there is distance, bring closeness. Guard our commitment from every temptation and distraction. May we honour our covenant before You and before each other. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -498,16 +503,16 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'O Perfect Love',
       author: 'Dorothy Frances Blomfield Gurney',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1883,
+      source: 'Public domain, written 1883 for her sister\'s wedding',
       lyrics:
-        'O perfect Love, all human thought transcending,\nLowly we kneel in prayer before Thy throne,\nThat theirs may be the love which knows no ending,\nWhom Thou forevermore dost join in one.',
+        'O perfect Love, all human thought transcending,\nLowly we kneel in prayer before Thy throne,\nThat theirs may be the love which knows no ending,\nWhom Thou forevermore dost join in one.\n\nO perfect Life, be Thou their full assurance\nOf tender charity and steadfast faith,\nOf patient hope, and quiet, brave endurance,\nWith childlike trust that fears nor doubt nor death.',
     },
     hymnKiswahili: {
       title: 'Upendo wa Kweli',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
         'Upendo wa kweli, unaotoka kwa Mungu,\nTunasali mbele ya kiti chako cha enzi;\nUwajaze wanandoa upendo usioisha,\nAmbapo wewe umeunganisha katika moyo mmoja.',
     },
@@ -522,13 +527,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord Jesus, I bring this marriage before You. Help us to love one another as You have loved us — selflessly, patiently, and faithfully.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Lord Jesus, You performed Your first sign at a wedding, and You are still present in marriages today. I bring this marriage before You — not as two individuals with a contract, but as one flesh joined by Your own hand, what You have joined, let no one separate.\n\nTeach us to love as You love. Husbands, love your wives, even as Christ also loved the church, and gave Himself for it. Strip us of selfishness, of keeping score, of demanding our rights. Fill this home with the kind of love that is patient and kind, that does not envy or boast, that bears all things and never fails.\n\nWhere there is hurt between us, bring healing. Where there is distance, restore closeness. Where there is a wall of silence, give us words again — gentle words that build up and do not tear down. Forgive us for the wounds we have inflicted on each other, and give us the humility to ask forgiveness and the grace to grant it fully, without keeping the debt alive.\n\nGuard our covenant, Lord. Protect our eyes and hearts from every temptation, and deliver us from anything that would draw our affection away from each other — busyness, distraction, misplaced priorities, or the slow drift of taking one another for granted. Rekindle what has grown cold, and revive the joy of our first love.\n\nDeepen our friendship, our laughter, and our trust. In seasons of hardship — sickness, financial strain, grief, or conflict — be the third cord of this rope that is not quickly broken. Give us perseverance for the difficult years and gratitude for the good ones.\n\nToday we renew our vows before You: to have and to hold, in plenty and in want, in joy and in sorrow, in strength and in weakness, till death us do part. Make this marriage a living picture of Christ and His church, and let all who see our home glimpse something of Your faithfulness. In Your name, Amen.',
     reflectionQuestion: 'What is one thing you can do today to invest in your marriage and choose your spouse deliberately?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Gurney, 1883). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -555,7 +561,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Children are a gift and a trust from God. Parents and guardians are stewards of children\'s lives, responsible for nurturing their physical, emotional, and spiritual growth. Prayer over children is one of the most powerful things a parent can do, believing that God\'s hand can guide and protect them throughout their lives.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Watoto ni kipawa na amana kutoka kwa Mungu. Wazazi na walezi ni wasimamizi wa maisha ya watoto, wenye jukumu la kuwatunza kimwili, kihisia, na kiroho. Kuwaombea watoto sala ni mojawapo ya vitu vyenye nguvu zaidi mzazi anaweza kufanya, tukiamini kwamba mkono wa Mungu unaweza kuwaongoza na kuwalinda siku zote za maisha yao.',
     prayerEnglish:
       'Heavenly Father, I bring these children before You. You know them better than I do. Protect them from harm, from every evil, and from the pressures of this world. Give them hearts that seek You. Give me wisdom to guide them in Your ways. May they grow in grace, in truth, and in love for You. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -563,16 +570,16 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'Jesus Loves Me',
       author: 'Anna B. Warner',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1860,
+      source: 'Public domain, first published in the novel Say and Seal (1860); chorus by William B. Bradbury',
       lyrics:
-        'Jesus loves me! this I know,\nFor the Bible tells me so;\nLittle ones to Him belong;\nThey are weak, but He is strong.',
+        'Jesus loves me! this I know,\nFor the Bible tells me so;\nLittle ones to Him belong;\nThey are weak, but He is strong.\n\nJesus loves me! He who died,\nHeaven\'s gate to open wide;\nHe will wash away my sin,\nLet His little child come in.\n\nJesus loves me! He will stay,\nClose beside me all the way;\nThou hast bled and died for me,\nI will henceforth live for Thee.',
     },
     hymnKiswahili: {
       title: 'Yesu Ananipenda',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
         'Yesu ananipenda, hili ninajua,\nKwa maana Biblia inaniambia;\nWatoto wadogo ni wake Yesu,\nTu dhaifu, lakini yeye ni nguvu.',
     },
@@ -587,13 +594,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Heavenly Father, I bring these children before You. You know them better than I do.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Heavenly Father, children are an heritage of the LORD, and the fruit of the womb is Your reward. Thank You for every child You have entrusted to me and to those I love. Today I bring these children before You by name — You knew them before I did, and You have plans for them that I have not yet seen.\n\nProtect them, Lord. Build a hedge around their bodies, their minds, and their hearts. Keep them from physical harm, from those who would exploit their innocence, and from the pressures of a world that rushes them to grow up too fast. Where I cannot be with them, be with them; where I cannot see, You see.\n\nGive them hearts that seek You. Draw them to Yourself early, not by force but by love, so that their faith is their own — living and personal, not a borrowed coat. Plant Your Word deep in them, and let it spring up in due season. When they are old, let them not depart from the way they were trained.\n\nGive me and every parent and guardian wisdom. Teach us to train up each child in the way he should go — his own way, his own bent, not our projected dreams. Give us patience for the slow days, courage for the hard conversations, and humility to apologise when we are wrong, for they learn more from watching us than from listening to us.\n\nI pray for their futures: for companions who will encourage rather than corrupt them, for teachers and mentors who will speak truth, for purity of heart, and for the calling You have prepared for them. Guard their steps through every hallway and every hidden place, and let the enemy find no entrance into their lives.\n\nBless them, Lord, as You blessed the little children You took in Your arms. May they grow in wisdom and stature, and in favour with You and with all people. Let their lives be a blessing to their generation, and bring them at last, with us, into Your everlasting kingdom. In Jesus\' name, Amen.',
     reflectionQuestion: 'What is one way you can model faith to the children in your life this week?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Warner, 1860; chorus Bradbury, 1862). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -620,26 +628,27 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Financial hardship is one of the most common and painful burdens people carry. God sees every need and promises to provide for His children according to His riches in glory. This does not mean instant wealth, but it does mean that we can trust God as our Provider and ask Him for wisdom in managing what He has given us.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Tatizo la kifedha ni miongoni mwa mizigo mingi na yenye maumivu watu wanayobeba. Mungu anaona kila hitaji, na anatuahidi kuwatunza watoto Wake kadiri ya utajiri Wake katika utukufu. Haimaanishi utajiri wa papo hapo, bali kwamba tunaweza kumwamini Mungu kama Mtoaji wetu, na kumuomba hekima ya kusimamia tuliyopewa.',
     prayerEnglish:
       'Lord God, I bring my financial need to You. You are Jehovah Jireh, my Provider. I confess any poor choices I have made and ask for Your forgiveness. Give me wisdom to manage my resources well. Open doors of provision that only You can open. Help me to trust You when I cannot see the way, and to seek Your kingdom above all material concerns. In Jesus\' name, Amen.',
     prayerKiswahili:
       'Bwana Mungu, ninaleta haja yangu ya kifedha kwako. Wewe ni Yehova Yire, Mtoaji wangu. Nakiri maamuzi mabaya niliyofanya na kukuomba msamaha. Nipe hekima ya kusimamia rasilimali zangu vizuri. Fungua milango ya riziki ambayo Wewe peke Yako unaweza kufungua. Nisaidie kukuamini nisipoona njia, na kutafuta ufalme wako juu ya wasiwasi wote wa kimwili. Kwa jina la Yesu, Amina.',
     hymnEnglish: {
-      title: 'Great Is Thy Faithfulness',
-      author: 'Thomas O. Chisholm',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      title: 'Praise to the Lord, the Almighty',
+      author: 'Joachim Neander, translated by Catherine Winkworth',
+      year: 1680,
+      source: 'Public domain (Neander, 1680; Winkworth translation, 1863)',
       lyrics:
-        'Great is Thy faithfulness, O God my Father,\nThere is no shadow of turning with Thee;\nThou changest not, Thy compassions they fail not,\nAs Thou hast been Thou forever wilt be.',
+        'Praise to the Lord, the Almighty, the King of creation!\nO my soul, praise Him, for He is thy health and salvation!\nAll ye who hear, now to His temple draw near;\nJoin me in glad adoration!\n\nPraise to the Lord, who doth prosper thy work and defend thee;\nSurely His goodness and mercy here daily attend thee.\nPonder anew what the Almighty can do,\nIf with His love He befriend thee.',
     },
     hymnKiswahili: {
-      title: 'Uaminifu Wako Ni Mkuu',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      title: 'Bwana Asifiwe, Mwenyezi',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Uaminifu wako ni mkuu, Mungu wa Baba yangu,\nHauna kivuli cha mabadiliko;\nHubadiliki, huruma zako hazikomi,\nKama ulivyokuwa, daima utakuwa hivyo.',
+        'Bwana asifiwe, Mwenyezi, Mfalme wa uumbaji!\nRoho yangu imsifu, Yeye ni wokovu na afya yangu;\nNinyi mlio sikia, karibini hekalu Lake,\nNijiungeni nami kwa ibada ya shangwe!\n\nBwana asifiwe, anayebariki kazi yako na kulinda wewe;\nWema Wake na huruma zake hufika kila siku;\nTafakari upya anaweza nini Mwenyezi,\nKama kwa upendo Wake anakufanya rafiki.',
     },
     blessing:
       'May the Lord your God bless you in all the work of your hands and cause you to lack nothing of what you truly need. (Based on Deuteronomy 15:10)',
@@ -652,13 +661,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord God, I bring my financial need to You. You are Jehovah Jireh, my Provider.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Heavenly Father, I bring my financial need to You, and I bring it honestly, without pretence. You know exactly what is in my account and what is in my heart. You know the debts I owe, the bills that arrive, the anxiety that keeps me awake. Nothing about my situation is hidden from You.\n\nYou are Jehovah Jireh, the Lord who provides, who owns the cattle on a thousand hills. Before I ask, You already know. I confess where my own choices have contributed to this hardship — careless spending, unwise borrowing, or neglect — and I receive Your forgiveness. Free me also from the love of money and from making an idol of security.\n\nGive me wisdom, Lord, the practical kind that looks like budgeting and counting the cost. Help me to seek counsel from people who know more than I do, to work with diligence as unto You, and to spend less than I earn. Where dishonesty has crept into my dealings, purify my hands. Let my financial life be marked by integrity.\n\nI ask You to open doors of provision that only You can open — employment for the jobless, increase for the struggling business, relief from debts that seem impossible. Give us this day our daily bread: not a warehouse of reserves, but daily, faithful provision, so that we learn to trust You one day at a time. And when You provide, give us seed to sow and bread to eat, that we may be generous even out of our little.\n\nGuard my heart in this season against two enemies: the fear of tomorrow, and the envy of those who have more. Teach me the contentment that is great gain — food and covering, and You with us. I choose to seek first the Kingdom of God and Your righteousness, and to trust You to add all these things.\n\nMy God shall supply all my need according to His riches in glory by Christ Jesus. I hold on to that promise today, and I will bless Your name whether in plenty or in want, for You have been, are now, and ever shall be my Provider. In Jesus\' name, Amen.',
     reflectionQuestion: 'In what area of your finances do you need to trust God rather than relying solely on your own efforts?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'Great Is Thy Faithfulness (Chisholm, © 1923 Hope Publishing, still under copyright) replaced with the public-domain Praise to the Lord, the Almighty (Neander 1680; Winkworth 1863). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
