@@ -1030,7 +1030,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'God promises to guide those who seek Him with an honest heart. His guidance comes through Scripture, through prayer, through the counsel of godly people, and through circumstances. We do not need to have everything figured out before taking the next step — we only need to trust the One who does.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Mungu anawahidi wale wanaomtafuta kwa moyo wa uaminifu. Mwongozo wake hujia kupitia Maandiko, kupitia sala, kupitia ushauri wa watu wacha Mungu, na kupitia hali za maisha. Hatuhitaji kujua kila kitu kabla ya kufanya hatua inayofuata — tunahitaji kumtegemea tu Yeye anayejua kila kitu. Hekima ya kweli huanza kumwamini Mungu kwa moyo wote na kumwacha atupe njia zetu zote.',
     prayerEnglish:
       'Lord God, I need Your guidance. I do not know which way to turn. Give me Your wisdom as You have promised. Speak to me through Your Word, through prayer, and through godly counsel. Close every door that is not Your will and open the ones You have prepared for me. Help me to hear Your voice clearly and to obey what You show me. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -1038,18 +1039,18 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'Lead, Kindly Light',
       author: 'John Henry Newman',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1833,
+      source: 'Public domain, written 1833; published 1834 in the British Magazine',
       lyrics:
-        'Lead, Kindly Light, amid the encircling gloom,\nLead Thou me on;\nThe night is dark, and I am far from home;\nLead Thou me on.',
+        'Lead, Kindly Light, amid the encircling gloom,\nLead Thou me on;\nThe night is dark, and I am far from home;\nLead Thou me on.\nKeep Thou my feet; I do not ask to see\nThe distant scene; one step enough for me.\n\nI was not ever thus, nor pray\'d that Thou\nShouldst lead me on;\nI loved to choose and see my path; but now\nLead Thou me on.',
     },
     hymnKiswahili: {
       title: 'Ongoza Nuru Yangu',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Ongoza, Nuru Nzuri, katika giza linalozingira,\nNiongoze mimi;\nUsiku ni mweusi, niko mbali na nyumbani;\nNiongoze mimi.',
+        'Ongoza, Nuru Nzuri, katika giza linalozingira,\nNiongoze mimi;\nUsiku ni mweusi, niko mbali na nyumbani;\nNiongoze mimi.\nLinda nyayo zangu; siombi kuona\nUmbali wa mbali; hatua moja inatosha kwangu.\n\nSikuwahi kuwa hivyo daima, wala kusali\nUtiongoze;\nNilipenda kuchagua na kuona njia yangu; lakini sasa\nNiongoze mimi.',
     },
     blessing:
       'May the Lord direct your steps and establish your plans, giving you wisdom at every crossroads. (Based on Proverbs 16:9)',
@@ -1062,13 +1063,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord God, I need Your guidance. I do not know which way to turn. Give me Your wisdom as You have promised.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Father of lights, with whom there is no variableness nor shadow of turning, I come to You because I need what You alone can give: wisdom. The decisions before me are bigger than my understanding. I have made plans in my own strength before, and I have seen where my own understanding leads. Today I choose the better way: I trust in the LORD with all my heart, and I refuse to lean on my own understanding.\n\nYou have promised that if any of Your children lacks wisdom, they may ask of You, and You give to all men liberally and upbraideth not. What an invitation! You do not scold me for not knowing; You invite me to ask. So I ask, Lord — not for a whisper of direction, but for the generous, abundant wisdom You delight to give. For this decision, for this season, for this crossroads: give me wisdom from above, pure, peaceable, gentle, easy to be entreated.\n\nSpeak to me through Your Word. As I read Scripture, make verses stand out like lights along a dark road. Speak through the counsel of godly men and women who know You and know me — and give me the humility to actually listen to them, even when their counsel crosses my preference. Speak through the open and closed doors of providence, and give me the discernment to tell Your closing a door from my own fear of walking through one.\n\nLord, close every door that is not Your will, no matter how attractive it looks, and open the ones You have prepared for me, no matter how unlikely they seem. I would rather be shut out of a hundred good opportunities than squeeze my way into the one place You have not prepared for me. Keep me from the counterfeit peace of the easy path and the counterfeit storm of the God-given path; teach me to tell the difference between an open door of Your making and one I have forced with my own hand.\n\nGive me the courage of obedience. When You show me the next step, let me take it promptly and fully — for delayed obedience is partial disobedience, and partial disobedience is still disobedience. If the next step is only one step, let that be enough; You have never promised to show me the distant scene, only to keep my feet. One step is enough for me, because the step is Yours.\n\nI entrust to You not only this decision but all the years it will shape. You see the end from the beginning, and Your plans for me are of peace and not of evil, to give me an expected end. So I will acknowledge You in all my ways, and I will trust You to direct my paths. Order my steps in Your word, and let any orderings of mine bow to Yours. In the name of Jesus, the Wisdom of God, Amen.',
     reflectionQuestion: 'What decision are you facing right now that you need to bring fully before God, seeking His wisdom rather than your own?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Newman, 1833). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -1095,26 +1097,27 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'God goes with His people on every journey. Scripture is full of stories of God accompanying His people through deserts, seas, and foreign lands. As you travel, you can trust that the God who guides your path is already at your destination. Prayer before travel is a declaration that our safety is in His hands.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Mungu huwaandama watu wake katika kila safari. Maandiko yamejaa hadithi za Mungu kuwaandama watu wake jangwani, baharini, na katika nchi za kigeni. Unaposafiri, unaweza kumtumainia Yule Mungu anayeongoza njia yako — kwani Yeye tayari yupo kwenye marudio yako. Sala kabla ya safari ni tamko la kwamba usalama wetu uko mikononi Mwake.',
     prayerEnglish:
       'Lord God, as I prepare for this journey, I commit my way into Your hands. Go before me and prepare the way. Protect me and all who travel with me from accidents and danger. Give safe arrival to those I love. May I be a blessing wherever I go, and may Your presence be with me throughout this journey. In Jesus\' name, Amen.',
     prayerKiswahili:
       'Bwana Mungu, ninapojitayarisha kwa safari hii, nakomea njia yangu mikononi Mwako. Tangulia mbele yangu na utengeneze njia. Ninda mimi na wote wanaosafiri nami mbali na ajali na hatari. Wafikishe salama wale ninaoWapenda. Niwe baraka popote niendapo, na uwepo Wako uwe nami katika safari yote. Kwa jina la Yesu, Amina.',
     hymnEnglish: {
       title: 'Guide Me, O Thou Great Redeemer',
-      author: 'William Williams (translated by William Williams and Peter Williams)',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      author: 'William Williams; English translation by Peter Williams',
+      year: 1745,
+      source: 'Public domain, Welsh original published 1745; English translation published 1771',
       lyrics:
-        'Guide me, O Thou great Redeemer,\nPilgrim through this barren land;\nI am weak, but Thou art mighty;\nHold me with Thy powerful hand.',
+        'Guide me, O Thou great Redeemer,\nPilgrim through this barren land;\nI am weak, but Thou art mighty;\nHold me with Thy powerful hand.\nBread of heaven, Bread of heaven,\nFeed me till I want no more;\nFeed me till I want no more.\n\nOpen now the crystal fountain,\nWhence the healing stream doth flow;\nLet the fiery, cloudy pillar\nLead me all my journey through.\nStrong Deliverer, strong Deliverer,\nBe Thou still my Strength and Shield;\nBe Thou still my Strength and Shield.',
     },
     hymnKiswahili: {
       title: 'Niongoze, Mkombozi Mkuu',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Niongoze, Ee Mkombozi Mkuu,\nMsafiri katika nchi hii ya ukame;\nMimi ni dhaifu, lakini Wewe ni mwenye nguvu;\nNishike kwa mkono Wako wa nguvu.',
+        'Niongoze, Ee Mkombozi Mkuu,\nMsafiri katika nchi hii ya ukame;\nMimi ni dhaifu, lakini Wewe ni mwenye nguvu;\nNishike kwa mkono Wako wa nguvu.\nChakula cha mbinguni, Chakula cha mbinguni,\nNilishe hadi sitamwagi zaidi;\nNilishe hadi sitamwagi zaidi.\n\nFungua sasa chemchemi ya mwanga,\nAmbako mkondo wa uponyaji unatoka;\nNguzo ya moto na wingu niongoze\nKatika safari yangu yote.\nMkombozi Mwenye Nguvu, Mkombozi Mwenye Nguvu,\nWewe uwe Nguvu na Ngao yangu;\nWewe uwe Nguvu na Ngao yangu.',
     },
     blessing:
       'May the Lord preserve your going out and your coming in, and may you arrive safely at your destination under His watchful care. (Based on Psalm 121:7–8)',
@@ -1127,13 +1130,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord God, as I prepare for this journey, I commit my way into Your hands. Go before me and prepare the way.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Lord God, my help and my keeper, before I take the first step of this journey I pause to commit the whole of it to You. You are the God who neither slumbers nor sleeps, and the guardian of every going out and coming in. I will not lift my foot over the threshold of this day\'s travel without first placing the road itself into Your hands.\n\nGo before me, Lord. You have promised that the LORD, He it is that doth go before thee; He will be with thee, He will not fail thee, neither forsake thee. So travel ahead of me — to the stations and stops I have planned, and to the ones I have not planned. Prepare the people I will meet, the delays I will face, and the details I have forgotten. Where I cannot see, You already are.\n\nPreserve me and all who travel with me. Keep every vehicle, every vessel, every road and rail and runway within Your watch. Rebuke accidents and danger far from us, guard the drivers and pilots and all who carry us, and give alertness and wisdom to every hand on every wheel. Uphold the loved ones I leave at home and the loved ones I travel toward, and bring us all together again in Your time with joy.\n\nBe my provision along the way, Bread of heaven. Feed me with the bread that endures, and let the crystal fountain of Your grace flow where I am thirsty. Let the fiery, cloudy pillar of Your presence lead me through every barren stretch of this journey, and be You still my strength and shield when the way is long and the hours are heavy.\n\nMake me a blessing wherever I go. Set a guard over my mouth and my temper among strangers; let me be patient in queues, kind to the anxious, generous to the one who serves me, and bold to speak a good word for You when You open the door. Where I am tempted to grumble about delays, remind me that even the waiting is part of the way You have ordered; teach me to travel like a pilgrim, not merely a passenger.\n\nAnd when the journey is done, Lord, and I arrive where You are sending me, put a song of thanksgiving in my mouth. I will acknowledge Your protection, testify to Your faithfulness, and give You the glory for every safe mile. The Lord shall preserve my going out and my coming in, from this time forth, and even for evermore. In Jesus\' name, Amen.',
     reflectionQuestion: 'As you travel, how can you be intentional about carrying God\'s presence into the places you visit?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Williams, 1745; English trans. Peter Williams, 1771). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -1160,7 +1164,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'The peace that God gives is not the absence of trouble but a deep, settled confidence in His goodness even in the middle of trouble. Jesus left His disciples His own peace — a peace that the world cannot manufacture or take away. This peace comes through prayer, through surrendering our worries to God, and through keeping our mind fixed on Him.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Amani anayotoa Mungu si kukosekana kwa shida, bali utulivu wa ndani uliowekwa vizuri katika wema wake hata katikati ya shida. Yesu aliwaachia wanafunzi wake amani yake mwenyewe — amani ambayo dunia haiwezi kuitengeneza wala kuichukua. Amani hii huja kupitia sala, kupitia kuwachilia wasiwasi wetu kwa Mungu, na kupitia kuishikilia akili yetu kwake.',
     prayerEnglish:
       'Lord Jesus, I receive the peace that You have promised. I lay down my worries, my fears, and my troubled thoughts at Your feet. Guard my mind and heart with Your peace that is beyond all human understanding. Where there is conflict, let me be a peacemaker. Where there is inner turmoil, speak Your word of peace over my soul. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -1168,18 +1173,18 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'It Is Well With My Soul',
       author: 'Horatio G. Spafford',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1876,
+      source: 'Public domain, text written 1873; first published 1876 in Gospel Hymns No. 2',
       lyrics:
-        'When peace, like a river, attendeth my way,\nWhen sorrows like sea billows roll;\nWhatever my lot, Thou hast taught me to say,\nIt is well, it is well with my soul.',
+        'When peace, like a river, attendeth my way,\nWhen sorrows like sea billows roll;\nWhatever my lot, Thou hast taught me to say,\nIt is well, it is well with my soul.\n\nMy sin—oh, the bliss of this glorious thought!—\nMy sin, not in part but the whole,\nIs nailed to the cross, and I bear it no more,\nPraise the Lord, praise the Lord, O my soul!',
     },
     hymnKiswahili: {
       title: 'Roho Yangu Iko Sawa',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Wakati amani, kama mto, inaandamana na njia yangu,\nWakati huzuni kama mawimbi ya bahari zinavyopiga;\nLolote hali yangu, umenifundisha kusema,\nIko sawa, iko sawa na roho yangu.',
+        'Wakati amani, kama mto, inaandamana na njia yangu,\nWakati huzuni kama mawimbi ya bahari zinavyopiga;\nLolote hali yangu, umenifundisha kusema,\nIko sawa, iko sawa na roho yangu.\n\nDhambi yangu — heri ya wazo hili tukufu! —\nDhambi yangu, si kwa sehemu bali yote,\nImesulubiwa msalabani, na sichukui tena,\nSifa kwa Bwana, sifa kwa Bwana, ee roho yangu!',
     },
     blessing:
       'May the Lord of peace himself give you peace always in every way. The Lord be with you all. (2 Thessalonians 3:16, KJV)',
@@ -1192,13 +1197,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord Jesus, I receive the peace that You have promised. I lay down my worries, my fears, and my troubled thoughts at Your feet.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Lord Jesus, before I ask You for anything else, I thank You for the legacy You left with Your own hands: Peace I leave with you, my peace I give unto you. Not as the world giveth. The world gives peace that is borrowed, circumstantial, and quickly repossessed; the peace You give is Your own, purchased with Your blood, and no thief can carry it away. So I come to receive today what You have already given.\n\nI lay down my worries, my fears, and my troubled thoughts at Your feet — all of them, not just the ones it is respectable to mention. The fears about my future and my family, the rehearsals of old conversations, the imagined catastrophes that play in the small hours, the weight I carry in my body and cannot name. You have said, Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. So I make them known. I hand You the whole of it, and I refuse to take it back from Your hands when I rise from my knees.\n\nGuard my mind and heart with Your peace that passeth all understanding. Stand sentry at the gates of my thoughts, that no anxiety may pass in without Your leave. When the billows roll — and they will roll — let the river of Your peace run deeper than the sea of my trouble. Whatever my lot, You have taught me to say, and I say it now by faith: it is well, it is well with my soul.\n\nFor every turmoil in me that has a root in sin, I come to the cross: my sin, not in part but the whole, is nailed there, and I bear it no more. Forgive what is unforgiven, settle what is unsettled, and quiet what no circumstance can quiet. Thou wilt keep him in perfect peace, whose mind is stayed on Thee, because he trusteth in Thee — so I stay my mind on You, and I trust You with what I cannot fix.\n\nMake me a peacemaker wherever You place me. Where there is conflict, let me not carry fire to the fight but water. Give me words that turn away wrath, the courage to seek forgiveness, the grace to grant it quickly, and the humility to be the first to lay down a weapon. Let my home, my work, and my church be measurably quieter places because I was in them today.\n\nAnd at the end of this day, Lord, when I cannot sleep for thinking, garrison my heart. Let Your peace, which keeps hearts and minds through Christ Jesus, keep mine through the night watch. I will not be afraid, neither will I let my heart be troubled, because the God of peace Himself is with me. In the name of Jesus, my peace, Amen.',
     reflectionQuestion: 'What worry are you carrying right now that you have not yet truly surrendered to God in exchange for His peace?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Spafford, 1873; published 1876). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -1225,7 +1231,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Salvation is the greatest gift God has ever given — the rescue of broken human beings from sin and its consequences through the life, death, and resurrection of Jesus Christ. It is received by faith, not earned by works. No one is too far gone to be saved, and no sin is too great for God\'s grace to cover.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Wokovu ni zawadi kubwa kabisa ambayo Mungu amewahi kutoa — kuwakomboa wanadamu waliovunjika kutoka dhambini na matokeo yake kupitia maisha, kifo, na ufufuo wa Yesu Kristo. Hupokelewa kwa imani, wala hautimizwi kwa matendo. Hakuna aliye mbali mno asiyeokokeka, wala hakuna dhambi kubwa mno isiyoweza kufunikwa na neema ya Mungu.',
     prayerEnglish:
       'Lord Jesus, I believe that You are the Son of God. I believe that You died for my sins and rose from the dead. I confess that I have sinned and I cannot save myself. I turn from my sin and I turn to You. Come into my life as my Lord and Saviour. I receive Your gift of salvation. Write my name in the Book of Life. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -1233,18 +1240,18 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'Just As I Am',
       author: 'Charlotte Elliott',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1835,
+      source: 'Public domain, written 1835; first published 1836 in The Christian Remembrancer',
       lyrics:
-        'Just as I am, without one plea,\nBut that Thy blood was shed for me,\nAnd that Thou bidd\'st me come to Thee,\nO Lamb of God, I come, I come.',
+        'Just as I am, without one plea,\nBut that Thy blood was shed for me,\nAnd that Thou bidd\'st me come to Thee,\nO Lamb of God, I come, I come.\n\nJust as I am, and waiting not\nTo rid my soul of one dark blot,\nTo Thee whose blood can cleanse each spot,\nO Lamb of God, I come, I come.',
     },
     hymnKiswahili: {
       title: 'Ninavyokuwa Mimi',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Ninavyokuwa mimi, bila utetezi wowote,\nIsipokuwa kwamba damu yako ilimwagwa kwa ajili yangu,\nNa kwamba unaniita kukuja Kwako,\nEe Mwana-Kondoo wa Mungu, ninakuja, ninakuja.',
+        'Ninavyokuwa mimi, bila utetezi wowote,\nIsipokuwa kwamba damu yako ilimwagwa kwa ajili yangu,\nNa kwamba unaniita kukuja Kwako,\nEe Mwana-Kondoo wa Mungu, ninakuja, ninakuja.\n\nNinavyokuwa mimi, wala kusubiri\nKuondoa roho yangu dobo moja la giza,\nKwako ambaye damu yako inaweza kusafisha kila dobo,\nEe Mwana-Kondoo wa Mungu, ninakuja, ninakuja.',
     },
     blessing:
       'May the Lord confirm in your heart the assurance of your salvation, and may you know beyond all doubt that you are His beloved child. (Based on Romans 8:16)',
@@ -1257,13 +1264,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord Jesus, I believe that You are the Son of God. I believe that You died for my sins and rose from the dead.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Lord Jesus, I come to You just as I am — without one plea, except that Your blood was shed for me. I do not come because I have cleaned myself up first; I come because You have bidden me come. I come without a prepared speech, without a list of credentials, without a bargaining position. I come as a sinner to a Saviour, and that is the only qualification You have ever asked of me.\n\nI believe that You are the Son of God, that You were born of a virgin, lived the life I could not live, and died the death I deserved to die. I believe You were buried, and that on the third day God raised You from the dead, and that You are alive forevermore, seated at the right hand of the Father, with a name above every name. I confess with my mouth the Lord Jesus and I believe in my heart that God hath raised You from the dead, and I take Your word that by this I am saved.\n\nI confess my sin plainly. I have sinned against You in thought, word, and deed; I have sinned by what I have done and by what I have left undone. I have not loved You with my whole heart, and I have not loved my neighbour as myself. I cannot save myself, and I have stopped trying to. My goodness is not good enough, and my failure is not too great for Your grace.\n\nSo today I turn from my sin and I turn to You. Come into my life as my Lord and my Saviour. Take Your throne in my heart and rule there without rival. I receive Your gift of salvation — not wages I have earned but a gift You have offered, so that I could never boast and never lose it by debt. Wash me in Your blood, cleanse me from all unrighteousness, and make me a new creation: old things passed away, all things become new.\n\nWrite my name in the Book of Life, and seal me with the Holy Spirit of promise as the earnest of my inheritance. When the accuser brings up my past, let the record show what You have written over it: paid in full. When doubt comes, and it will come, steady me with the promises of God — that whoever believeth in You should not perish but have everlasting life, and that no one can pluck me out of Your hand. Grant me full assurance, not because of how I feel today, but because of what You have declared.\n\nNow, Lord, make my salvation visible. Fill me with Your Spirit, give me a hunger for Your Word, a love for Your people, and a burden for those who do not yet know You. Set someone on my path today who needs to hear what You have done for me, and give me the courage and the words to tell them. Let my whole life be a thank-you for a gift I could never repay, until that day when I see You as You are, and my faith becomes sight. In Your precious name, Amen.',
     reflectionQuestion: 'Have you personally received God\'s gift of salvation, and if so, who can you share that good news with today?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Elliott, 1835; published 1836). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -1290,7 +1298,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Addiction is a form of bondage that affects the body, mind, and spirit. Recovery is possible — not through willpower alone but through the grace of God, the support of community, and often professional help. Scripture assures us that God always provides a way of escape from temptation, and that Christ has already purchased our freedom.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Uraibu ni aina ya kifungo inayoathiri mwili, akili, na roho. Kupona kunawezekana — si kwa nguvu ya utashi peke yake, bali kwa neema ya Mungu, kwa msaada wa jumuiya, na mara nyingi kwa msaada wa kitaalamu. Maandiko yanatuhakikishia kwamba Mungu daima hutoa njia ya kutoroka katika majaribu, na kwamba Kristo ameshanunua uhuru wetu kwa damu yake.',
     prayerEnglish:
       'Lord Jesus, I am in bondage and I cannot break free on my own. I bring this addiction before You and I ask for Your power to set me free. Break every chain. Renew my mind and strengthen my will. Send the right people alongside me in this journey. Help me not to be ashamed to ask for help, and remind me that Your grace is sufficient for every weakness. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -1298,18 +1307,18 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'He Leadeth Me',
       author: 'Joseph H. Gilmore',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1862,
+      source: 'Public domain, written 1862; published 1862',
       lyrics:
-        'He leadeth me, O blessed thought!\nO words with heavenly comfort fraught!\nWhate\'er I do, where\'er I be,\nStill \'tis God\'s hand that leadeth me.',
+        'He leadeth me, O blessed thought!\nO words with heavenly comfort fraught!\nWhate\'er I do, where\'er I be,\nStill \'tis God\'s hand that leadeth me.\n\nSometimes \'mid scenes of deepest gloom,\nSometimes where Eden\'s bowers bloom,\nBy waters still, over troubled sea,\nStill \'tis God\'s hand that leadeth me.',
     },
     hymnKiswahili: {
       title: 'Yeye Ananiongoza',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Yeye ananiongoza, wazo la baraka!\nManeno yenye faraja ya mbinguni!\nLolote nifanyalo, popote nilipo,\nBado ni mkono wa Mungu unaoongoza.',
+        'Yeye ananiongoza, wazo la baraka!\nManeno yenye faraja ya mbinguni!\nLolote nifanyalo, popote nilipo,\nBado ni mkono wa Mungu unaoongoza.\n\nWakati mwingine katika giza kuu,\nWakati mwingine ambapo bustani za Edeni zinachanua,\nKando ya maji tulivu, juu ya bahari ya machafuko,\nBado ni mkono wa Mungu unaoongoza.',
     },
     blessing:
       'May the Lord break every chain, restore your freedom in Christ, and surround you with the community you need to walk in lasting recovery. (Based on Luke 4:18)',
@@ -1322,13 +1331,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord Jesus, I am in bondage and I cannot break free on my own. I bring this addiction before You and I ask for Your power to set me free.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Lord Jesus, I come to You with empty hands and an honest mouth. I am in bondage, and I have stopped pretending otherwise — not to the alcohol, the drugs, the gambling, the screen, the food, or whatever shape my chains have taken, but to the lie that I can manage this myself. I cannot break free alone. I have tried resolve, promises, shame, and starting over on Mondays, and I have watched every one of them fail. So today I bring the whole weight of this addiction and lay it before You.\n\nBreak the chains, Lord. Every one of them, by name: the physical craving, the mental obsession, the emotional emptiness I have been filling with things that cannot fill it, the habits that have worn ruts into my days, and the shame that keeps me hiding and drives me back. You came to proclaim liberty to the captives and the opening of the prison to them that are bound, and I ask You to do exactly that in me. It is for freedom that You have made me free, and I refuse to be entangled again with the yoke of bondage.\n\nRenew my mind. Where addiction has rewritten my thoughts, restore the truth. Where the craving lies to me that this time it will be different, let me hear the voice that says, there hath no temptation taken you but such as is common to man: but God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way of escape. Open my eyes to the way of escape You have already provided — and give me the reflexes to take it, at the very moment the pressure comes, not a minute later.\n\nSend people, Lord. Free me from the isolation in which this thing has grown, and give me the humility to receive what You send. Guide me to professional counselling, a recovery programme, a doctor, or a pastor as You see fit, and let me not be too proud or too ashamed to walk through that door. Give me one or two trusted believers with whom I can be completely honest — people who will ask me hard questions, pray for me when I cannot pray, and stand beside me when the hour is darkest. Unite me to a church where Your grace is spoken louder than my failures.\n\nGuard my days and my places. Give me wisdom to remove myself from the people, the rooms, the routes, and the hours where I have always fallen, and fill the emptied space with good things: Your Word hidden in my heart, prayer that is honest, work that is useful, rest that is real, and the fellowship of people who remind me who I am becoming. When the Accuser says I will always be what I was, let Your grace answer him: not by my strength, but by the Spirit, the fruit of which is self-control.\n\nAnd when I stumble, Lord — for the road of recovery is not a straight line — do not let me stay down. Convict me without crushing me, pick me up quickly, and set my feet back on the path. Your mercies are new every morning, and Your grace is sufficient for every weakness. Then, in Your time, take my story of chains and make it a testimony of freedom for someone still inside theirs. Keep me, day by day, one day at a time, until the day I stand wholly free. In Jesus\' name, Amen.',
     reflectionQuestion: 'What specific step of accountability or help will you take today in your journey toward freedom?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Gilmore, 1862). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
 ]
