@@ -695,7 +695,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Work is a gift from God, and we honour Him when we bring diligence, honesty, and integrity to our daily work. Whether you work in an office, a farm, a home, or a market, every task done with a heart for God is an act of worship. Bring your business concerns, your colleagues, and your ambitions before the Lord.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Kazi ni zawadi kutoka kwa Mungu, na tunamtukuza tunapoiletea bidii, uaminifu, na uadilifu katika kazi zetu za kila siku. Iwe unafanya kazi ofisini, shambani, nyumbani, au sokoni, kila kazi iliyochezwa kwa moyo wa kumtumikia Mungu ni ibada. Mlete Bwana wasiwasi wa biashara yako, wenzako wa kazi, na matamanio yako mbele Yake katika sala.',
     prayerEnglish:
       'Lord God, I commit my work and business to You today. Give me wisdom to make good decisions. Help me to work with integrity, diligence, and excellence. Guard me from dishonesty and from shortcuts that dishonour You. Provide for my needs through the work of my hands, and use my work as a way to bless others. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -703,18 +704,18 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'Take My Life and Let It Be',
       author: 'Frances Ridley Havergal',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1874,
+      source: 'Public domain, published 1874',
       lyrics:
-        'Take my life, and let it be\nConsecrated, Lord, to Thee;\nTake my moments and my days,\nLet them flow in ceaseless praise.',
+        'Take my life, and let it be\nConsecrated, Lord, to Thee;\nTake my moments and my days,\nLet them flow in ceaseless praise.\n\nTake my hands, and let them move\nAt the impulse of Thy love;\nTake my feet, and let them be\nSwift and beautiful for Thee.',
     },
     hymnKiswahili: {
       title: 'Chukua Maisha Yangu',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Chukua maisha yangu, yatengwe,\nKwa utukufu wako, Bwana;\nChukua saa zangu na siku zangu,\nZitiririke katika sifa zisizokoma.',
+        'Chukua maisha yangu, yatengwe,\nKwa utukufu wako, Bwana;\nChukua saa zangu na siku zangu,\nZitiririke katika sifa zisizokoma.\n\nChukua mikono yangu, isogeze\nKwa msukumo wa upendo Wako;\nChukua miguu yangu, iwe\nYa haraka na ya kupendeza kwako.',
     },
     blessing:
       'May the Lord prosper the work of your hands and give you favour in all that you undertake for His glory. (Based on Psalm 90:17)',
@@ -727,13 +728,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord God, I commit my work and business to You today. Give me wisdom to make good decisions.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Lord God, maker of heaven and earth, before whom every labour and every ledger lies open, I bring You my work today. Your Word says, "Whatsoever ye do, do it heartily, as to the Lord, and not unto men." Whatever my hands find to do this day — the emails, the meetings, the soil, the sales, the endless small tasks — I set it before You as an offering. Establish the work of my hands, O God, and let it stand.\n\nGive me wisdom, Father, for every decision this work requires. You have promised, "Commit thy works unto the LORD, and thy thoughts shall be established." So I commit to You the deals I am negotiating, the people I must hire or release, the prices I must set, and the plans I have made for tomorrow. Where my judgement is clouded by pressure or fear of lack, speak clarity into my mind. Order my steps, and keep me from both rashness and paralysis.\n\nGuard my integrity, Lord. Let me never gain by deceit what I could not gain honestly. When a shortcut offers itself — the padded invoice, the hidden defect, the promised hour not worked, the tax left unpaid — give me the courage to walk the longer honest road. Let my yes be yes and my no be no. May those who do business with me find that my word can be trusted, and may they come to ask why.\n\nProvide for me and for those who depend on me through the work of my hands. You fed Elijah by the brook and multiplied the widow\'s oil; You notice sparrows and count hairs. I do not ask for riches, but for daily bread with dignity, margins enough for generosity, and freedom from the terror of want. Where this season is lean, teach me contentment; where it is plentiful, guard me from greed.\n\nBless the people connected to my work — the colleagues who frustrate me and the ones who carry me, the clients and customers, the employees whose livelihoods are tied to my decisions. Let me treat each one as a soul for whom Christ died, never a mere resource. Make this workplace, this market, this business a place where Your kingdom comes quietly into ordinary days.\n\nAnd teach me to rest, Lord, for You rested, and You built rest into the rhythm of creation. I do not live by my labour but by Your grace. Keep my ambition from eating my worship, my family, and my health. Receive this week\'s work as worship, and on the last day, may I hear, "Well done, thou good and faithful servant." In Jesus\' name, Amen.',
     reflectionQuestion: 'How would your approach to your work change if you consciously did it as an act of worship to God?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Havergal, 1874). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -760,7 +762,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Grief is a natural and deeply human response to loss. Scripture does not ask us to pretend we are fine when we are not. Even Jesus wept at the grave of Lazarus. God draws especially near to the broken-hearted, and in our deepest sorrow His presence is our comfort and our strength. Grief is not a sign of weak faith — it is a sign of love.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Huzuni ni jibu la kibinadamu na la kina kwa msiba. Maandiko hayatutakidi tujionyeshe kuwa tuko vizuri wakati hatuko. Hata Yesu mwenyewe alilia kwenye kaburi la Lazaro. Mungu hujikaribia zaidi kwa wale wenye moyo uliovunjika, na katika huzuni yetu ya kina uwepo Wake ndio faraja na nguvu zetu. Huzuni si ishara ya imani dhaifu — ni ishara ya upendo.',
     prayerEnglish:
       'Heavenly Father, I am broken. The weight of this loss is more than I can carry alone. I bring my grief to You, knowing You are near to the broken-hearted. Hold me in this pain. Help me not to grieve as those who have no hope, but to trust that You hold the ones I love. Give me strength to face each day, comfort in the night, and hope for the future. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -768,18 +771,18 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'Abide With Me',
       author: 'Henry Francis Lyte',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1847,
+      source: 'Public domain, written by Lyte in 1847; published posthumously 1848',
       lyrics:
-        'Abide with me; fast falls the eventide;\nThe darkness deepens; Lord, with me abide;\nWhen other helpers fail and comforts flee,\nHelp of the helpless, oh, abide with me!',
+        'Abide with me; fast falls the eventide;\nThe darkness deepens; Lord, with me abide;\nWhen other helpers fail and comforts flee,\nHelp of the helpless, oh, abide with me!\n\nSwift to its close ebbs out life\'s little day;\nEarth\'s joys grow dim, its glories pass away;\nChange and decay in all around I see;\nO Thou who changest not, abide with me.',
     },
     hymnKiswahili: {
       title: 'Kaa Nami Bwana',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Kaa nami Bwana, jioni inakuja haraka,\nGiza linakua; Bwana, kaa nami;\nWasaidizi wengine wanapungukia, faraja zinaisha,\nMsaada wa wasio na msaada, kaa nami!',
+        'Kaa nami Bwana, jioni inakuja haraka,\nGiza linakua; Bwana, kaa nami;\nWasaidizi wengine wanapungukia, faraja zinaisha,\nMsaada wa wasio na msaada, kaa nami!\n\nSiku ya maisha inafifika kwa haraka;\nFuraha za dunia zinapungua, utukufu wake unaondoka;\nMabadiliko na kuoza kwa kila kitu naona;\nWewe usiyebadilika, kaa nami!',
     },
     blessing:
       'May the God of all comfort fill your heart with His peace that passes understanding, and may He restore your joy in due season. (Based on 2 Corinthians 1:3–4)',
@@ -792,13 +795,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Heavenly Father, I am broken. The weight of this loss is more than I can carry alone.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Father of mercies and God of all comfort, I come to You with empty hands and a heavy heart. You have promised to be near to those who are of a broken heart, and You have never once broken that promise. So I come, not with tidy words, but with the ache itself, and I lay it at Your feet.\n\nLord, You wept at the tomb of Your friend, though You knew the ending of the story. That tears me apart and holds me together at once: You know what this feels like. You are not a God who watches grief from a distance. Into Your hands I bring the one I have lost — every memory, every laugh, every unfinished conversation, every goodbye I did not get to say.\n\nI will not pretend before You. Like the psalmists, I will pour out my complaint. Some days the sorrow is a wave; some days it is a fog that will not lift; some days it ambushes me in a song or a smell. You are not offended by my honesty. Take this lament and make it a prayer, for You receive even our groanings.\n\nBut let me not grieve as those who have no hope. The same Lord who said "Lazarus, come forth" has defeated death, and those who sleep in Him will rise. Until that morning, hold the one I love in the light of Your presence, where there is fullness of joy.\n\nGive me grace for the smallest things — the getting up, the eating, the answering of kind questions, the facing of the empty chair. Send friends who will sit silently and wisely, who will not rush my healing. Guard me from both despair and from pretending. When the nights are longest, be my song in the night; when the mornings come gray, be my new mercy.\n\nAnd in Your time, restore my joy — not the old joy, which knew nothing of this, but a deeper one, that carries the wound and still knows how to give thanks. Until then, abide with me. Fast falls the eventide; abide with me. In Jesus\' name, Amen.',
     reflectionQuestion: 'What loss are you carrying today, and are you willing to bring it honestly before God in prayer?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Lyte, 1847). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -825,26 +829,27 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Fear is one of the most common human experiences, and God addresses it more than any other emotion in Scripture. His most frequent command is "Do not fear." This is not because fear is shameful but because God wants us to know that His presence makes courage possible. Anxiety and fear can be brought to God and exchanged for His peace.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Hofu ni mojawapo ya vipengele vya kawaida vya maisha ya binadamu, na Mungu anazungumza nacho mara nyingi zaidi kuliko hisia nyingine yoyote katika Maandiko. Amri Yake inayojirudia zaidi ni "Usiogope." Hii si kwa sababu hofu ni aibu, bali kwa sababu Mungu anataka tujue kwamba uwepo Wake huifanya ujasiri kuwazekana. Hofu na wasiwasi vinaweza kuletwa kwa Mungu na kubadilishwa na amani Yake.',
     prayerEnglish:
       'Lord God, I confess that I am afraid. I bring this fear to You and ask You to replace it with Your perfect peace. You have not given me a spirit of fear, but of power, of love, and of a sound mind. Help me to cast all my anxiety on You, knowing that You care for me. Guard my mind and my heart in Christ Jesus. In Jesus\' name, Amen.',
     prayerKiswahili:
       'Bwana Mungu, nakiri kwamba ninaogopa. Ninaleta hofu hii kwako na kukuomba uibadilishe kwa amani yako kamili. Hukunitolea roho ya woga, bali ya nguvu, ya upendo, na ya akili timamu. Nisaidie kutupa wasiwasi wangu wote kwako, nikijua kwamba unanijali. Linda akili na moyo wangu katika Kristo Yesu. Kwa jina la Yesu, Amina.',
     hymnEnglish: {
       title: 'Be Still, My Soul',
-      author: 'Katharina A. von Schlegel (translated by Jane Laurie Borthwick)',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      author: 'Katharina A. von Schlegel (translated by Jane Laurie Borthwick, 1855)',
+      year: 1752,
+      source: 'Public domain, German original published 1752; English translation 1855',
       lyrics:
-        'Be still, my soul: the Lord is on thy side;\nBear patiently the cross of grief or pain;\nLeave to thy God to order and provide;\nIn every change He faithful will remain.',
+        'Be still, my soul: the Lord is on thy side;\nBear patiently the cross of grief or pain;\nLeave to thy God to order and provide;\nIn every change He faithful will remain.\n\nBe still, my soul: thy God doth undertake\nTo guide the future as He has the past;\nThy hope, thy confidence, let nothing shake;\nAll now mysterious shall be bright at last.',
     },
     hymnKiswahili: {
       title: 'Utulie, Roho Yangu',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Utulie, roho yangu, Bwana yuko upande wako,\nVumilia kwa subira msalaba wa huzuni;\nMwaache Mungu wako kupanga na kutoa;\nKatika kila mabadiliko yeye atakuwa mwaminifu.',
+        'Utulie, roho yangu, Bwana yuko upande wako,\nVumilia kwa subira msalaba wa huzuni;\nMwaache Mungu wako kupanga na kutoa;\nKatika kila mabadiliko yeye atakuwa mwaminifu.\n\nUtulie, roho yangu, Mungu wako amejitolea\nKukuongoza siku zijazo kama alivyokua zamani;\nTumaini lako na uaminifu, usikuvurugwe na chochote;\nYote yenye siri sasa yatakuwa na mwangaza mwishowe.',
     },
     blessing:
       'May the peace of God, which passes all understanding, keep your heart and mind through Christ Jesus. (Philippians 4:7, KJV)',
@@ -857,13 +862,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord God, I confess that I am afraid. I bring this fear to You and ask You to replace it with Your perfect peace.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Sovereign Lord, Your Word comes to me again this day with the command that outnumbers every other: "Fear thou not; for I am with thee: be not dismayed; for I am thy God." I confess that I am afraid. I name my fears before You now — the ones I speak of and the ones I have never said aloud. You have not given me a spirit of fear, but of power, and of love, and of a sound mind. I refuse to live from the spirit of fear any longer.\n\nYou promise to strengthen me, to help me, to uphold me with the right hand of Your righteousness. So I bring You the anxious thoughts that circle my mind like birds that will not land: the future I cannot see, the outcomes I cannot control, the people whose opinions I cannot command. I cast all my care upon You, for You care for me. Take what I cannot carry.\n\nGuard the gates of my mind. When fear knocks, let Your Word answer. When my imagination builds disasters at midnight, remind me that the same God who kept Daniel in the lions\' den and Peter in the prison keeps me. Feed my thoughts with truth and starve them of what only feeds anxiety — the endless scrolling, the borrowed troubles, the what-ifs without a single promise of Yours in them.\n\nGive me peace that passes understanding to garrison my heart and my thoughts in Christ Jesus. Let it guard my sleep tonight and my waking tomorrow. Where fear has made me small — silent when I should speak, still when I should move, absent where I should be present — give me courage to obey You one step at a time. Courage is not the absence of fear but the fear that trusts You anyway.\n\nLord, I entrust to You the specific situations I have named. You have never been early, never been late, and never been absent. Do what only You can do in them, and while You work, teach my soul to be still and know that You are God. Not my strength, not my foresight, not my stockpiles — You are my refuge and my very present help in trouble.\n\nAnd when the morning comes, let me rise with a sound mind and a steady heart, knowing that my times are in Your hands. Be Thou my vision, my courage, and my rest, now and until the day I see You face to face and fear is finally and forever gone. In Jesus\' name, Amen.',
     reflectionQuestion: 'What specific fear are you holding onto that you have not yet truly surrendered to God?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Schlegel 1752; Borthwick translation 1855). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -890,7 +896,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Forgiveness is one of the most difficult and most important commands in Scripture. It does not mean pretending the hurt did not happen or that the wrong was acceptable. Rather, it means releasing the right to revenge and entrusting justice to God. Forgiveness is an act of will, often long before it becomes a feeling, and it sets the forgiver free as much as the forgiven.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Msamaha ni mojawapo ya amri ngumu zaidi na pia muhimu zaidi katika Maandiko. Haimaanishi kuiga kwamba maumivu hayakutokea au kwamba dhuluma ilikuwa sahihi. Badala yake, humaanishi kuachilia haki ya kulipiza kisasi na kumwachia Mungu hukumu. Msamaha ni kitendo cha mapenzi, mara nyingi muda mrefu kabla ya kuwa hisia, na huweka huru msamehewa kadiri anavyosameheaye.',
     prayerEnglish:
       'Lord Jesus, I choose to forgive those who have hurt me. I do not minimise the pain, but I release it to You. I ask for the grace to forgive as You have forgiven me — fully, freely, and without condition. Remove bitterness from my heart and replace it with Your compassion. Help me to live free from resentment. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -898,18 +905,18 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'Rock of Ages',
       author: 'Augustus M. Toplady',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1776,
+      source: 'Public domain, published in The Gospel Magazine, 1776',
       lyrics:
-        'Rock of Ages, cleft for me,\nLet me hide myself in Thee;\nLet the water and the blood,\nFrom Thy wounded side which flowed,\nBe of sin the double cure,\nSave from wrath and make me pure.',
+        'Rock of Ages, cleft for me,\nLet me hide myself in Thee;\nLet the water and the blood,\nFrom Thy wounded side which flowed,\nBe of sin the double cure,\nSave from wrath and make me pure.\n\nNot the labors of my hands\nCan fulfill Thy law\'s demands;\nCould my zeal no respite know,\nCould my tears forever flow,\nAll for sin could not atone;\nThou must save, and Thou alone.',
     },
     hymnKiswahili: {
       title: 'Mwamba wa Milele',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Mwamba wa milele, uliopasuka kwa ajili yangu,\nNiachie nijificha ndani Yako;\nMaji na damu kutoka upande wako ulioumia,\nIwe dawa mbili za dhambi zangu,\nNiokoe na ghadhabu na unitakase.',
+        'Mwamba wa milele, uliopasuka kwa ajili yangu,\nNiachie nijificha ndani Yako;\nMaji na damu kutoka upande wako ulioumia,\nIwe dawa mbili ya dhambi zangu,\nNiokoe na ghadhabu na unitakase.\n\nSi kazi za mikono yangu\nZinazoweza kutimiza maombi ya Sheria Yako;\nBidii yangu isipumzike, machozi yangu yatiririke milele,\nVyote havitoshi kufidia dhambi;\nWewe pekee unaokoa, Wewe pekee.',
     },
     blessing:
       'May the Lord fill your heart with His grace to forgive freely, and may you experience the deep freedom that comes from releasing every hurt into His hands. (Based on Colossians 3:13)',
@@ -922,13 +929,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Lord Jesus, I choose to forgive those who have hurt me. I do not minimise the pain, but I release it to You.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'Lord Jesus, who from the cross prayed for the very ones crucifying You — "Father, forgive them" — I come to the hardest command You ever gave. You said that if I do not forgive men their trespasses, neither will my Father forgive mine. So today, by an act of my will, I bring before You the person who hurt me, and I say their name into Your listening silence.\n\nYou know what they did, Lord. You watched it happen. I will not pretend it was small: it wounded me, it changed me, and it still echoes in nights I cannot sleep. You never asked me to call evil good. So I will not minimise the pain; I will simply stop carrying it alone. I lay the whole weight of it — the memory, the loss, the anger — down at the foot of Your cross.\n\nAnd now, with Your grace holding me up, I choose to forgive. I release them from the debt they owe me. I give up my right to revenge, my right to make them pay, my right to keep the account open. Vengeance belongs to You, and You repay justly; I hand the case over, and I close the ledger. This is not a feeling yet; some days it will need to be chosen again. Give me grace to sign this release every morning until my heart catches up with my will.\n\nHeal my memory, Lord. Where the wound replays itself, touch it with Your mercy. Pull up the root of bitterness before it grows and defiles many. Where I have rehearsed their offense like a litany, let me rehearse instead how much You forgave me — the ten thousand talents against my few pence. Make my astonishment at Your mercy bigger than my memory of their wrong.\n\nNow help me obey You further: bless them, Lord. Do for them what I would want done for me. Give them repentance if they need it, and peace whether or not they ever ask my pardon. Not for their sake only, but for mine — because You said that loving my enemies makes me a child of my Father in heaven.\n\nAnd set me free, Jesus. Free from resentment that eats its container, free from becoming a lesser, harder person because of what someone did to me. Fill the space where bitterness lived with Your compassion. If reconciliation is possible and wise, show me the way; if it is not, guard my heart from both hatred and guilt. Let my forgiveness cost what it costs and be as extravagant as Yours was for me. In Your name, Amen.',
     reflectionQuestion: 'Is there someone you are withholding forgiveness from today, and what would it take to release that burden to God?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Toplady, 1776). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
@@ -955,7 +963,8 @@ export const existingTopics: PrayerTopic[] = [
     ],
     simpleEnglishExplanation:
       'Repentance is more than feeling sorry — it is a turning away from sin and a turning toward God. Scripture assures us that God is faithful and just to forgive when we come to Him in genuine confession. There is no sin too great for the blood of Christ to cover. God does not reject a broken and contrite heart; He welcomes it.',
-    kiswahiliExplanation: '[Kiswahili explanation pending]',
+    kiswahiliExplanation:
+      'Toba ni zaidi ya kujihisi majuto — ni kugeuka kutoka dhambini na kuelekea kwa Mungu. Maandiko yanatuhakikishia kwamba Mungu ni mwaminifu na mwenye haki kusamehe tunapomjia kwa kukiri kweli. Hakuna dhambi kubwa mno isiyoweza kufunikwa na damu ya Kristo. Mungu haikatai moyo uliovunjika na ulionyenyea; unakaribishwa.',
     prayerEnglish:
       'Heavenly Father, I come before You with a repentant heart. I confess my sins to You — I have fallen short, I have chosen my own way, and I am sorry. Thank You that Your faithfulness and mercy are greater than my failure. I receive Your forgiveness. Help me to turn from sin and walk in the new life You have given me. In Jesus\' name, Amen.',
     prayerKiswahili:
@@ -963,18 +972,18 @@ export const existingTopics: PrayerTopic[] = [
     hymnEnglish: {
       title: 'Come, Thou Fount of Every Blessing',
       author: 'Robert Robinson',
-      year: 0,
-      source: 'Public domain, pre-1927',
+      year: 1757,
+      source: 'Public domain, written 1757; published 1759',
       lyrics:
-        'Come, Thou Fount of every blessing,\nTune my heart to sing Thy grace;\nStreams of mercy, never ceasing,\nCall for songs of loudest praise.',
+        'Come, Thou Fount of every blessing,\nTune my heart to sing Thy grace;\nStreams of mercy, never ceasing,\nCall for songs of loudest praise.\n\nHere I raise mine Ebenezer;\nHither by Thy help I\'m come;\nAnd I hope, by Thy good pleasure,\nSafely to arrive at home.',
     },
     hymnKiswahili: {
       title: 'Chanzo cha Kila Baraka',
-      author: 'Original hymn for My Daily Walk With God',
-      year: 0,
-      source: 'original',
+      author: 'Ellines Tech',
+      year: 2025,
+      source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Njoo, Chanzo cha kila baraka,\nUhirishe moyo wangu kuimba neema yako;\nMito ya rehema isiyokoma,\nInaitia nyimbo za sifa kuu.',
+        'Njoo, Chanzo cha kila baraka,\nUhirishe moyo wangu kuimba neema Yako;\nMito ya rehema isiyokoma,\nInaitia nyimbo za sifa kuu.\n\nHapa nainua jabali langu la shukrani;\nHadi hapa nimewasili kwa msaada Wako;\nNatumaini, kwa radhi Yako,\nKufika salama nyumbani.',
     },
     blessing:
       'May the Lord forgive you freely, cleanse you thoroughly, and restore to you the joy of His salvation. (Based on Psalm 51:12)',
@@ -987,13 +996,14 @@ export const existingTopics: PrayerTopic[] = [
     ],
     shortPrayer:
       'Heavenly Father, I come before You with a repentant heart. I confess my sins to You — I have fallen short, I have chosen my own way, and I am sorry.',
-    extendedPrayer: '[Extended prayer pending]',
+    extendedPrayer:
+      'God of mercy, You are faithful and just to forgive us our sins and to cleanse us from all unrighteousness. I come before You with a heart that is done hiding. Like the prodigal, I have taken my inheritance and gone to a far country, and like him, I have come to myself. I rise and come to my Father — not because I am worthy, but because You are.\n\nI confess my sins to You, specifically and without excuse. I name them, Lord — the things done and the things left undone, the words spoken and the words swallowed, the secret compromises, the pride dressed up as wisdom, the idols I have fed while Your altar grew cold. I have chosen my own way. Against You, You only, have I sinned. I am sorry, not only for the consequences but for the offense itself.\n\nThank You that Your mercy is greater than my failure. The blood of Jesus Christ Your Son cleanses me from all sin — not some, not most, all. You do not despise a broken and contrite heart; You have said the sacrifices of God are a broken spirit. So receive this brokenness, and do not leave me in it.\n\nNow, Lord, do in me what repentance means: turn me. Deliver me not only from the guilt of sin but from its power. Where my fall follows a pattern, expose the doorway — the hours, the places, the company, the small concessions that always precede the fall. Give me a hatred for what You hate and a love for what You love. Put off the old man; put on the new. Where I cannot walk alone, give me brothers and sisters, an honest confession, and the prayers of the church.\n\nRestore to me the joy of Your salvation, as David prayed, and uphold me with Your free Spirit. Let this be a time of refreshing from the presence of the Lord, as You promised through Your apostles. Let my testimony be like Peter\'s — the one who denied You thrice, restored, and made to feed Your sheep. My failure is not the end of my story; Your grace is.\n\nHere I raise my Ebenezer: hither by Your help I have come. Write over today\'s confession "absolved", blot out my transgressions according to the multitude of Your tender mercies, and make me a new creation in Christ Jesus. From this hour, help me keep short accounts with You, confessing quickly, turning fully, and walking in newness of life until the day I am finally like Him. In Jesus\' name, Amen.',
     reflectionQuestion: 'What specific area of your life is the Holy Spirit prompting you to bring before God in repentance today?',
-    completenessStatus: 'PARTIAL',
+    completenessStatus: 'COMPLETE',
     rightsMetadata: {
       scriptureSource: 'King James Version (KJV), public domain',
-      hymnSource: 'Public domain, pre-1927',
-      notes: '',
+      hymnSource: 'Public domain, pre-1928',
+      notes: 'English hymn: public domain (Robinson, 1757). Kiswahili hymn: Original Kiswahili rendition, © 2025 Ellines Tech',
     },
   },
   {
