@@ -1,7 +1,8 @@
 // Re-export types from their source files so consumers can import from @/types
-export type { BibleRef, Hymn, Situation } from '../data/situations'
+export type { Situation } from '../data/situations'
 export type { Lang } from '../data/i18n'
 export type { SectionId } from '../content'
+export type { BibleRef, Hymn, PrayerTopic } from './prayer'
 
 // App-only types (not defined elsewhere)
 export interface BookmarkItem {

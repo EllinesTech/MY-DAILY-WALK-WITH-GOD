@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { ChevronRight, Heart } from 'lucide-react'
 import { prayerTopics } from '../../content'
-import { SITUATIONS } from '../../data/situations'
-import type { Situation } from '../../types'
-import { SituationDetail } from './SituationDetail'
+import { allPrayerTopics } from '../../data/prayers'
+import type { PrayerTopic } from '../../types/prayer'
+import { PrayerDetail } from './PrayerDetail'
 
 interface Props {
   t: Record<string, string>
@@ -11,7 +11,7 @@ interface Props {
 
 export function PrayerView({ t }: Props) {
   const [prayer, setPrayer] = useState('')
-  const [selectedSituation, setSelectedSituation] = useState<Situation | null>(null)
+  const [selectedTopic, setSelectedTopic] = useState<PrayerTopic | null>(null)
 
   return (
     <div className="page narrow">
@@ -19,14 +19,14 @@ export function PrayerView({ t }: Props) {
       <h1>{t.prayerCentre}</h1>
       <p className="subtext">You can come to God just as you are. There is no perfect formula.</p>
 
-      {!selectedSituation && (
+      {!selectedTopic && (
         <>
           <h2 className="situations-heading">{t.lifeSituations}</h2>
           <p className="subtext">{t.lifeSituationsSubtext}</p>
           <div className="situations-grid">
-            {SITUATIONS.map(sit => (
-              <button key={sit.id} className="situation-card" onClick={() => setSelectedSituation(sit)}>
-                <b>{sit.title}</b>
+            {allPrayerTopics.map(topic => (
+              <button key={topic.id} className="situation-card" onClick={() => setSelectedTopic(topic)}>
+                <b>{topic.title}</b>
                 <ChevronRight size={15} />
               </button>
             ))}
@@ -34,11 +34,11 @@ export function PrayerView({ t }: Props) {
         </>
       )}
 
-      {selectedSituation && (
-        <SituationDetail situation={selectedSituation} onBack={() => setSelectedSituation(null)} t={t} />
+      {selectedTopic && (
+        <PrayerDetail topic={selectedTopic} onBack={() => setSelectedTopic(null)} t={t} />
       )}
 
-      {!selectedSituation && (
+      {!selectedTopic && (
         <>
           <div className="topic-grid">
             {prayerTopics.map(topic => (
