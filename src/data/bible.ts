@@ -1,11 +1,10 @@
 /**
- * KJV Bible data access layer.
+ * Bible data access layer.
  *
- * The source JSON (bible-kjv.json) is ~4 MB, so we load it via a dynamic
- * import() so Vite code-splits it into a separate chunk that is only fetched
- * when the user opens the Bible reader.
+ * The source JSON files are ~4 MB each, so we load them via dynamic import()
+ * so Vite code-splits each into a separate chunk fetched only when needed.
  *
- * Data source: thiagobodruk/bible on GitHub (public domain KJV)
+ * Data source: thiagobodruk/bible on GitHub (public domain)
  * https://github.com/thiagobodruk/bible
  */
 
@@ -27,25 +26,37 @@ export interface FlatVerse {
   text: string
 }
 
-let cachedData: KjvBook[] | null = null
+export type BibleVersion = 'KJV' | 'WEB' | 'ASV'
 
-async function loadBibleData(): Promise<KjvBook[]> {
-  if (cachedData !== null) return cachedData
+const dataCache = new Map<BibleVersion, KjvBook[]>()
+
+async function loadBibleData(version: BibleVersion = 'KJV'): Promise<KjvBook[]> {
+  const cached = dataCache.get(version)
+  if (cached !== undefined) return cached
   // Dynamic import lets Vite split the large JSON into its own chunk.
-  const module = await import('./bible-kjv.json')
-  cachedData = module.default as KjvBook[]
-  return cachedData
+  let module: { default: KjvBook[] }
+  if (version === 'ASV') {
+    module = await import('./bible-asv.json')
+  } else if (version === 'WEB') {
+    module = await import('./bible-web.json')
+  } else {
+    module = await import('./bible-kjv.json')
+  }
+  const data = module.default as KjvBook[]
+  dataCache.set(version, data)
+  return data
 }
 
 /**
  * Returns the verses for a given book and chapter number (1-indexed).
  * Returns an empty array when no data is available for the combination.
  */
-export async function getChapterVerses(
+export async function getChapterVersesByVersion(
   bookName: string,
-  chapterNumber: number
+  chapterNumber: number,
+  version: BibleVersion
 ): Promise<VerseEntry[]> {
-  const data = await loadBibleData()
+  const data = await loadBibleData(version)
   const book = data.find(b => b.name === bookName)
   if (!book) return []
   const chapter = book.chapters[chapterNumber - 1]
@@ -53,15 +64,24 @@ export async function getChapterVerses(
   return chapter.map((text, i) => ({ verse: i + 1, text }))
 }
 
-let cachedFlat: FlatVerse[] | null = null
+/** Backwards-compatible wrapper defaulting to KJV. */
+export async function getChapterVerses(
+  bookName: string,
+  chapterNumber: number
+): Promise<VerseEntry[]> {
+  return getChapterVersesByVersion(bookName, chapterNumber, 'KJV')
+}
+
+const flatCache = new Map<BibleVersion, FlatVerse[]>()
 
 /**
- * Returns every verse of the Bible as a flat array in book/chapter/verse
- * order. The walk runs once per session (module memo), mirroring cachedData.
+ * Returns every verse of the Bible as a flat array in book/chapter/verse order.
+ * Results are cached per version.
  */
-export async function getAllVersesFlat(): Promise<FlatVerse[]> {
-  if (cachedFlat !== null) return cachedFlat
-  const data = await loadBibleData()
+export async function getAllVersesFlatByVersion(version: BibleVersion): Promise<FlatVerse[]> {
+  const cached = flatCache.get(version)
+  if (cached !== undefined) return cached
+  const data = await loadBibleData(version)
   const flat: FlatVerse[] = []
   for (const book of data) {
     book.chapters.forEach((chapter, chapterIdx) => {
@@ -70,6 +90,11 @@ export async function getAllVersesFlat(): Promise<FlatVerse[]> {
       })
     })
   }
-  cachedFlat = flat
-  return cachedFlat
+  flatCache.set(version, flat)
+  return flat
+}
+
+/** Backwards-compatible wrapper defaulting to KJV. */
+export async function getAllVersesFlat(): Promise<FlatVerse[]> {
+  return getAllVersesFlatByVersion('KJV')
 }

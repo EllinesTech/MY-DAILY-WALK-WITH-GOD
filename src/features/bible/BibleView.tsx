@@ -16,7 +16,12 @@ import {
 import { books } from '../../content'
 import type { BookmarkItem } from '../../types'
 import { AudioPlayer } from '../../components/bible/AudioPlayer'
-import { getChapterVerses, getAllVersesFlat, type VerseEntry } from '../../data/bible'
+import {
+  getChapterVersesByVersion,
+  getAllVersesFlatByVersion,
+  type BibleVersion,
+  type VerseEntry,
+} from '../../data/bible'
 import { Toast } from '../../components/ui/Toast'
 
 interface Props {
@@ -28,12 +33,18 @@ interface Props {
 }
 
 // ── Bible versions ────────────────────────────────────────────────────────────
-const VERSIONS = [
-  { id: 'kjv', label: 'King James Version (KJV)', available: true },
-  { id: 'web', label: 'World English Bible (WEB)', available: false },
-  { id: 'asv', label: 'American Standard Version (ASV)', available: false },
+const VERSIONS: Array<{ id: BibleVersion | 'niv'; label: string; available: boolean }> = [
+  { id: 'KJV', label: 'King James Version (KJV)', available: true },
+  { id: 'WEB', label: 'World English Bible (WEB)', available: true },
+  { id: 'ASV', label: 'American Standard Version (ASV)', available: true },
   { id: 'niv', label: 'New International Version (NIV)', available: false },
 ]
+
+function loadSavedVersion(): BibleVersion {
+  const stored = localStorage.getItem('bible-version')
+  if (stored === 'KJV' || stored === 'WEB' || stored === 'ASV') return stored
+  return 'KJV'
+}
 
 // ── Font size options ─────────────────────────────────────────────────────────
 const FONT_SIZES = ['small', 'medium', 'large', 'xlarge'] as const
@@ -124,6 +135,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   // ── Version selector ────────────────────────────────────────────────────────
   const [versionDropdownOpen, setVersionDropdownOpen] = useState(false)
   const versionRef = useRef<HTMLDivElement>(null)
+  const [selectedVersion, setSelectedVersion] = useState<BibleVersion>(loadSavedVersion)
 
   // ── Search mode ─────────────────────────────────────────────────────────────
   const [searchMode, setSearchMode] = useState(false)
@@ -146,13 +158,13 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     [bookSearch]
   )
 
-  // ── Load verses when chapter changes ───────────────────────────────────────
+  // ── Load verses when chapter or version changes ────────────────────────────
   useEffect(() => {
     let cancelled = false
     setVersesLoading(true)
     setVerses([])
     setActiveVerseIndex(null)
-    getChapterVerses(selectedBook, selectedChapter).then(result => {
+    getChapterVersesByVersion(selectedBook, selectedChapter, selectedVersion).then(result => {
       if (!cancelled) {
         setVerses(result)
         setVersesLoading(false)
@@ -169,7 +181,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
       }
     })
     return () => { cancelled = true }
-  }, [selectedBook, selectedChapter])
+  }, [selectedBook, selectedChapter, selectedVersion])
 
   // ── Reload highlights when chapter changes ─────────────────────────────────
   useEffect(() => {
@@ -232,7 +244,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     if (searchTimerRef.current) clearTimeout(searchTimerRef.current)
     setSearchLoading(true)
     searchTimerRef.current = setTimeout(async () => {
-      const flat = await getAllVersesFlat()
+      const flat = await getAllVersesFlatByVersion(selectedVersion)
       const q = searchQuery.trim().toLowerCase()
       const results = flat.filter(v => v.text.toLowerCase().includes(q)).slice(0, 50)
       setSearchResults(results)
@@ -241,7 +253,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     return () => {
       if (searchTimerRef.current) clearTimeout(searchTimerRef.current)
     }
-  }, [searchQuery, searchMode])
+  }, [searchQuery, searchMode, selectedVersion])
 
   // ── Font size ──────────────────────────────────────────────────────────────
   const handleFontSize = (size: FontSize) => {
@@ -451,7 +463,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                 aria-expanded={versionDropdownOpen}
                 aria-haspopup="listbox"
               >
-                KJV <ChevronRight size={12} style={{ transform: versionDropdownOpen ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 150ms ease' }} />
+                {selectedVersion} <ChevronRight size={12} style={{ transform: versionDropdownOpen ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 150ms ease' }} />
               </button>
               {versionDropdownOpen && (
                 <ul className="br-version-dropdown" role="listbox" aria-label="Bible version">
@@ -459,13 +471,19 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                     <li
                       key={v.id}
                       role="option"
-                      aria-selected={v.id === 'kjv'}
-                      className={`br-version-option${v.id === 'kjv' ? ' br-version-option--active' : ''}${!v.available ? ' br-version-option--disabled' : ''}`}
-                      onClick={() => { if (v.available) setVersionDropdownOpen(false) }}
+                      aria-selected={v.available && v.id === selectedVersion}
+                      className={`br-version-option${v.available && v.id === selectedVersion ? ' br-version-option--active' : ''}${!v.available ? ' br-version-option--disabled' : ''}`}
+                      onClick={() => {
+                        if (v.available && v.id !== 'niv') {
+                          setSelectedVersion(v.id as BibleVersion)
+                          localStorage.setItem('bible-version', v.id)
+                          setVersionDropdownOpen(false)
+                        }
+                      }}
                     >
                       <span>{v.label}</span>
                       {!v.available && <span className="br-coming-soon">coming soon</span>}
-                      {v.id === 'kjv' && <Check size={12} className="br-version-check" />}
+                      {v.available && v.id === selectedVersion && <Check size={12} className="br-version-check" />}
                     </li>
                   ))}
                 </ul>
