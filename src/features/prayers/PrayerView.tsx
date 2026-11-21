@@ -4,6 +4,7 @@ import { prayerTopics } from '../../content'
 import { allPrayerTopics } from '../../data/prayers'
 import type { PrayerTopic } from '../../types/prayer'
 import { PrayerDetail } from './PrayerDetail'
+import { loadPrayers, savePrayers } from '../../storage'
 
 interface Props {
   t: Record<string, string>
@@ -12,6 +13,7 @@ interface Props {
 export function PrayerView({ t }: Props) {
   const [prayer, setPrayer] = useState('')
   const [selectedTopic, setSelectedTopic] = useState<PrayerTopic | null>(null)
+  const [savedMsg, setSavedMsg] = useState(false)
 
   return (
     <div className="page narrow">
@@ -49,17 +51,17 @@ export function PrayerView({ t }: Props) {
           </div>
           <div className="panel editor-panel">
             <label htmlFor="prayer">{t.myPrayer}</label>
-            <textarea id="prayer" value={prayer} onChange={e => setPrayer(e.target.value)} placeholder={t.prayerPlaceholder} rows={6} />
+            <textarea id="prayer" value={prayer} onChange={e => { setPrayer(e.target.value); setSavedMsg(false) }} placeholder={t.prayerPlaceholder} rows={6} />
+            {savedMsg && (
+              <p className="subtext" style={{ color: 'var(--color-success, #16a34a)', marginBottom: 8 }}>
+                {t.prayerSaved}
+              </p>
+            )}
             <button className="primary-button" onClick={() => {
-              let existing: unknown[] = []
-              try {
-                existing = JSON.parse(localStorage.getItem('daily-walk-prayers') ?? '[]') as unknown[]
-              } catch {
-                existing = []
-              }
-              localStorage.setItem('daily-walk-prayers', JSON.stringify([...existing, { text: prayer, date: new Date().toISOString() }]))
+              const existing = loadPrayers()
+              savePrayers([...existing, { text: prayer, date: new Date().toISOString() }])
               setPrayer('')
-              alert(t.prayerSaved)
+              setSavedMsg(true)
             }}>{t.savePrayer} <Heart size={15} /></button>
           </div>
         </>

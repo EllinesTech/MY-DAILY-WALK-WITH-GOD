@@ -21,7 +21,7 @@ import { SettingsView } from './features/settings/SettingsView'
 import { useLanguage } from './hooks/useLanguage'
 import { useTheme } from './hooks/useTheme'
 import { useFontSize } from './hooks/useFontSize'
-import { loadBookmarks, loadJournalEntries, saveBookmarks, saveJournalEntries } from './storage'
+import { loadBookmarks, loadJournalEntries, saveBookmarks, saveJournalEntries, loadQuickSaves, saveQuickSaves } from './storage'
 import { I18N } from './data/i18n'
 import type { SectionId, BookmarkItem, JournalEntry } from './types'
 
@@ -43,7 +43,7 @@ function App() {
   const [splashDone, setSplashDone] = useState(false)
   const [active, setActive] = useState<SectionId>('home')
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [saved, setSaved] = useState<string[]>([])
+  const [saved, setSaved] = useState<string[]>(loadQuickSaves)
 
   // Bible navigation state — lifted here so BookmarksView can open a specific chapter
   const [bibleBook, setBibleBook] = useState<string | null>(null)
@@ -59,8 +59,13 @@ function App() {
 
   const t = I18N[lang]
 
-  const toggleSaved = (item: string) =>
-    setSaved(current => current.includes(item) ? current.filter(x => x !== item) : [...current, item])
+  const toggleSaved = (item: string) => {
+    setSaved(current => {
+      const next = current.includes(item) ? current.filter(x => x !== item) : [...current, item]
+      saveQuickSaves(next)
+      return next
+    })
+  }
 
   const handleSetBookmarks = (bm: BookmarkItem[]) => {
     setBookmarks(bm)

@@ -16,3 +16,8 @@ export interface JournalEntry {
   date: string
   text: string
 }
+
+export interface SavedPrayer {
+  text: string
+  date: string
+}
