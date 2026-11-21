@@ -24,7 +24,7 @@ Substantive work is delegated to workflow agents, one phase at a time, so each s
 
 | Phase | Scope | Status | Workflow run | Commit(s) |
 |-------|-------|--------|--------------|-----------|
-| 1 | Eliminate all known defects | In progress | TBD | TBD |
+| 1 | Eliminate all known defects | **Complete** | phase1-defects | `b18320e`–`3bd35d1` (merged `8f5cb49`) |
 | 2 | Complete missing product features (A–F) | Not started | — | — |
 | 3 | Complete internationalization (EN/SW) | Not started | — | — |
 | 4 | UX and visual quality | Not started | — | — |
@@ -34,7 +34,71 @@ Substantive work is delegated to workflow agents, one phase at a time, so each s
 ## Phase detail
 
 ### Phase 1 — Eliminate all known defects
-_(populated as the phase workflow reports back)_
+
+**Status:** Complete. All 11 defects fixed, reviewed, and merged to master.
+
+#### Files created / modified
+
+| File | Change |
+|------|--------|
+| `src/hooks/useTheme.ts` | Theme persistence + OS `prefers-color-scheme` fallback |
+| `src/hooks/useLanguage.ts` | `document.documentElement.lang` updated on every language switch |
+| `src/storage/index.ts` | `loadPrayers` / `savePrayers` / `loadQuickSaves` / `saveQuickSaves` with try/catch guards |
+| `src/types/index.ts` | `SavedPrayer` interface added |
+| `src/features/prayers/PrayerView.tsx` | `alert(prayerSaved)` → inline message; prayer save routed through `savePrayers()` |
+| `src/features/prayers/PrayerDetail.tsx` | `alert(copiedToClipboard)` / `confirm()` → Toast; `statusBadge` accepts `t` for i18n badge text |
+| `src/features/bible/BibleView.tsx` | Nav/loading strings routed through i18n; bookmark confirmation uses Toast |
+| `src/components/bible/AudioPlayer.tsx` | `t` made non-optional; all strings use i18n keys; production `console.log` removed |
+| `src/components/ui/Toast.tsx` | New component (non-blocking notification) |
+| `src/data/situations.ts` | Local `BibleRef` / `Hymn` types removed; unified type from `src/types` used |
+| `src/data/prayers/existingTopics.ts` | Kiswahili hymn errors corrected (4 verified changes) |
+| `src/data/i18n.ts` | Badge keys, Bible reader keys, AudioPlayer keys, Settings confirmation keys added for EN + SW |
+| `src/utils/date.ts` | `todayLocal()` added; `formatDateLocale` UTC offset removed |
+| `src/features/home/HomeView.tsx` | Switched to `todayLocal()` |
+| `src/features/devotion/DevotionView.tsx` | Switched to `todayLocal()` |
+| `src/features/journal/JournalView.tsx` | Switched to `todayLocal()` |
+| `src/features/settings/SettingsView.tsx` | Settings confirmation strings fully localized |
+| `src/App.tsx` | Quick-saves initialized from `loadQuickSaves`; `toggleSaved` persists via `saveQuickSaves` |
+| `src/test/storage.test.ts` | New: 7 tests for `loadPrayers`, `savePrayers`, `loadQuickSaves`, `saveQuickSaves` |
+| `src/test/theme.test.ts` | New: 3 tests for `useTheme` persistence and OS fallback |
+| `src/test/date.test.ts` | Extended: `todayLocal()` tests added |
+| `src/test/lang.test.ts` | Extended: `document.documentElement.lang` sync tests added |
+| `src/test/situations.test.ts` | Rewritten: tests `allPrayerTopics` using unified type |
+
+#### Bugs fixed
+
+| # | Description | Commit |
+|---|-------------|--------|
+| 1 | Theme persists across reloads via `localStorage` | `b18320e` |
+| 2 | OS `prefers-color-scheme` applied when no theme stored | `b18320e` |
+| 3 | `document.documentElement.lang` updated on every language switch | `b18320e` |
+| 4 | Prayer `localStorage` parse wrapped in try/catch; write routed through `savePrayers()` | `129daf5` |
+| 5 | No blocking `alert()` / `confirm()` calls remain in source tree | `4e95eea` |
+| 6 | Bible reader nav / loading messages use i18n keys (EN + SW) | `4e95eea` |
+| 7 | Unnecessary production `console.log` removed from AudioPlayer | `4e95eea` |
+| 8 | Date handling standardized: `todayLocal()` used in all four views; UTC offset removed from `formatDateLocale` | `3e3673e` + `ad36b2e` |
+| 9 | `BibleRef` type unified — conflicting local declarations removed from `situations.ts` | `9ea8117` |
+| 10 | Quick-saved verses wired to durable storage via `saveQuickSaves` / `loadQuickSaves` | `129daf5` |
+| 11 | Kiswahili hymn errors corrected (4 verified textual fixes) | `0a68941` |
+
+#### Test results
+
+- **9 test files / 64 tests — all passing**
+- 33 original tests (unchanged)
+- 15 new tests (storage: 7, theme: 3, date additions: 3, lang additions: 2)
+- 16 tests from other pre-existing files
+
+#### Outstanding issues
+
+None. The review-final verdict is APPROVED with zero blocking findings.
+
+#### Native-speaker verification items (Kiswahili hymns)
+
+Two phrases in `src/data/prayers/existingTopics.ts` carry `// REVIEW` comments and require native-speaker review before they can be considered final:
+
+1. **`yatengwe` ("set apart" / "consecrated")** — in the hymn *Chukua Maisha Yangu* (topic: Work / Vocation). The word renders "consecrated" but a native speaker should confirm the phrase flows naturally in context.
+
+2. **`jabali langu la shukrani`** — in the hymn *Chanzo cha Kila Baraka* (topic: Forgiveness / Repentance). "Ebenezer" is a proper noun meaning "stone of help" (1 Sam 7:12). "Jabali" (crag/rock) loses the theological specificity. A native speaker should decide whether to retain the paraphrase or reintroduce "Ebenezer" as a transliterated proper noun.
 
 ### Phase 2 — Complete missing product features
 _(pending)_
