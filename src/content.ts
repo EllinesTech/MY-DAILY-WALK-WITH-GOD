@@ -25,11 +25,6 @@ export const devotion = {
   editionLabel: 'Foundation Edition'
 }
 
-export const sampleHymns = [
-  { title: 'Amazing Grace', author: 'John Newton', note: 'A public-domain hymn about the grace of God.' },
-  { title: 'Holy, Holy, Holy', author: 'Reginald Heber', note: 'A hymn of praise to the holiness of God.' },
-  { title: 'When I Survey the Wondrous Cross', author: 'Isaac Watts', note: 'A reflection on the love shown through Jesus.' }
-]
 
 export const prayerTopics = [
   'Thanksgiving', 'Guidance and wisdom', 'Family and friends', 'Forgiveness', 'Healing and comfort',

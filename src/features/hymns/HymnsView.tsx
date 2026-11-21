@@ -1,5 +1,7 @@
-import { Heart, Music2, ShieldCheck } from 'lucide-react'
-import { sampleHymns } from '../../content'
+import { useState, useEffect, useMemo } from 'react'
+import { ArrowLeft, Heart, Search, Share2 } from 'lucide-react'
+import { hymns } from '../../data/hymns'
+import type { Hymn, HymnCategory } from '../../data/hymns'
 
 interface Props {
   t: Record<string, string>
@@ -7,24 +9,210 @@ interface Props {
   toggleSaved: (item: string) => void
 }
 
+const CATEGORIES: { label: string; value: HymnCategory | 'All' }[] = [
+  { label: 'All', value: 'All' },
+  { label: 'Classic Hymns', value: 'Classic Hymns' },
+  { label: 'Praise & Worship', value: 'Praise & Worship' },
+  { label: 'Christmas', value: 'Christmas' },
+  { label: 'Easter & Resurrection', value: 'Easter & Resurrection' },
+  { label: 'Prayer', value: 'Prayer' },
+  { label: 'Comfort & Hope', value: 'Comfort & Hope' },
+  { label: 'Doxology & Benediction', value: 'Doxology & Benediction' },
+]
+
+type FontSize = 'sm' | 'md' | 'lg'
+
+const FONT_SIZE_KEY = 'hymn-font-size'
+
+function loadFontSize(): FontSize {
+  try {
+    const v = localStorage.getItem(FONT_SIZE_KEY)
+    if (v === 'sm' || v === 'md' || v === 'lg') return v
+  } catch {
+    // ignore
+  }
+  return 'md'
+}
+
 export function HymnsView({ t, saved, toggleSaved }: Props) {
-  return (
-    <div className="page">
-      <p className="eyebrow">WORSHIP & PRAISE</p>
-      <h1>{t.hymnsAndWorship}</h1>
-      <p className="subtext">Songs that turn our hearts towards God.</p>
-      <div className="list-panel">
-        {sampleHymns.map(h => (
-          <div className="content-row" key={h.title}>
-            <div className="quick-icon amber"><Music2 size={19} /></div>
-            <div className="row-main"><b>{h.title}</b><small>{h.author} · {h.note}</small></div>
-            <button className="icon-button" onClick={() => toggleSaved(h.title)} aria-label="Save hymn">
-              <Heart size={18} fill={saved.includes(h.title) ? 'currentColor' : 'none'} />
-            </button>
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState<HymnCategory | 'All'>('All')
+  const [selected, setSelected] = useState<Hymn | null>(null)
+  const [fontSize, setFontSize] = useState<FontSize>(loadFontSize)
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(FONT_SIZE_KEY, fontSize)
+    } catch {
+      // ignore
+    }
+  }, [fontSize])
+
+  const filtered = useMemo(() => {
+    const q = query.toLowerCase()
+    return hymns.filter(h => {
+      const matchCat = category === 'All' || h.category === category
+      if (!matchCat) return false
+      if (!q) return true
+      return (
+        h.title.toLowerCase().includes(q) ||
+        h.author.toLowerCase().includes(q) ||
+        h.tags.some(tag => tag.toLowerCase().includes(q))
+      )
+    })
+  }, [query, category])
+
+  const handleShare = async (hymn: Hymn) => {
+    const lines: string[] = [`${hymn.title}\n${hymn.author}${hymn.year ? ` (${hymn.year})` : ''}\n`]
+    for (const verse of hymn.verses) {
+      lines.push(verse.label)
+      lines.push(verse.lines.join('\n'))
+      lines.push('')
+    }
+    const text = lines.join('\n')
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // fallback: ignore
+    }
+  }
+
+  if (selected) {
+    const isSaved = saved.includes(selected.id)
+    return (
+      <div className="page narrow">
+        <button className="back-button" onClick={() => setSelected(null)}>
+          <ArrowLeft size={14} /> Back to hymns
+        </button>
+
+        <div className={`hymn-font-${fontSize}`}>
+          <p className="eyebrow">WORSHIP &amp; PRAISE</p>
+          <h1 className="hymn-title-font">{selected.title}</h1>
+
+          <div className="hymn-detail-meta">
+            <span className="hymn-category-badge">{selected.category}</span>
+            {selected.year > 0 && (
+              <span className="hymn-meta-item">{selected.author} · {selected.year}</span>
+            )}
+            {selected.year === 0 && (
+              <span className="hymn-meta-item">{selected.author}</span>
+            )}
+            {selected.scripture && (
+              <span className="hymn-meta-item hymn-scripture-ref">{selected.scripture}</span>
+            )}
           </div>
+
+          <div className="hymn-controls-row">
+            <div className="hymn-font-controls">
+              <span className="hymn-controls-label">Text size</span>
+              {(['sm', 'md', 'lg'] as FontSize[]).map(s => (
+                <button
+                  key={s}
+                  className={`hymn-font-size-btn${fontSize === s ? ' active' : ''}`}
+                  onClick={() => setFontSize(s)}
+                  aria-label={`Font size ${s}`}
+                >
+                  {s.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <div className="hymn-action-buttons">
+              <button
+                className="icon-button hymn-heart-btn"
+                onClick={() => toggleSaved(selected.id)}
+                aria-label={isSaved ? 'Remove from saved' : 'Save hymn'}
+              >
+                <Heart size={18} fill={isSaved ? 'currentColor' : 'none'} />
+              </button>
+              <button
+                className="icon-button"
+                onClick={() => handleShare(selected)}
+                aria-label="Copy lyrics to clipboard"
+                title={copied ? 'Copied!' : 'Copy lyrics'}
+              >
+                <Share2 size={18} />
+                {copied && <span className="hymn-copied-toast">Copied!</span>}
+              </button>
+            </div>
+          </div>
+
+          <div className="hymn-verses">
+            {selected.verses.map((verse, i) => (
+              <div key={i} className="hymn-verse-card">
+                <span className="hymn-verse-label">{verse.label}</span>
+                <p className="hymn-verse-lines hymn-title-font">
+                  {verse.lines.join('\n')}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="page narrow">
+      <p className="eyebrow">WORSHIP &amp; PRAISE</p>
+      <h1>{t.hymnsAndWorship ?? 'Hymns and Worship'}</h1>
+      <p className="subtext">{filtered.length} hymn{filtered.length !== 1 ? 's' : ''}</p>
+
+      <div className="search-box">
+        <Search size={15} />
+        <input
+          type="search"
+          placeholder="Search by title, author or theme…"
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+          aria-label="Search hymns"
+        />
+      </div>
+
+      <div className="hymn-filter-pills">
+        {CATEGORIES.map(cat => (
+          <button
+            key={cat.value}
+            className={`hymn-filter-pill${category === cat.value ? ' active' : ''}`}
+            onClick={() => setCategory(cat.value)}
+          >
+            {cat.label}
+          </button>
         ))}
       </div>
-      <p className="notice"><ShieldCheck size={16} /> Audio and complete hymn texts will be added only where public-domain status or permission is verified.</p>
+
+      <div className="list-panel" style={{ marginTop: 16 }}>
+        {filtered.length === 0 && (
+          <p style={{ padding: '20px 0', color: 'var(--muted)', fontSize: 13, textAlign: 'center' }}>
+            No hymns match your search.
+          </p>
+        )}
+        {filtered.map(h => (
+          <button
+            key={h.id}
+            className="content-row hymn-list-row"
+            onClick={() => setSelected(h)}
+            style={{ width: '100%', background: 'none', border: 0, textAlign: 'left', cursor: 'pointer' }}
+          >
+            <div className="row-main">
+              <b>{h.title}</b>
+              <small>
+                {h.author}{h.year > 0 ? ` · ${h.year}` : ''}
+                <span className="hymn-category-badge" style={{ marginLeft: 8 }}>{h.category}</span>
+              </small>
+            </div>
+            <button
+              className="icon-button"
+              onClick={e => { e.stopPropagation(); toggleSaved(h.id) }}
+              aria-label={saved.includes(h.id) ? 'Remove from saved' : 'Save hymn'}
+            >
+              <Heart size={16} fill={saved.includes(h.id) ? 'currentColor' : 'none'} />
+            </button>
+          </button>
+        ))}
+      </div>
     </div>
   )
 }

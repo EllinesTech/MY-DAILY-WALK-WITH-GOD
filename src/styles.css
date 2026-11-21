@@ -2215,3 +2215,206 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 0 2px;
   transition: background 0.1s ease;
 }
+
+/* ─────────────────────────────────────────────
+   Hymns & Worship
+───────────────────────────────────────────── */
+
+/* Serif font for hymn titles and lyrics */
+.hymn-title-font {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+}
+
+/* Verse card */
+.hymn-verse-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 12px;
+}
+
+/* Verse label (Verse 1, Chorus, etc.) */
+.hymn-verse-label {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+/* Verse text lines */
+.hymn-verse-lines {
+  font-size: 1rem;
+  line-height: 1.9;
+  white-space: pre-line;
+  margin: 0;
+  color: var(--text);
+}
+
+/* Category badge */
+.hymn-category-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(201, 168, 76, 0.28);
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Font size variants */
+.hymn-font-sm .hymn-verse-lines { font-size: 0.875rem; }
+.hymn-font-md .hymn-verse-lines { font-size: 1rem; }
+.hymn-font-lg .hymn-verse-lines { font-size: 1.2rem; }
+
+/* Category filter pills */
+.hymn-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 4px;
+}
+
+.hymn-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: var(--radius-full);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+}
+.hymn-filter-pill:hover {
+  border-color: var(--gold2);
+  color: var(--text);
+}
+.hymn-filter-pill.active {
+  background: rgba(201, 168, 76, 0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 600;
+}
+.hymn-filter-pill:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Detail view meta row */
+.hymn-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 20px;
+}
+.hymn-meta-item {
+  font-size: 12px;
+  color: var(--muted);
+}
+.hymn-scripture-ref {
+  color: var(--gold);
+  font-style: italic;
+}
+
+/* Controls row (font size + actions) */
+.hymn-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.hymn-font-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hymn-controls-label {
+  font-size: 10px;
+  color: var(--muted);
+  margin-right: 4px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.hymn-font-size-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+}
+.hymn-font-size-btn:hover { border-color: var(--gold2); color: var(--text); }
+.hymn-font-size-btn.active {
+  background: rgba(201, 168, 76, 0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.hymn-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.hymn-heart-btn { color: var(--gold); }
+
+/* Copy toast */
+.hymn-copied-toast {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 4px 10px;
+  font-size: 10px;
+  color: var(--gold);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: toast-in 0.15s ease;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hymn list row as button */
+.hymn-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background var(--transition-fast);
+  border-radius: 0;
+}
+.hymn-list-row:last-child { border-bottom: 0; }
+.hymn-list-row:hover { background: var(--panel2); }
+.hymn-list-row:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+/* Verses container */
+.hymn-verses { margin-top: 4px; }
