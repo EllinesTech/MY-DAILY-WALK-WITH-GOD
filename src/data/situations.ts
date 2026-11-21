@@ -1,26 +1,13 @@
-export interface BibleRef {
-  reference: string
-  text: string
-  translation: 'KJV'
-}
-
-export interface Hymn {
-  title: string
-  author: string
-  firstVerse: string
-  source: string
-}
-
 export interface Situation {
   id: string
   title: string
   icon: string
-  bibleRefs: BibleRef[]
+  bibleRefStrings: Array<{ reference: string; text: string; translation: 'KJV' }>
   explanation: string
   prayerEn: string
   prayerSw: string
-  hymnEn: Hymn
-  hymnSw: Hymn
+  hymnEn: { title: string; author: string; firstVerse: string; source: string }
+  hymnSw: { title: string; author: string; firstVerse: string; source: string }
   blessing: string
   guidance: string[]
 }
@@ -30,9 +17,9 @@ export const SITUATIONS: Situation[] = [
     id: 'thanksgiving',
     title: 'Thanksgiving',
     icon: 'Sparkles',
-    bibleRefs: [
+    bibleRefStrings: [
       {
-        reference: 'Psalm 100:4',
+        reference: 'Psalms 100:4',
         text: 'Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.',
         translation: 'KJV'
       },
@@ -70,14 +57,14 @@ export const SITUATIONS: Situation[] = [
     id: 'worship',
     title: 'Worship',
     icon: 'Music2',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'John 4:24',
         text: 'God is a Spirit: and they that worship him must worship him in spirit and in truth.',
         translation: 'KJV'
       },
       {
-        reference: 'Psalm 95:6',
+        reference: 'Psalms 95:6',
         text: 'O come, let us worship and bow down: let us kneel before the LORD our maker.',
         translation: 'KJV'
       }
@@ -110,14 +97,14 @@ export const SITUATIONS: Situation[] = [
     id: 'healing-sickness',
     title: 'Healing & Sickness',
     icon: 'Heart',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'James 5:15',
         text: 'And the prayer of faith shall save the sick, and the Lord shall raise him up; and if he have committed sins, they shall be forgiven him.',
         translation: 'KJV'
       },
       {
-        reference: 'Psalm 103:3',
+        reference: 'Psalms 103:3',
         text: 'Who forgiveth all thine iniquities; who healeth all thy diseases.',
         translation: 'KJV'
       }
@@ -150,9 +137,9 @@ export const SITUATIONS: Situation[] = [
     id: 'protection',
     title: 'Protection',
     icon: 'ShieldCheck',
-    bibleRefs: [
+    bibleRefStrings: [
       {
-        reference: 'Psalm 91:11',
+        reference: 'Psalms 91:11',
         text: 'For he shall give his angels charge over thee, to keep thee in all thy ways.',
         translation: 'KJV'
       },
@@ -190,9 +177,9 @@ export const SITUATIONS: Situation[] = [
     id: 'deliverance',
     title: 'Deliverance',
     icon: 'Zap',
-    bibleRefs: [
+    bibleRefStrings: [
       {
-        reference: 'Psalm 34:17',
+        reference: 'Psalms 34:17',
         text: 'The righteous cry, and the LORD heareth, and delivereth them out of all their troubles.',
         translation: 'KJV'
       },
@@ -230,7 +217,7 @@ export const SITUATIONS: Situation[] = [
     id: 'spiritual-warfare',
     title: 'Spiritual Warfare',
     icon: 'ShieldCheck',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'Ephesians 6:12',
         text: 'For we wrestle not against flesh and blood, but against principalities, against powers, against the rulers of the darkness of this world, against spiritual wickedness in high places.',
@@ -270,14 +257,14 @@ export const SITUATIONS: Situation[] = [
     id: 'family',
     title: 'Family',
     icon: 'Home',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'Joshua 24:15',
         text: 'And if it seem evil unto you to serve the LORD, choose you this day whom ye will serve; whether the gods which your fathers served that were on the other side of the flood, or the gods of the Amorites, in whose land ye dwell: but as for me and my house, we will serve the LORD.',
         translation: 'KJV'
       },
       {
-        reference: 'Psalm 128:3',
+        reference: 'Psalms 128:3',
         text: 'Thy wife shall be as a fruitful vine by the sides of thine house: thy children like olive plants round about thy table.',
         translation: 'KJV'
       }
@@ -310,7 +297,7 @@ export const SITUATIONS: Situation[] = [
     id: 'marriage',
     title: 'Marriage',
     icon: 'Heart',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'Ephesians 5:25',
         text: 'Husbands, love your wives, even as Christ also loved the church, and gave himself for it.',
@@ -350,9 +337,9 @@ export const SITUATIONS: Situation[] = [
     id: 'children',
     title: 'Children',
     icon: 'Star',
-    bibleRefs: [
+    bibleRefStrings: [
       {
-        reference: 'Psalm 127:3',
+        reference: 'Psalms 127:3',
         text: 'Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.',
         translation: 'KJV'
       },
@@ -390,7 +377,7 @@ export const SITUATIONS: Situation[] = [
     id: 'financial-difficulties',
     title: 'Financial Difficulties',
     icon: 'CircleHelp',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'Philippians 4:19',
         text: 'But my God shall supply all your need according to his riches in glory by Christ Jesus.',
@@ -430,7 +417,7 @@ export const SITUATIONS: Situation[] = [
     id: 'work-business',
     title: 'Work & Business',
     icon: 'ListChecks',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'Colossians 3:23',
         text: 'And whatsoever ye do, do it heartily, as to the Lord, and not unto men.',
@@ -470,9 +457,9 @@ export const SITUATIONS: Situation[] = [
     id: 'grief',
     title: 'Grief & Loss',
     icon: 'Heart',
-    bibleRefs: [
+    bibleRefStrings: [
       {
-        reference: 'Psalm 34:18',
+        reference: 'Psalms 34:18',
         text: 'The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.',
         translation: 'KJV'
       },
@@ -510,7 +497,7 @@ export const SITUATIONS: Situation[] = [
     id: 'fear',
     title: 'Fear & Anxiety',
     icon: 'CircleHelp',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'Isaiah 41:10',
         text: 'Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.',
@@ -550,7 +537,7 @@ export const SITUATIONS: Situation[] = [
     id: 'forgiveness',
     title: 'Forgiveness',
     icon: 'Heart',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'Ephesians 4:32',
         text: 'And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ\'s sake hath forgiven you.',
@@ -590,7 +577,7 @@ export const SITUATIONS: Situation[] = [
     id: 'repentance',
     title: 'Repentance',
     icon: 'RefreshCcw',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: '1 John 1:9',
         text: 'If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.',
@@ -630,7 +617,7 @@ export const SITUATIONS: Situation[] = [
     id: 'guidance',
     title: 'Guidance & Wisdom',
     icon: 'Search',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'Proverbs 3:5–6',
         text: 'Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.',
@@ -670,9 +657,9 @@ export const SITUATIONS: Situation[] = [
     id: 'travel',
     title: 'Travel & Journey',
     icon: 'MapPin',
-    bibleRefs: [
+    bibleRefStrings: [
       {
-        reference: 'Psalm 121:8',
+        reference: 'Psalms 121:8',
         text: 'The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.',
         translation: 'KJV'
       },
@@ -710,7 +697,7 @@ export const SITUATIONS: Situation[] = [
     id: 'peace',
     title: 'Peace',
     icon: 'Sun',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'Philippians 4:6–7',
         text: 'Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.',
@@ -750,7 +737,7 @@ export const SITUATIONS: Situation[] = [
     id: 'salvation',
     title: 'Salvation',
     icon: 'Sparkles',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: 'John 3:16',
         text: 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.',
@@ -790,7 +777,7 @@ export const SITUATIONS: Situation[] = [
     id: 'addiction-recovery',
     title: 'Addiction & Recovery',
     icon: 'Heart',
-    bibleRefs: [
+    bibleRefStrings: [
       {
         reference: '1 Corinthians 10:13',
         text: 'There hath no temptation taken you but such as is common to man: but God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape, that ye may be able to bear it.',
