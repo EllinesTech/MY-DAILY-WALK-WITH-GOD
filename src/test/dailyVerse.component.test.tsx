@@ -31,17 +31,15 @@ describe('DailyVerse component (jsdom, deferred load)', () => {
 
     await vi.advanceTimersByTimeAsync(2500)
 
-    const ref = await screen.findByText(/^[A-Za-z0-9 ]+ \d+:\d+$/)
     const flat = await getAllVersesFlat()
     const expected = flat[pickDailyIndex(todayKey(now), flat.length)]
+
+    const ref = await screen.findByTestId('daily-verse-ref')
     expect(ref.textContent).toBe(`${expected.book} ${expected.chapter}:${expected.verse}`)
 
-    const textEl = document.querySelector('.footer-verse-text')
-    expect(textEl?.textContent).toBe(expected.text)
-
-    const p = document.querySelector('p.footer-verse')
-    expect(p).not.toBeNull()
-    expect(p?.getAttribute('title')).toBe(expected.text)
+    // The sidebar shows only the reference — no full verse text is rendered.
+    expect(document.querySelector('.footer-verse-text')).toBeNull()
+    expect(document.querySelector('p.footer-verse')?.getAttribute('title')).toBeNull()
 
     unmount()
     vi.useRealTimers()
@@ -52,13 +50,13 @@ describe('DailyVerse component (jsdom, deferred load)', () => {
     const now = new Date(2026, 10, 20)
     const { unmount } = render(<DailyVerse now={now} />)
     await vi.advanceTimersByTimeAsync(2500)
-    const first = (await screen.findByText(/^[A-Za-z0-9 ]+ \d+:\d+$/)).textContent
+    const first = (await screen.findByTestId('daily-verse-ref')).textContent
     unmount()
     cleanup()
 
     render(<DailyVerse now={now} />)
     await vi.advanceTimersByTimeAsync(2500)
-    const second = (await screen.findByText(/^[A-Za-z0-9 ]+ \d+:\d+$/)).textContent
+    const second = (await screen.findByTestId('daily-verse-ref')).textContent
     expect(second).toBe(first)
 
     cleanup()
