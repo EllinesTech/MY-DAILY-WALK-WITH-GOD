@@ -1,57 +1,156 @@
-import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, Bookmark, BookOpen, Check, ChevronLeft, ChevronRight, Search } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  Bookmark,
+  BookOpen,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Highlighter,
+  Menu,
+  Minus,
+  Plus,
+  Search,
+  X,
+} from 'lucide-react'
 import { books } from '../../content'
 import type { BookmarkItem } from '../../types'
 import { AudioPlayer } from '../../components/bible/AudioPlayer'
-import { getChapterVerses, type VerseEntry } from '../../data/bible'
+import { getChapterVerses, getAllVersesFlat, type VerseEntry } from '../../data/bible'
 import { Toast } from '../../components/ui/Toast'
 
 interface Props {
   t: Record<string, string>
   bookmarks: BookmarkItem[]
   setBookmarks: (bm: BookmarkItem[]) => void
-  // Allow navigation from bookmarks page
   initialBook?: string | null
   initialChapter?: number | null
 }
 
-export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, initialChapter = null }: Props) {
-  const [query, setQuery] = useState('')
-  const [selectedBook, setSelectedBook] = useState<string | null>(initialBook)
-  const [selectedChapter, setSelectedChapter] = useState<number | null>(initialChapter)
-  const [highlight, setHighlight] = useState(false)
-  const [activeVerseIndex, setActiveVerseIndex] = useState<number | null>(null)
-  const [chapterNote, setChapterNote] = useState(() => {
-    if (initialBook && initialChapter) {
-      return localStorage.getItem(`daily-walk-notes-${initialBook}-${initialChapter}`) ?? ''
+// ── Bible versions ────────────────────────────────────────────────────────────
+const VERSIONS = [
+  { id: 'kjv', label: 'King James Version (KJV)', available: true },
+  { id: 'web', label: 'World English Bible (WEB)', available: false },
+  { id: 'asv', label: 'American Standard Version (ASV)', available: false },
+  { id: 'niv', label: 'New International Version (NIV)', available: false },
+]
+
+// ── Font size options ─────────────────────────────────────────────────────────
+const FONT_SIZES = ['small', 'medium', 'large', 'xlarge'] as const
+type FontSize = typeof FONT_SIZES[number]
+
+function loadFontSize(): FontSize {
+  const stored = localStorage.getItem('bible-font-size')
+  if (stored && FONT_SIZES.includes(stored as FontSize)) return stored as FontSize
+  return 'medium'
+}
+
+// ── Highlight helpers ─────────────────────────────────────────────────────────
+function highlightKey(book: string, chapter: number, verse: number) {
+  return `highlights-${book}-${chapter}-${verse}`
+}
+function isHighlighted(book: string, chapter: number, verse: number): boolean {
+  return localStorage.getItem(highlightKey(book, chapter, verse)) === '1'
+}
+function toggleHighlightStorage(book: string, chapter: number, verse: number): boolean {
+  const key = highlightKey(book, chapter, verse)
+  if (localStorage.getItem(key) === '1') {
+    localStorage.removeItem(key)
+    return false
+  } else {
+    localStorage.setItem(key, '1')
+    return true
+  }
+}
+
+// ── Last-read helpers ─────────────────────────────────────────────────────────
+function saveLastRead(book: string, chapter: number) {
+  localStorage.setItem('bible-last-read', JSON.stringify({ book, chapter }))
+}
+function loadLastRead(): { book: string; chapter: number } | null {
+  try {
+    const raw = localStorage.getItem('bible-last-read')
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (parsed && typeof parsed.book === 'string' && typeof parsed.chapter === 'number') {
+      return parsed
     }
-    return ''
-  })
-  const [chapterNoteSaved, setChapterNoteSaved] = useState(false)
+  } catch {
+    /* ignore */
+  }
+  return null
+}
+
+// ── Context-menu position ─────────────────────────────────────────────────────
+interface ContextMenu {
+  verseNum: number
+  x: number
+  y: number
+}
+
+export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, initialChapter = null }: Props) {
+  // ── Navigation state ────────────────────────────────────────────────────────
+  const lastRead = loadLastRead()
+  const defaultBook = initialBook ?? lastRead?.book ?? 'Genesis'
+  const defaultChapter = initialChapter ?? (initialBook ? (lastRead?.chapter ?? 1) : (lastRead?.chapter ?? 1))
+
+  const [selectedBook, setSelectedBook] = useState<string>(defaultBook)
+  const [selectedChapter, setSelectedChapter] = useState<number>(defaultChapter)
+
+  // ── Sidebar / search ────────────────────────────────────────────────────────
+  const [bookSearch, setBookSearch] = useState('')
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
+  // ── Reader state ────────────────────────────────────────────────────────────
   const [verses, setVerses] = useState<VerseEntry[]>([])
   const [versesLoading, setVersesLoading] = useState(false)
+  const [activeVerseIndex, setActiveVerseIndex] = useState<number | null>(null)
+
+  // ── Highlights — stored per verse, refreshed when chapter changes ───────────
+  const [highlightedVerses, setHighlightedVerses] = useState<Set<number>>(new Set())
+
+  // ── Context menu ────────────────────────────────────────────────────────────
+  const [contextMenu, setContextMenu] = useState<ContextMenu | null>(null)
+  const contextMenuRef = useRef<HTMLDivElement>(null)
+
+  // ── Chapter notes ───────────────────────────────────────────────────────────
+  const [chapterNote, setChapterNote] = useState('')
+  const [chapterNoteSaved, setChapterNoteSaved] = useState(false)
+
+  // ── Font size ───────────────────────────────────────────────────────────────
+  const [fontSize, setFontSize] = useState<FontSize>(loadFontSize)
+
+  // ── Version selector ────────────────────────────────────────────────────────
+  const [versionDropdownOpen, setVersionDropdownOpen] = useState(false)
+  const versionRef = useRef<HTMLDivElement>(null)
+
+  // ── Search mode ─────────────────────────────────────────────────────────────
+  const [searchMode, setSearchMode] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchResults, setSearchResults] = useState<
+    Array<{ book: string; chapter: number; verse: number; text: string }>
+  >([])
+  const [searchLoading, setSearchLoading] = useState(false)
+  const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  // ── Toast ───────────────────────────────────────────────────────────────────
   const [toastMessage, setToastMessage] = useState<string | null>(null)
 
-  // Scroll the highlighted verse into view when activeVerseIndex changes
-  useEffect(() => {
-    if (activeVerseIndex === null) return
-    document.querySelector('.verse-reading')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }, [activeVerseIndex])
+  // ── Derived ────────────────────────────────────────────────────────────────
+  const bookData = useMemo(() => books.find(b => b.name === selectedBook) ?? books[0], [selectedBook])
+  const totalChapters = bookData.chapters
 
   const filteredBooks = useMemo(
-    () => books.filter(book => book.name.toLowerCase().includes(query.toLowerCase())),
-    [query]
+    () => books.filter(b => b.name.toLowerCase().includes(bookSearch.toLowerCase())),
+    [bookSearch]
   )
 
-  // Load verses whenever book or chapter changes
+  // ── Load verses when chapter changes ───────────────────────────────────────
   useEffect(() => {
-    if (!selectedBook || !selectedChapter) {
-      setVerses([])
-      return
-    }
     let cancelled = false
     setVersesLoading(true)
     setVerses([])
+    setActiveVerseIndex(null)
     getChapterVerses(selectedBook, selectedChapter).then(result => {
       if (!cancelled) {
         setVerses(result)
@@ -66,170 +165,471 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     return () => { cancelled = true }
   }, [selectedBook, selectedChapter])
 
-  const addBookmark = () => {
-    if (!selectedBook || !selectedChapter) return
-    const bm: BookmarkItem = { book: selectedBook, chapter: selectedChapter, verse: 1, date: new Date().toISOString() }
-    const updated = [...bookmarks.filter(b => !(b.book === selectedBook && b.chapter === selectedChapter)), bm]
+  // ── Reload highlights when chapter changes ─────────────────────────────────
+  useEffect(() => {
+    const set = new Set<number>()
+    for (let v = 1; v <= 200; v++) {
+      if (isHighlighted(selectedBook, selectedChapter, v)) set.add(v)
+    }
+    setHighlightedVerses(set)
+  }, [selectedBook, selectedChapter])
+
+  // ── Load chapter note when chapter changes ─────────────────────────────────
+  useEffect(() => {
+    const key = `daily-walk-notes-${selectedBook}-${selectedChapter}`
+    setChapterNote(localStorage.getItem(key) ?? '')
+    setChapterNoteSaved(false)
+  }, [selectedBook, selectedChapter])
+
+  // ── Save last-read on navigation ───────────────────────────────────────────
+  useEffect(() => {
+    saveLastRead(selectedBook, selectedChapter)
+  }, [selectedBook, selectedChapter])
+
+  // ── Scroll active verse into view ──────────────────────────────────────────
+  useEffect(() => {
+    if (activeVerseIndex === null) return
+    document.querySelector('.br-verse-reading')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [activeVerseIndex])
+
+  // ── Close context menu on outside click ───────────────────────────────────
+  useEffect(() => {
+    if (!contextMenu) return
+    const handler = (e: MouseEvent) => {
+      if (contextMenuRef.current && !contextMenuRef.current.contains(e.target as Node)) {
+        setContextMenu(null)
+      }
+    }
+    document.addEventListener('mousedown', handler)
+    return () => document.removeEventListener('mousedown', handler)
+  }, [contextMenu])
+
+  // ── Close version dropdown on outside click ───────────────────────────────
+  useEffect(() => {
+    if (!versionDropdownOpen) return
+    const handler = (e: MouseEvent) => {
+      if (versionRef.current && !versionRef.current.contains(e.target as Node)) {
+        setVersionDropdownOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handler)
+    return () => document.removeEventListener('mousedown', handler)
+  }, [versionDropdownOpen])
+
+  // ── Debounced search ───────────────────────────────────────────────────────
+  useEffect(() => {
+    if (!searchMode) return
+    if (searchQuery.trim().length < 2) {
+      setSearchResults([])
+      return
+    }
+    if (searchTimerRef.current) clearTimeout(searchTimerRef.current)
+    setSearchLoading(true)
+    searchTimerRef.current = setTimeout(async () => {
+      const flat = await getAllVersesFlat()
+      const q = searchQuery.trim().toLowerCase()
+      const results = flat.filter(v => v.text.toLowerCase().includes(q)).slice(0, 50)
+      setSearchResults(results)
+      setSearchLoading(false)
+    }, 300)
+    return () => {
+      if (searchTimerRef.current) clearTimeout(searchTimerRef.current)
+    }
+  }, [searchQuery, searchMode])
+
+  // ── Font size ──────────────────────────────────────────────────────────────
+  const handleFontSize = (size: FontSize) => {
+    setFontSize(size)
+    localStorage.setItem('bible-font-size', size)
+  }
+
+  // ── Navigation ─────────────────────────────────────────────────────────────
+  const navigateTo = useCallback((book: string, chapter: number) => {
+    setSelectedBook(book)
+    setSelectedChapter(chapter)
+    setDrawerOpen(false)
+    setSearchMode(false)
+    setContextMenu(null)
+  }, [])
+
+  const handleBookClick = (name: string) => navigateTo(name, 1)
+
+  const handlePrevChapter = () => {
+    if (selectedChapter > 1) {
+      setSelectedChapter(c => c - 1)
+    } else {
+      const idx = books.findIndex(b => b.name === selectedBook)
+      if (idx > 0) {
+        const prev = books[idx - 1]
+        navigateTo(prev.name, prev.chapters)
+      }
+    }
+  }
+
+  const handleNextChapter = () => {
+    if (selectedChapter < totalChapters) {
+      setSelectedChapter(c => c + 1)
+    } else {
+      const idx = books.findIndex(b => b.name === selectedBook)
+      if (idx < books.length - 1) {
+        navigateTo(books[idx + 1].name, 1)
+      }
+    }
+  }
+
+  // ── Verse actions ──────────────────────────────────────────────────────────
+  const toggleVerseHighlight = (verseNum: number) => {
+    const nowOn = toggleHighlightStorage(selectedBook, selectedChapter, verseNum)
+    setHighlightedVerses(prev => {
+      const next = new Set(prev)
+      if (nowOn) next.add(verseNum)
+      else next.delete(verseNum)
+      return next
+    })
+  }
+
+  const copyVerse = (verseNum: number) => {
+    const verse = verses.find(v => v.verse === verseNum)
+    if (!verse) return
+    const text = `${selectedBook} ${selectedChapter}:${verseNum} – ${verse.text}`
+    navigator.clipboard.writeText(text).then(() => {
+      setToastMessage('Verse copied to clipboard.')
+    }).catch(() => {
+      setToastMessage('Could not copy.')
+    })
+  }
+
+  const addVerseBookmark = (verseNum: number) => {
+    const bm: BookmarkItem = {
+      book: selectedBook,
+      chapter: selectedChapter,
+      verse: verseNum,
+      date: new Date().toISOString(),
+    }
+    const updated = [
+      ...bookmarks.filter(b => !(b.book === selectedBook && b.chapter === selectedChapter && b.verse === verseNum)),
+      bm,
+    ]
     setBookmarks(updated)
     localStorage.setItem('daily-walk-bookmarks', JSON.stringify(updated))
-    setToastMessage(t.bookmarkSaved ?? 'Chapter bookmarked.')
+    setToastMessage(t.bookmarkSaved ?? 'Verse bookmarked.')
   }
 
   const saveChapterNote = () => {
-    if (selectedBook && selectedChapter) {
-      const key = `daily-walk-notes-${selectedBook}-${selectedChapter}`
-      localStorage.setItem(key, chapterNote)
-      setChapterNoteSaved(true)
-    }
+    const key = `daily-walk-notes-${selectedBook}-${selectedChapter}`
+    localStorage.setItem(key, chapterNote)
+    setChapterNoteSaved(true)
   }
 
-  const handleSelectBook = (name: string) => {
-    setSelectedBook(name)
-    setSelectedChapter(null)
-    setActiveVerseIndex(null)
-    setChapterNote('')
-    setChapterNoteSaved(false)
+  // ── Context menu handler ──────────────────────────────────────────────────
+  const handleVerseContextMenu = (e: React.MouseEvent, verseNum: number) => {
+    e.preventDefault()
+    setContextMenu({ verseNum, x: e.clientX, y: e.clientY })
   }
 
-  const handleSelectChapter = (ch: number) => {
-    setSelectedChapter(ch)
-    setActiveVerseIndex(null)
-    if (selectedBook) {
-      const key = `daily-walk-notes-${selectedBook}-${ch}`
-      setChapterNote(localStorage.getItem(key) ?? '')
-      setChapterNoteSaved(false)
-    }
-  }
+  // ── Font size class ────────────────────────────────────────────────────────
+  const fontSizeClass = `br-verses--${fontSize}`
 
+  // ── Render ─────────────────────────────────────────────────────────────────
   return (
-    <div className="page">
-      <p className="eyebrow">{t.eyebrowBible}</p>
-      <h1>{t.holyBible}</h1>
+    <div className="br-layout">
+      {/* Mobile drawer overlay */}
+      {drawerOpen && (
+        <button className="br-scrim" onClick={() => setDrawerOpen(false)} aria-label="Close book list" />
+      )}
 
-      {/* Book list */}
-      {!selectedBook && (
-        <>
-          <p className="subtext">{t.bibleSubtext}</p>
-          <div className="search-box">
-            <Search size={18} />
-            <input value={query} onChange={e => setQuery(e.target.value)} placeholder={t.findBook} />
-          </div>
+      {/* ── Left panel: book list ──────────────────────────────────────────── */}
+      <aside className={`br-books-panel${drawerOpen ? ' br-books-panel--open' : ''}`}>
+        <div className="br-books-header">
+          <span className="br-panel-heading">Books</span>
+          <button className="br-drawer-close" onClick={() => setDrawerOpen(false)} aria-label="Close">
+            <X size={16} />
+          </button>
+        </div>
+        <div className="br-book-search">
+          <Search size={14} />
+          <input
+            value={bookSearch}
+            onChange={e => setBookSearch(e.target.value)}
+            placeholder="Search books…"
+            aria-label="Search books"
+          />
+          {bookSearch && (
+            <button onClick={() => setBookSearch('')} aria-label="Clear">
+              <X size={12} />
+            </button>
+          )}
+        </div>
+        <div className="br-book-list">
           {(['Old Testament', 'New Testament'] as const).map(testament => {
             const group = filteredBooks.filter(b => b.testament === testament)
             if (group.length === 0) return null
             return (
               <div key={testament}>
-                <h2 className="testament-heading">{testament}</h2>
-                <div className="book-grid">
-                  {group.map(book => (
-                    <button className="book-card" key={book.name} onClick={() => handleSelectBook(book.name)}>
-                      <BookOpen size={18} /><b>{book.name}</b>
-                    </button>
-                  ))}
-                </div>
+                <p className="br-testament-label">{testament}</p>
+                {group.map(book => (
+                  <button
+                    key={book.name}
+                    className={`br-book-item${selectedBook === book.name ? ' br-book-item--active' : ''}`}
+                    onClick={() => handleBookClick(book.name)}
+                  >
+                    {book.name}
+                  </button>
+                ))}
               </div>
             )
           })}
-        </>
-      )}
+        </div>
+      </aside>
 
-      {/* Chapter list */}
-      {selectedBook && !selectedChapter && (() => {
-        const bookData = books.find(b => b.name === selectedBook)!
-        return (
-          <>
-            <button className="back-button" onClick={() => setSelectedBook(null)}>
-              <ArrowLeft size={16} /> {t.back}
-            </button>
-            <h2 className="bible-book-title">{selectedBook}</h2>
-            <p className="subtext">{t.chapterList} — {bookData.chapters} chapters</p>
-            <div className="chapter-grid">
-              {Array.from({ length: bookData.chapters }, (_, i) => i + 1).map(ch => (
-                <button key={ch} className="chapter-btn" onClick={() => handleSelectChapter(ch)}>
-                  {ch}
-                </button>
-              ))}
+      {/* ── Center panel: reader ───────────────────────────────────────────── */}
+      <main className="br-reader-panel">
+        {/* Reader toolbar */}
+        <div className="br-reader-toolbar">
+          {/* Mobile: open drawer */}
+          <button className="br-hamburger" onClick={() => setDrawerOpen(true)} aria-label="Open book list">
+            <Menu size={20} />
+          </button>
+
+          {/* Current reference */}
+          <span className="br-current-ref">
+            <BookOpen size={14} />
+            {selectedBook} · Ch {selectedChapter}
+          </span>
+
+          <div className="br-toolbar-right">
+            {/* Font size controls */}
+            <div className="br-font-controls">
+              <button
+                className="br-font-btn"
+                onClick={() => {
+                  const idx = FONT_SIZES.indexOf(fontSize)
+                  if (idx > 0) handleFontSize(FONT_SIZES[idx - 1])
+                }}
+                disabled={fontSize === 'small'}
+                aria-label="Decrease font size"
+                title="Smaller text"
+              >
+                <Minus size={13} />
+              </button>
+              <span className="br-font-label">{fontSize === 'xlarge' ? 'XL' : fontSize.charAt(0).toUpperCase() + fontSize.slice(1)}</span>
+              <button
+                className="br-font-btn"
+                onClick={() => {
+                  const idx = FONT_SIZES.indexOf(fontSize)
+                  if (idx < FONT_SIZES.length - 1) handleFontSize(FONT_SIZES[idx + 1])
+                }}
+                disabled={fontSize === 'xlarge'}
+                aria-label="Increase font size"
+                title="Larger text"
+              >
+                <Plus size={13} />
+              </button>
             </div>
-          </>
-        )
-      })()}
 
-      {/* Reading frame */}
-      {selectedBook && selectedChapter && (() => {
-        const bookData = books.find(b => b.name === selectedBook)!
-        return (
-          <>
-            <button className="back-button" onClick={() => setSelectedChapter(null)}>
-              <ArrowLeft size={16} /> {t.back}
+            {/* Search toggle */}
+            <button
+              className={`br-toolbar-btn${searchMode ? ' br-toolbar-btn--active' : ''}`}
+              onClick={() => { setSearchMode(s => !s); setSearchQuery(''); setSearchResults([]) }}
+              aria-label={searchMode ? 'Close search' : 'Search Bible'}
+              title="Search Bible"
+            >
+              <Search size={16} />
             </button>
-            <div className="panel reading-panel reading-frame">
-              <span className="gold-label">{t.scripture}</span>
-              <h2 className="reading-book-title">{selectedBook} {t.chapterList} {selectedChapter}</h2>
+
+            {/* Version selector — top right */}
+            <div className="br-version-wrap" ref={versionRef}>
+              <button
+                className="br-version-btn"
+                onClick={() => setVersionDropdownOpen(o => !o)}
+                aria-expanded={versionDropdownOpen}
+                aria-haspopup="listbox"
+              >
+                KJV <ChevronRight size={12} style={{ transform: versionDropdownOpen ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 150ms ease' }} />
+              </button>
+              {versionDropdownOpen && (
+                <ul className="br-version-dropdown" role="listbox" aria-label="Bible version">
+                  {VERSIONS.map(v => (
+                    <li
+                      key={v.id}
+                      role="option"
+                      aria-selected={v.id === 'kjv'}
+                      className={`br-version-option${v.id === 'kjv' ? ' br-version-option--active' : ''}${!v.available ? ' br-version-option--disabled' : ''}`}
+                      onClick={() => { if (v.available) setVersionDropdownOpen(false) }}
+                    >
+                      <span>{v.label}</span>
+                      {!v.available && <span className="br-coming-soon">coming soon</span>}
+                      {v.id === 'kjv' && <Check size={12} className="br-version-check" />}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* ── Search mode ──────────────────────────────────────────────────── */}
+        {searchMode ? (
+          <div className="br-search-panel">
+            <div className="br-search-box">
+              <Search size={16} />
+              <input
+                autoFocus
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                placeholder="Search the Bible… (e.g. &quot;love&quot;, &quot;grace&quot;)"
+              />
+              {searchQuery && (
+                <button onClick={() => { setSearchQuery(''); setSearchResults([]) }} aria-label="Clear">
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+            {searchLoading && <p className="br-search-hint">Searching…</p>}
+            {!searchLoading && searchQuery.trim().length >= 2 && searchResults.length === 0 && (
+              <p className="br-search-hint">No results for "{searchQuery}".</p>
+            )}
+            {searchResults.length > 0 && (
+              <div className="br-search-results">
+                <p className="br-search-count">{searchResults.length === 50 ? 'Top 50' : searchResults.length} result{searchResults.length !== 1 ? 's' : ''}</p>
+                {searchResults.map(r => (
+                  <button
+                    key={`${r.book}-${r.chapter}-${r.verse}`}
+                    className="br-search-result"
+                    onClick={() => navigateTo(r.book, r.chapter)}
+                  >
+                    <span className="br-search-ref">{r.book} {r.chapter}:{r.verse}</span>
+                    <span className="br-search-snippet">{r.text}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          /* ── Reading view ─────────────────────────────────────────────── */
+          <div className="br-reader-content">
+            <h1 className="br-chapter-heading">{selectedBook} – Chapter {selectedChapter}</h1>
+
+            {/* Audio player */}
+            {verses.length > 0 && (
               <AudioPlayer
                 verses={verses}
                 bookTitle={`${selectedBook} Chapter ${selectedChapter}`}
                 onVerseChange={setActiveVerseIndex}
                 t={t}
               />
-              <div className="chapter-nav-row">
-                <button
-                  className="chapter-nav-btn"
-                  disabled={selectedChapter === 1}
-                  onClick={() => handleSelectChapter(selectedChapter - 1)}
-                >
-                  <ChevronLeft size={16} /> {t.previousChapter}
-                </button>
-                <button
-                  className="chapter-nav-btn"
-                  disabled={selectedChapter === bookData.chapters}
-                  onClick={() => handleSelectChapter(selectedChapter + 1)}
-                >
-                  {t.nextChapter} <ChevronRight size={16} />
-                </button>
-              </div>
-              {versesLoading ? (
-                <p className="subtext" style={{ marginTop: 16 }}>{t.loadingVerses}</p>
-              ) : verses.length > 0 ? (
-                <div className={`verse-sample ${highlight ? 'highlighted' : ''}`}>
-                  <p className="eyebrow" style={{ marginTop: 16 }}>{t.sampleVerses}</p>
-                  {verses.map((v, i) => (
-                    <p
-                      key={v.verse}
-                      className={`verse-line${activeVerseIndex !== null && i === activeVerseIndex ? ' verse-reading' : ''}`}
+            )}
+
+            {/* Verses */}
+            {versesLoading ? (
+              <p className="br-loading">{t.loadingVerses ?? 'Loading…'}</p>
+            ) : verses.length > 0 ? (
+              <div className={`br-verses ${fontSizeClass}`}>
+                {verses.map((v, i) => (
+                  <span
+                    key={v.verse}
+                    className={[
+                      'br-verse',
+                      highlightedVerses.has(v.verse) ? 'br-verse--highlighted' : '',
+                      activeVerseIndex !== null && i === activeVerseIndex ? 'br-verse-reading' : '',
+                    ].filter(Boolean).join(' ')}
+                    onContextMenu={e => handleVerseContextMenu(e, v.verse)}
+                  >
+                    <sup
+                      className="br-verse-num"
+                      onClick={() => toggleVerseHighlight(v.verse)}
+                      title="Click to highlight · right-click for more"
                     >
-                      <span className="verse-num">{v.verse}</span> {v.text}
-                    </p>
-                  ))}
-                </div>
-              ) : (
-                <p className="subtext" style={{ marginTop: 16 }}>{t.noVersesFound}</p>
-              )}
-              <div className="reading-actions">
-                <button className="secondary-button" onClick={addBookmark}>
-                  <Bookmark size={14} /> {t.bookmark}
-                </button>
-                <button className="secondary-button" onClick={() => setHighlight(h => !h)}>
-                  {highlight ? t.removeHighlight : t.highlight}
-                </button>
+                      {v.verse}
+                    </sup>
+                    {v.text}{' '}
+                    {/* Hover bookmark icon */}
+                    <button
+                      className="br-verse-bm"
+                      onClick={() => addVerseBookmark(v.verse)}
+                      aria-label={`Bookmark ${selectedBook} ${selectedChapter}:${v.verse}`}
+                      title="Bookmark this verse"
+                    >
+                      <Bookmark size={11} />
+                    </button>
+                  </span>
+                ))}
               </div>
-              <div className="chapter-notes">
-                <label htmlFor="chapter-note" className="chapter-notes-label">{t.yourNotes}</label>
-                <textarea
-                  id="chapter-note"
-                  className="chapter-note-area"
-                  value={chapterNote}
-                  onChange={e => { setChapterNote(e.target.value); setChapterNoteSaved(false) }}
-                  placeholder={t.notesPlaceholder}
-                  rows={4}
-                />
-                <button className="primary-button" onClick={saveChapterNote}>
-                  {chapterNoteSaved ? `${t.notesSaved} ✓` : t.saveNotesBtn} <Check size={14} />
-                </button>
-              </div>
+            ) : (
+              <p className="br-loading">{t.noVersesFound ?? 'No verses found.'}</p>
+            )}
+
+            {/* Chapter navigation */}
+            <div className="br-chapter-nav">
+              <button
+                className="br-nav-btn"
+                onClick={handlePrevChapter}
+                disabled={selectedChapter === 1 && selectedBook === books[0].name}
+              >
+                <ChevronLeft size={15} /> Previous
+              </button>
+              <span className="br-nav-counter">
+                {selectedChapter} / {totalChapters}
+              </span>
+              <button
+                className="br-nav-btn"
+                onClick={handleNextChapter}
+                disabled={selectedChapter === totalChapters && selectedBook === books[books.length - 1].name}
+              >
+                Next <ChevronRight size={15} />
+              </button>
             </div>
-          </>
-        )
-      })()}
+
+            {/* Chapter notes */}
+            <div className="br-notes">
+              <label htmlFor="br-chapter-note" className="br-notes-label">
+                {t.yourNotes ?? 'Your notes for this chapter'}
+              </label>
+              <textarea
+                id="br-chapter-note"
+                className="br-notes-area"
+                value={chapterNote}
+                onChange={e => { setChapterNote(e.target.value); setChapterNoteSaved(false) }}
+                placeholder={t.notesPlaceholder ?? 'Write your thoughts, reflections or prayer here…'}
+                rows={4}
+              />
+              <button className="primary-button" onClick={saveChapterNote}>
+                {chapterNoteSaved ? `${t.notesSaved ?? 'Saved'} ✓` : (t.saveNotesBtn ?? 'Save note')} <Check size={14} />
+              </button>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* ── Context menu ───────────────────────────────────────────────────── */}
+      {contextMenu && (
+        <div
+          ref={contextMenuRef}
+          className="br-context-menu"
+          style={{ left: contextMenu.x, top: contextMenu.y }}
+        >
+          <button
+            className="br-context-item"
+            onClick={() => { copyVerse(contextMenu.verseNum); setContextMenu(null) }}
+          >
+            <Copy size={13} /> Copy verse
+          </button>
+          <button
+            className="br-context-item"
+            onClick={() => { toggleVerseHighlight(contextMenu.verseNum); setContextMenu(null) }}
+          >
+            <Highlighter size={13} />
+            {highlightedVerses.has(contextMenu.verseNum) ? 'Remove highlight' : 'Highlight'}
+          </button>
+          <button
+            className="br-context-item"
+            onClick={() => { addVerseBookmark(contextMenu.verseNum); setContextMenu(null) }}
+          >
+            <Bookmark size={13} /> Bookmark verse
+          </button>
+        </div>
+      )}
+
       <Toast message={toastMessage} onDismiss={() => setToastMessage(null)} />
     </div>
   )
