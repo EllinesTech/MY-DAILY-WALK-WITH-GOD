@@ -17,7 +17,7 @@ interface Props {
   t: Record<string, string>
 }
 
-function statusBadge(status: PrayerTopic['completenessStatus']) {
+function statusBadge(status: PrayerTopic['completenessStatus'], t: Record<string, string>) {
   if (status === 'COMPLETE') {
     return (
       <span style={{
@@ -31,7 +31,7 @@ function statusBadge(status: PrayerTopic['completenessStatus']) {
         marginLeft: '8px',
         verticalAlign: 'middle',
       }}>
-        COMPLETE
+        {t.completenessComplete}
       </span>
     )
   }
@@ -48,7 +48,7 @@ function statusBadge(status: PrayerTopic['completenessStatus']) {
         marginLeft: '8px',
         verticalAlign: 'middle',
       }}>
-        PARTIAL
+        {t.completenesPartial}
       </span>
     )
   }
@@ -64,7 +64,7 @@ function statusBadge(status: PrayerTopic['completenessStatus']) {
       marginLeft: '8px',
       verticalAlign: 'middle',
     }}>
-      DRAFT
+      {t.completenessDraft}
     </span>
   )
 }
@@ -107,7 +107,7 @@ export function PrayerDetail({ topic, onBack, t }: Props) {
     } else {
       try {
         await navigator.clipboard.writeText(text)
-        alert(t.copiedToClipboard ?? 'Copied to clipboard!')
+        alert(t.copiedToClipboard)
       } catch {
         // clipboard not available
       }
@@ -129,24 +129,24 @@ export function PrayerDetail({ topic, onBack, t }: Props) {
           <button
             className="icon-action-button"
             onClick={toggleBookmark}
-            title={bookmarked ? (t.removeBookmark ?? 'Remove bookmark') : (t.addBookmark ?? 'Bookmark')}
-            aria-label={bookmarked ? (t.removeBookmark ?? 'Remove bookmark') : (t.addBookmark ?? 'Bookmark')}
+            title={bookmarked ? t.removeBookmark : t.addBookmark}
+            aria-label={bookmarked ? t.removeBookmark : t.addBookmark}
           >
             {bookmarked ? <BookmarkCheck size={18} /> : <Bookmark size={18} />}
           </button>
           <button
             className="icon-action-button"
             onClick={() => void handleShare()}
-            title={t.share ?? 'Share'}
-            aria-label={t.share ?? 'Share'}
+            title={t.share}
+            aria-label={t.share}
           >
             <Share2 size={18} />
           </button>
           <button
             className="icon-action-button"
             onClick={handlePrint}
-            title={t.print ?? 'Print'}
-            aria-label={t.print ?? 'Print'}
+            title={t.print}
+            aria-label={t.print}
           >
             <Printer size={18} />
           </button>
@@ -156,7 +156,7 @@ export function PrayerDetail({ topic, onBack, t }: Props) {
       {/* Title + category + status badge */}
       <h2 className="situation-detail-title">
         {topic.title}
-        {statusBadge(topic.completenessStatus)}
+        {statusBadge(topic.completenessStatus, t)}
       </h2>
       <p style={{ color: 'var(--color-muted, #888)', fontSize: '0.85rem', margin: '2px 0 16px' }}>
         {topic.category}
@@ -252,7 +252,7 @@ export function PrayerDetail({ topic, onBack, t }: Props) {
 
       {/* Short prayer */}
       <div className="detail-section">
-        <span className="detail-label prayer-label">{t.shortPrayer ?? 'Short Prayer'}</span>
+        <span className="detail-label prayer-label">{t.shortPrayer}</span>
         <p className="detail-body prayer-body">{topic.shortPrayer}</p>
       </div>
 
@@ -275,7 +275,7 @@ export function PrayerDetail({ topic, onBack, t }: Props) {
             aria-expanded={extendedOpen}
           >
             {extendedOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-            {t.extendedPrayer ?? 'Extended Prayer'}
+            {t.extendedPrayer}
           </button>
           {extendedOpen && (
             <p className="detail-body prayer-body" style={{ marginTop: '8px' }}>
@@ -288,7 +288,7 @@ export function PrayerDetail({ topic, onBack, t }: Props) {
       {/* Reflection question */}
       {topic.reflectionQuestion && (
         <div className="detail-section">
-          <span className="detail-label muted-label">{t.reflectionQuestion ?? 'Reflection Question'}</span>
+          <span className="detail-label muted-label">{t.reflectionQuestion}</span>
           <p className="detail-body" style={{ fontStyle: 'italic' }}>{topic.reflectionQuestion}</p>
         </div>
       )}

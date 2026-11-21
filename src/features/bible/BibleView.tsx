@@ -29,6 +29,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   const [chapterNoteSaved, setChapterNoteSaved] = useState(false)
   const [verses, setVerses] = useState<VerseEntry[]>([])
   const [versesLoading, setVersesLoading] = useState(false)
+  const [bookmarkConfirmed, setBookmarkConfirmed] = useState(false)
 
   // Scroll the highlighted verse into view when activeVerseIndex changes
   useEffect(() => {
@@ -70,7 +71,8 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     const updated = [...bookmarks.filter(b => !(b.book === selectedBook && b.chapter === selectedChapter)), bm]
     setBookmarks(updated)
     localStorage.setItem('daily-walk-bookmarks', JSON.stringify(updated))
-    alert(`Bookmarked ${selectedBook} chapter ${selectedChapter}.`)
+    setBookmarkConfirmed(true)
+    setTimeout(() => setBookmarkConfirmed(false), 2000)
   }
 
   const saveChapterNote = () => {
@@ -167,6 +169,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                 verses={verses}
                 bookTitle={`${selectedBook} Chapter ${selectedChapter}`}
                 onVerseChange={setActiveVerseIndex}
+                t={t}
               />
               <div className="chapter-nav-row">
                 <button
@@ -174,18 +177,18 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                   disabled={selectedChapter === 1}
                   onClick={() => handleSelectChapter(selectedChapter - 1)}
                 >
-                  <ChevronLeft size={16} /> Previous Chapter
+                  <ChevronLeft size={16} /> {t.previousChapter}
                 </button>
                 <button
                   className="chapter-nav-btn"
                   disabled={selectedChapter === bookData.chapters}
                   onClick={() => handleSelectChapter(selectedChapter + 1)}
                 >
-                  Next Chapter <ChevronRight size={16} />
+                  {t.nextChapter} <ChevronRight size={16} />
                 </button>
               </div>
               {versesLoading ? (
-                <p className="subtext" style={{ marginTop: 16 }}>Loading…</p>
+                <p className="subtext" style={{ marginTop: 16 }}>{t.loadingVerses}</p>
               ) : verses.length > 0 ? (
                 <div className={`verse-sample ${highlight ? 'highlighted' : ''}`}>
                   <p className="eyebrow" style={{ marginTop: 16 }}>{t.sampleVerses}</p>
@@ -199,12 +202,17 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                   ))}
                 </div>
               ) : (
-                <p className="subtext" style={{ marginTop: 16 }}>No verses found for this chapter.</p>
+                <p className="subtext" style={{ marginTop: 16 }}>{t.noVersesFound}</p>
               )}
               <div className="reading-actions">
                 <button className="secondary-button" onClick={addBookmark}>
                   <Bookmark size={14} /> {t.bookmark}
                 </button>
+                {bookmarkConfirmed && (
+                  <span className="bookmark-confirmed-msg">
+                    <Check size={14} /> {t.bookmarkedAlert}
+                  </span>
+                )}
                 <button className="secondary-button" onClick={() => setHighlight(h => !h)}>
                   {highlight ? t.removeHighlight : t.highlight}
                 </button>
