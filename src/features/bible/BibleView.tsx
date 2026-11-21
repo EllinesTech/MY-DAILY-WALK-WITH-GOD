@@ -112,6 +112,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   // ── Context menu ────────────────────────────────────────────────────────────
   const [contextMenu, setContextMenu] = useState<ContextMenu | null>(null)
   const contextMenuRef = useRef<HTMLDivElement>(null)
+  const pendingVerseRef = useRef<number | null>(null)
 
   // ── Chapter notes ───────────────────────────────────────────────────────────
   const [chapterNote, setChapterNote] = useState('')
@@ -155,11 +156,16 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
       if (!cancelled) {
         setVerses(result)
         setVersesLoading(false)
+        if (pendingVerseRef.current !== null) {
+          setActiveVerseIndex(pendingVerseRef.current)
+          pendingVerseRef.current = null
+        }
       }
     }).catch(() => {
       if (!cancelled) {
         setVerses([])
         setVersesLoading(false)
+        pendingVerseRef.current = null
       }
     })
     return () => { cancelled = true }
@@ -496,7 +502,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                   <button
                     key={`${r.book}-${r.chapter}-${r.verse}`}
                     className="br-search-result"
-                    onClick={() => navigateTo(r.book, r.chapter)}
+                    onClick={() => { pendingVerseRef.current = r.verse - 1; navigateTo(r.book, r.chapter) }}
                   >
                     <span className="br-search-ref">{r.book} {r.chapter}:{r.verse}</span>
                     <span className="br-search-snippet">{r.text}</span>
