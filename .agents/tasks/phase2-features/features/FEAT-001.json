@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Foundation: extend types, storage helpers, and i18n keys required by all six Phase 2 features. This FEAT is a dependency for FEAT-002 through FEAT-006 and must land first. It makes no visible UI changes on its own.",
+  "status": "pending",
+  "steps": [
+    "Create src/types/devotion.ts with DevotionEntry interface: { day: number; titleEn: string; titleSw: string; referenceEn: string; referenceSw: string; passageEn: string; passageSw: string; reflectionEn: string; reflectionSw: string; applicationEn: string; applicationSw: string; prayerEn: string; prayerSw: string }",
+    "Create src/types/plans.ts with PlanDay interface { day: number; referenceEn: string; referenceSw: string; book: string; chapter: number } and ReadingPlan interface { id: string; titleEn: string; titleSw: string; descriptionEn: string; descriptionSw: string; totalDays: number; days: PlanDay[] }",
+    "Create src/types/hymns.ts with FullHymn interface: { id: string; titleEn: string; titleSw?: string; author: string; year: number; source: string; lyricsEn: string; lyricsSw?: string; swFlag?: 'verified' | 'uncertain'; category: string; scriptureRef?: string; tags: string[] }",
+    "Create src/types/prayerHistory.ts with SavedPrayerV2 interface: { id: string; title: string; text: string; category: string; date: string; answeredAt?: string; testimony?: string; isRequest: boolean }",
+    "Create src/types/academy.ts with QuizQuestion interface { question: string; options: string[]; correctIndex: number; explanationEn: string; explanationSw: string }, CourseLesson interface { id: string; titleEn: string; titleSw: string; contentEn: string; contentSw: string; scriptureRefs: string[]; quiz: QuizQuestion[] }, and Course interface { id: string; titleEn: string; titleSw: string; descriptionEn: string; descriptionSw: string; lessons: CourseLesson[] }",
+    "Update src/types/index.ts to re-export DevotionEntry, ReadingPlan, PlanDay, FullHymn, SavedPrayerV2, QuizQuestion, CourseLesson, Course from their new files alongside existing exports",
+    "Update src/storage/index.ts: add loadDevotionCompleted/saveDevotionCompleted (key: daily-walk-devotion-completed, type string[]), loadDevotionBookmarks/saveDevotionBookmarks (key: daily-walk-devotion-bookmarks, type number[]), loadPlanProgress/savePlanProgress for a given planId (key: daily-walk-plan-{planId}-progress, type { startedAt: string; completedDays: number[] } | null), loadActivePlan/saveActivePlan (key: daily-walk-active-plan, type string | null), loadHymnFavorites/saveHymnFavorites (key: daily-walk-hymn-favorites, type string[]), loadPrayerHistory/savePrayerHistory (key: daily-walk-prayer-history, type SavedPrayerV2[]), migratePrayerHistory() that reads daily-walk-prayers, converts old SavedPrayer[] entries to SavedPrayerV2[], writes to daily-walk-prayer-history, then removes the old key — all using the defensive try/catch pattern from existing helpers, loadAcademyProgress/saveAcademyProgress for a given courseId (key: daily-walk-academy-{courseId}-progress, type { completedLessons: string[]; quizScores: Record<string, number> }), loadBibleRecentSearches/saveBibleRecentSearches (key: daily-walk-bible-recent-searches, type string[])",
+    "Update src/data/i18n.ts: add all new keys listed in plan.md item 1 to BOTH the en and sw objects simultaneously. Groups: devotion (~13 keys), search (~11 keys), plans (~13 keys), hymns (~13 keys), prayerHistory (~18 keys), academy (~17 keys), home strings (~16 keys). Every key added to en must be added to sw in the same commit to keep lang.test.ts green."
+  ],
+  "acceptance_criteria": [
+    "npx tsc -b exits 0 (all new type files are valid TypeScript)",
+    "npx vitest run exits 0 — specifically lang.test.ts 'en and sw have matching keys' test passes (parity maintained after adding ~100 new keys)",
+    "npx vitest run exits 0 — storage.test.ts passes (existing storage helpers unchanged)",
+    "Every new storage helper follows the try/catch → [] / null fallback pattern from loadBookmarks()"
+  ],
+  "verification": [
+    "cd /home/redmask/Projects/MY-DAILY-WALK-WITH-GOD/.worktrees/phase2-features && npx tsc -b",
+    "cd /home/redmask/Projects/MY-DAILY-WALK-WITH-GOD/.worktrees/phase2-features && npx vitest run"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, Bookmark, ChevronRight, Heart, Music2, NotebookPen, Pause, Play, Sparkles } from 'lucide-react'
+import { BookOpen, Bookmark, ChevronRight, Heart, Music2, NotebookPen, Sparkles } from 'lucide-react'
 import emblemSrc from '../../assets/logo-emblem.png'
 import { devotion } from '../../content'
 import { getAllVersesFlat, type FlatVerse } from '../../data/bible'
 import { pickDailyIndex, todayKey } from '../../utils/dailyVerse'
 import { formatDateLocale, todayLocal } from '../../utils/date'
-import { useTTS } from '../../hooks/useTTS'
 import type { SectionId } from '../../types'
 
 interface Props {
@@ -17,7 +16,6 @@ interface Props {
 
 function WordToCarry({ saved, toggleSaved }: { saved: string[]; toggleSaved: (item: string) => void }) {
   const [verse, setVerse] = useState<FlatVerse | null>(null)
-  const { speaking, speak } = useTTS()
 
   useEffect(() => {
     let cancelled = false
@@ -45,14 +43,6 @@ function WordToCarry({ saved, toggleSaved }: { saved: string[]; toggleSaved: (it
       <h3>"{text}"</h3>
       <p>{ref}</p>
       <div className="verse-panel-actions">
-        <button
-          className={`verse-listen-btn${speaking ? ' speaking' : ''}`}
-          onClick={() => speak(text)}
-          aria-label={speaking ? 'Pause verse reading' : 'Listen to this verse'}
-        >
-          {speaking ? <Pause size={13} /> : <Play size={13} />}
-          {speaking ? 'Pause' : 'Listen'}
-        </button>
         <button className="text-button" onClick={() => toggleSaved(ref)}>
           {saved.includes(ref) ? 'Saved to bookmarks ✓' : 'Save this verse'} <ChevronRight size={14} />
         </button>

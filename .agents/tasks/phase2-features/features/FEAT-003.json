@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Feature B — Bible full-text search. Replaces the orphaned SearchView placeholder with a live search across all 31,102 KJV verses. Depends on FEAT-001. Independent of FEAT-002 and FEAT-004 through FEAT-006.",
+  "status": "pending",
+  "steps": [
+    "Create src/utils/bibleSearch.ts exporting: searchBible(verses: FlatVerse[], query: string, filter: 'all' | 'ot' | 'nt'): FlatVerse[] — case-insensitive substring match on verse.text; filter uses the books array from src/content.ts to determine testament membership ('Old Testament' vs 'New Testament'); return at most 200 results (slice after full match, preserving canonical order); returns [] if query.trim().length < 2. Also export highlightMatch(text: string, query: string): Array<{ part: string; highlight: boolean }> — splits verse text into plain and highlighted segments for rendering.",
+    "Rewrite src/features/search/SearchView.tsx: Props { t: Record<string, string>; setActive: (id: SectionId) => void; setBibleTarget: (book: string, chapter: number) => void }. On mount, call getAllVersesFlat() asynchronously using requestIdleCallback (with setTimeout 2000 fallback, following the DailyVerse.tsx pattern in src/components/layout/DailyVerse.tsx); store result in component state; show t.searchSearching while loading. Controlled input for query string; debounce search with 300ms setTimeout/clearTimeout inside useEffect. Filter toggle (All/OT/NT) as three styled toggle buttons. Per-filter book dropdown: a <select> from books (src/content.ts) filtered to active testament; default value 'all' meaning all books in that group. Results list: each item shows 'Book Ch:V', the highlighted verse text using highlightMatch output (highlight spans styled with a background colour token), and an 'Open in Bible' button that calls setBibleTarget(book, chapter) then setActive('bible'). Recent searches: load/save using loadBibleRecentSearches/saveBibleRecentSearches from src/storage/index.ts; shown as clickable chips when input is focused and query is empty; max 10 entries (trim oldest first); 'Clear' button removes all; a search is added to recent when the user stops typing (debounce fires) and results are found. Show t.searchMinChars when query.length === 1.",
+    "Update src/content.ts: add 'search' to the SectionId union type and add { id: 'search', label: 'Bible Search', group: 'GROW IN THE WORD' } to the sections array — place it after 'bible' and before 'plans'.",
+    "Update src/App.tsx: import Search from lucide-react and add search: Search to iconMap. Add the 'search' case to renderView() passing setActive and navigateToBible (already defined as the setBibleTarget callback). The navigateToBible signature already matches what SearchView needs: (book: string, chapter: number) => void."
+  ],
+  "acceptance_criteria": [
+    "SearchView renders in the app when the user clicks the Search nav item (no longer shows 'coming soon')",
+    "searchBible returns no more than 200 results for any query",
+    "searchBible returns [] for a 1-character query",
+    "highlightMatch splits text correctly — the highlighted segments concatenated equal the original text",
+    "Recent searches persist across page reloads (stored in localStorage)",
+    "Clicking 'Open in Bible' navigates to the BibleView at the correct book/chapter",
+    "npx tsc -b exits 0",
+    "npx vitest run exits 0"
+  ],
+  "verification": [
+    "cd /home/redmask/Projects/MY-DAILY-WALK-WITH-GOD/.worktrees/phase2-features && npx tsc -b",
+    "cd /home/redmask/Projects/MY-DAILY-WALK-WITH-GOD/.worktrees/phase2-features && npx vitest run"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

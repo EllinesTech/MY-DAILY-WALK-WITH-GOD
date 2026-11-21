@@ -70,6 +70,8 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, onWo
   const voicesRef = useRef<SpeechSynthesisVoice[]>([])
   // cancelledRef prevents the onend callback from advancing after a stop/pause
   const cancelledRef = useRef(false)
+  // keepaliveRef: Chrome bug workaround — speechSynthesis stalls after ~15s without this
+  const keepaliveRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   // Load voices — getVoices() is empty on first call in Chrome; use onvoiceschanged.
   // Firefox/Safari load voices synchronously so voiceschanged never fires — poll as fallback.
@@ -125,6 +127,16 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, onWo
     }
   }, [])
 
+  // Clear keepalive on unmount
+  useEffect(() => {
+    return () => {
+      if (keepaliveRef.current !== null) {
+        clearInterval(keepaliveRef.current)
+        keepaliveRef.current = null
+      }
+    }
+  }, [])
+
   // Keep speed/gender refs in sync with state
   useEffect(() => { speedRef.current = speed }, [speed])
   useEffect(() => { genderRef.current = gender }, [gender])
@@ -135,6 +147,10 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, onWo
    */
   const cancelSpeech = () => {
     cancelledRef.current = true
+    if (keepaliveRef.current !== null) {
+      clearInterval(keepaliveRef.current)
+      keepaliveRef.current = null
+    }
     if (hasSpeech) window.speechSynthesis.cancel()
   }
 
@@ -237,6 +253,19 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, onWo
     playingRef.current = true
     setPlaying(true)
 
+    // Chrome keepalive: pause/resume every 10s to prevent the ~15s stall bug
+    if (hasSpeech) {
+      if (keepaliveRef.current !== null) {
+        clearInterval(keepaliveRef.current)
+      }
+      keepaliveRef.current = setInterval(() => {
+        if (playingRef.current && hasSpeech) {
+          window.speechSynthesis.pause()
+          window.speechSynthesis.resume()
+        }
+      }, 10000)
+    }
+
     // Local recursive closure — survives component re-renders without being replaced
     const playNext = (index: number) => {
       if (cancelledRef.current || index >= verses.length) {
@@ -246,6 +275,10 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, onWo
         setCurrentVerseIndex(null)
         onVerseChange?.(null)
         onWordChange?.(null, null)
+        if (keepaliveRef.current !== null) {
+          clearInterval(keepaliveRef.current)
+          keepaliveRef.current = null
+        }
         return
       }
       currentIndexRef.current = index

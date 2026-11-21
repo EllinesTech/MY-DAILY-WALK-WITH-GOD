@@ -1,0 +1,7 @@
+{
+  "task_id": "task-phase2-features",
+  "task_description": "Implement six Phase 2 features for the My Daily Walk With God PWA: (A) 365-day devotion system, (B) Bible full-text search, (C) Reading plans, (D) Hymns library, (E) Prayer history, (F) Bible Academy. All features use localStorage, the existing i18n system, and the existing TTS AudioPlayer infrastructure. No new npm dependencies.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005", "FEAT-006"],
+  "blocked_reason": null
+}

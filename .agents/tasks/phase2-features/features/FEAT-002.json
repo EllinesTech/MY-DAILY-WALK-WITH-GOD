@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Feature A — 365-day Daily Devotion system. Replaces the single static devotion entry with a date-based rotation across 365 real devotions. Depends on FEAT-001 (types and i18n keys). Independent of FEAT-003 through FEAT-006.",
+  "status": "pending",
+  "steps": [
+    "Create src/utils/devotionDate.ts exporting dayOfYear(date?: Date): number — 1-indexed, leap-year safe (Jan 1 = 1, Dec 31 = 365 in non-leap years, 366 in leap years). Clamp result to 365 so day 366 maps to devotion 365, keeping the array index stable.",
+    "Create src/data/devotions/devotions.ts exporting const devotions: DevotionEntry[] with exactly 365 entries (day 1 through day 365). Content themes by month: days 1–31 trust/guidance (Proverbs, Psalms), 32–59 prayer/communion (Matthew 6, Luke 11, 1 Thess), 60–90 God's character (1 John, Isaiah, Lamentations), 91–120 Psalms 1–30 sequentially, 121–151 new life in Christ (Romans 6–8, Galatians 5, Ephesians), 152–181 Sermon on the Mount (Matthew 5–7), 182–212 OT narrative (Genesis, Exodus, Joshua, Ruth), 213–243 wisdom (Proverbs selections, Ecclesiastes), 244–274 prophets (Isaiah 40–55, Jeremiah 29, Ezekiel 37), 275–305 Gospels, 306–335 Acts selections, 336–365 eschatology and hope (Revelation 1/21–22, 1 Peter 1, Hebrews 11–12). Every passageEn must be actual verbatim KJV text from bible-kjv.json — do not paraphrase. Write all 365 English entries completely. Write Kiswahili (titleSw, reflectionSw, applicationSw, prayerSw) for days 1–90 where you are confident; for the remainder set sw fields to empty strings and add a comment // SW_REVIEW: day N. referenceSw uses standard Swahili book names (e.g., 'Methali', 'Zaburi', 'Mathayo'). Never invent a Scripture reference.",
+    "Rewrite src/features/devotion/DevotionView.tsx: remove the static devotion import from content.ts. Import devotions from src/data/devotions/devotions and dayOfYear from src/utils/devotionDate. Determine todayIndex = dayOfYear() - 1 and entry = devotions[todayIndex]. Props change to { lang: string; setActive: (id: SectionId) => void }. Render title (titleEn or titleSw when lang=sw and non-empty), scripture reference, passage (verbatim, labeled 'READ · {reference}'), reflection, 'Apply it today' section, and prayer — all using i18n keys from FEAT-001. Add: 'Mark as read' button (saves todayKey() to daily-walk-devotion-completed via storage helper), 'Bookmark this day' toggle (saves day number to daily-walk-devotion-bookmarks), 'Share' button following PrayerDetail.tsx pattern (navigator.share fallback to clipboard + Toast), prev/next day navigation buttons disabled at boundaries (day 1 and day 365). Language fallback: if lang=sw and the sw field is empty, render the en field — never show blank content.",
+    "Update src/features/home/HomeView.tsx: add t: Record<string, string> prop (App.tsx already has t, just thread it through), import devotions and dayOfYear, replace static devotion card fields with devotions[dayOfYear()-1], replace all hardcoded English strings ('Make room for God today.', 'TODAY\\'S DEVOTION', 'YOUR DAILY RHYTHM', etc.) with i18n keys from FEAT-001.",
+    "Update src/App.tsx: change the 'devotion' case in renderView() to pass setActive and lang props; remove saved/toggleSaved from the devotion case. Update the 'home' case to also pass t (it currently only receives lang). Remove the static devotion import from content.ts if it is no longer used anywhere after these changes."
+  ],
+  "acceptance_criteria": [
+    "devotions.ts has exactly 365 entries — verified by src/test/devotions.test.ts (new test: 'has exactly 365 entries')",
+    "Every entry.day === index + 1 — verified by test",
+    "No passageEn contains '[…]' or '[pending]' stub patterns — verified by test",
+    "dayOfYear() returns a number between 1 and 365 for any non-leap date, and 1–366 for leap dates — verified by test",
+    "DevotionView renders today's entry title (not the old static 'Walk with God, one day at a time') — tsc exit 0 confirms the import is clean",
+    "npx tsc -b exits 0",
+    "npx vitest run exits 0 including new devotions.test.ts"
+  ],
+  "verification": [
+    "cd /home/redmask/Projects/MY-DAILY-WALK-WITH-GOD/.worktrees/phase2-features && npx tsc -b",
+    "cd /home/redmask/Projects/MY-DAILY-WALK-WITH-GOD/.worktrees/phase2-features && npx vitest run"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

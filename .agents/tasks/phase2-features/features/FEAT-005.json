@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "Feature E — Prayer History. Extends the existing Prayer Centre with saved prayers, answered marking, prayer requests, and search/filter. The existing PrayerView, PrayerDetail, and all 20 prayer topics are preserved exactly. Depends on FEAT-001. Independent of FEAT-002, FEAT-003, FEAT-004, FEAT-006.",
+  "status": "pending",
+  "steps": [
+    "Create src/features/prayers/PrayerHistoryView.tsx: Props { t: Record<string, string>; lang: string }. On mount: call migratePrayerHistory() (from storage/index.ts, added in FEAT-001) if daily-walk-prayer-history is absent and daily-walk-prayers is non-empty, then load SavedPrayerV2[] from loadPrayerHistory(). Render: (a) ADD PRAYER FORM — a collapsible panel (toggled by a button, starts collapsed). Fields: title input (t.prayerAddTitle), category <select> with options General/Healing/Family/Work/Gratitude/Guidance/Intercession/Other, prayer text <textarea> (t.prayerPlaceholder), 'Is this a prayer request?' checkbox. Save button validates text is non-empty, generates id as Date.now().toString(36) + Math.random().toString(36).slice(2), writes to storage using savePrayerHistory(), shows t.prayerSavedV2 as a Toast, clears the form. (b) FILTER + SEARCH — a text input (t.prayerSearchHistory) for case-insensitive substring filter on title+text; four tab-style buttons: All / Requests / Unanswered / Answered (using prayerFilter* i18n keys). (c) HISTORY LIST — rendered in reverse-chronological order (sort by date descending). Each entry shows: title (or first 60 chars of text if title is empty), formatted date, category badge, 'ANSWERED' badge if answeredAt is set. Clicking an entry expands it inline (tracked with useState expandedId). Expanded entry shows: full text, 'Mark as answered' button (if not yet answered, sets answeredAt = new Date().toISOString() and saves), 'Add testimony' textarea (saves testimony field), 'Delete' button (removes from array and re-saves). No modals — all in-place.",
+    "Update src/features/prayers/PrayerView.tsx: add lang: string to Props. Add tab navigation between 'Pray' and 'History' modes — two text buttons above the existing content (styled as tabs using existing CSS; add className 'tab-btn' and 'tab-btn active' or inline style). When 'History' tab is active, render <PrayerHistoryView t={t} lang={lang} /> in place of the existing prayer centre content. The existing prayer centre content (topic grid, PrayerDetail, quick prayer textarea, save button) is completely unchanged when 'Pray' tab is active.",
+    "Update src/App.tsx: add lang to the 'prayers' case: <PrayerView t={t} lang={lang} /> (lang is already available in App scope from the useLanguage hook)."
+  ],
+  "acceptance_criteria": [
+    "All 20 existing prayer topics still display correctly in PrayerView (Pray tab) — prayers.test.ts passes",
+    "PrayerHistoryView renders with Add form, filter tabs, and empty-state message when no prayers exist",
+    "Saving a new prayer in the history form persists to localStorage key 'daily-walk-prayer-history' and appears in the list",
+    "Marking a prayer as answered shows the ANSWERED badge",
+    "Deleting a prayer removes it from the list and from localStorage",
+    "Migration: if 'daily-walk-prayers' has entries and 'daily-walk-prayer-history' is absent on mount, entries are migrated and appear in the history list",
+    "npx tsc -b exits 0",
+    "npx vitest run exits 0 — specifically prayers.test.ts still passes (all 20 topics intact)"
+  ],
+  "verification": [
+    "cd /home/redmask/Projects/MY-DAILY-WALK-WITH-GOD/.worktrees/phase2-features && npx tsc -b",
+    "cd /home/redmask/Projects/MY-DAILY-WALK-WITH-GOD/.worktrees/phase2-features && npx vitest run"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

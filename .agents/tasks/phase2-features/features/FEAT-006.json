@@ -1,0 +1,34 @@
+{
+  "id": "FEAT-006",
+  "type": "feat",
+  "description": "Feature F — Bible Academy. Replaces the 6 empty course placeholder cards with 3 complete courses (each with 3 lessons and a 3-question quiz) and 3 'coming soon' stubs. Depends on FEAT-001. Independent of FEAT-002 through FEAT-005. Also includes final cleanup: remove dead exports from content.ts and add all 4 new test files.",
+  "status": "pending",
+  "steps": [
+    "Create src/data/academy/courses.ts exporting const courses: Course[] with 3 complete courses (using Course/CourseLesson/QuizQuestion types from FEAT-001). COURSE 1 — 'Who Is Jesus?': Lesson 1 'The names and titles of Jesus' (scriptureRefs: ['Isaiah 9:6', 'John 1:1', 'Colossians 1:15–17'], contentEn: 2–3 paragraphs explaining each name/title from those verses, quiz: 3 questions with 4 options each, correctIndex, explanationEn and explanationSw for each). Lesson 2 'The life and ministry of Jesus' (scriptureRefs: ['Luke 4:18–19', 'Mark 10:45', 'John 10:10']). Lesson 3 'The resurrection' (scriptureRefs: ['1 Corinthians 15:3–8', 'Matthew 28:5–6', 'Romans 1:4']). COURSE 2 — 'Understanding Salvation': Lesson 1 'What is sin?' (Romans 3:23, Genesis 3:1–6, Isaiah 59:2). Lesson 2 'The cross and forgiveness' (Romans 5:8, John 3:16–17, 1 Peter 2:24). Lesson 3 'What it means to be saved' (Ephesians 2:8–9, Acts 2:38, 2 Corinthians 5:17). COURSE 3 — 'How to Pray': Lesson 1 'Why we pray' (Philippians 4:6–7, Psalm 46:1, Matthew 7:7–8). Lesson 2 'The Lord's Prayer unpacked' (Matthew 6:9–13 — walk through each petition). Lesson 3 'Prayer habits — ACTS method' (Psalm 95:6, 1 John 1:9, 1 Thessalonians 5:18, Matthew 7:11). Every quiz question: options array must have exactly 4 strings, correctIndex is 0–3, explanationEn is 2–3 sentences referencing the Scripture from that lesson, explanationSw is Kiswahili translation (flag uncertain with // SW_REVIEW comment). Never fabricate Bible facts.",
+    "Rewrite src/features/academy/AcademyView.tsx: Props { t: Record<string, string>; lang: string }. Four views managed with a state machine (view: 'list' | 'course' | 'lesson' | 'quiz', activeCourseId, activeLessonId, quizState). COURSE LIST: 6 slots — first 3 from courses array, last 3 render stub panel cards with t.courseOutlinePlanned tag (keep the existing stub card appearance for the 3 incomplete courses). Each active course shows: title (titleEn or titleSw by lang), description, completed lessons count / total, 'IN PROGRESS' badge if any lessons completed, 'Start course' or 'Continue' button. COURSE DETAIL (view='course'): back button (t.academyBackToCourses), course title, lessons list. Each lesson row: lesson number, title, completion tick if done, 'Start lesson' button (or 'Retake' if completed). Progress bar. LESSON VIEW (view='lesson'): back button (t.academyBackToCourse), lesson title, content text (render as paragraphs split on '\\n\\n'), scripture references as styled blocks (plain text — do not fetch from bible-kjv.json; include the verse text inline in courseLesson.contentEn), 'Take quiz' button at bottom. QUIZ VIEW (view='quiz'): one question at a time. Show question number (t.academyQuizQuestion), question text, 4 option buttons (disabled after selection). After selection: show correct/incorrect feedback using t.academyCorrect / t.academyIncorrect and render the explanation below. 'Next question' button advances; at the last question show 'Finish quiz'. On finish: calculate score, show t.academyQuizScore, mark lesson completed if score >= 2/3 (using saveAcademyProgress from storage), show 'Try again' if score < 2/3 (resets quiz state) or 'Back to course' if passed. Progress stored in daily-walk-academy-{courseId}-progress via loadAcademyProgress/saveAcademyProgress. Lang: render titleSw/contentSw/explanationSw when lang=sw and the field is non-empty; fall back to English if empty.",
+    "Update src/App.tsx: add lang to the 'academy' case: <AcademyView t={t} lang={lang} />.",
+    "--- CLEANUP (do after all features are implemented) ---",
+    "In src/content.ts: remove the static devotion export (if DevotionView and HomeView no longer import it after FEAT-002) and the sampleHymns export (if HymnsView no longer imports it after FEAT-004). Check with grep before removing. Leave all other exports intact.",
+    "--- NEW TEST FILES ---",
+    "Create src/test/devotions.test.ts: (1) 'has exactly 365 entries', (2) 'every entry.day equals index + 1', (3) 'no passageEn contains stub patterns', (4) 'every entry has non-empty titleEn, referenceEn, passageEn, reflectionEn, applicationEn, prayerEn', (5) 'dayOfYear() returns 1–366 for any date in 2024 (leap year)', (6) 'dayOfYear() returns 1–365 for any date in 2025 (non-leap year)'.",
+    "Create src/test/plans.test.ts: (1) 'has exactly 4 plans', (2) '7-day plan has exactly 7 days', (3) '30-day plan has exactly 30 days', (4) '90-day plan has exactly 90 days', (5) '365-day plan has exactly 365 days', (6) 'every PlanDay.book is in the books list from content.ts', (7) 'every PlanDay.chapter is >= 1 and <= the book chapter count'.",
+    "Create src/test/hymns.test.ts: (1) 'has at least 20 hymns', (2) 'every hymn has non-empty titleEn, author, lyricsEn', (3) 'every hymn.year < 1928', (4) 'no lyricsEn contains stub patterns', (5) 'if lyricsSw is defined it is non-empty', (6) 'every hymn has a valid category from the allowed list'.",
+    "Create src/test/academy.test.ts: (1) 'has exactly 3 courses', (2) 'every course has at least 3 lessons', (3) 'every lesson has at least 3 quiz questions', (4) 'every quiz question has exactly 4 options', (5) 'every quiz question correctIndex is 0–3', (6) 'every quiz question has non-empty explanationEn', (7) 'no lesson contentEn is empty'."
+  ],
+  "acceptance_criteria": [
+    "courses.ts has exactly 3 courses, each with exactly 3 lessons, each with exactly 3 quiz questions — verified by src/test/academy.test.ts",
+    "Every quiz question has exactly 4 options and correctIndex in 0–3 — verified by test",
+    "AcademyView shows course cards with real titles for first 3 courses (not 'COURSE OUTLINE PLANNED')",
+    "AcademyView stub cards still show 'COURSE OUTLINE PLANNED' for courses 4–6",
+    "Quiz flow: selecting correct answer shows t.academyCorrect; selecting wrong shows t.academyIncorrect and explanation",
+    "Completing a lesson (score >= 2/3) marks it as completed in localStorage and shows tick in course detail",
+    "npx tsc -b exits 0",
+    "npx vitest run exits 0 including all 4 new test files (devotions, plans, hymns, academy)"
+  ],
+  "verification": [
+    "cd /home/redmask/Projects/MY-DAILY-WALK-WITH-GOD/.worktrees/phase2-features && npx tsc -b",
+    "cd /home/redmask/Projects/MY-DAILY-WALK-WITH-GOD/.worktrees/phase2-features && npx vitest run"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
