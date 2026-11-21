@@ -88,8 +88,6 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
       if (timeoutHandle !== null) { clearTimeout(timeoutHandle); timeoutHandle = null }
       voicesRef.current = v
       setVoicesReady(true)
-      console.log('[AudioPlayer] Voices settled:', v.length, 'voices. English voices:',
-        v.filter(x => x.lang.startsWith('en')).map(x => `${x.name} (${x.lang})`))
     }
 
     const load = () => {
@@ -160,12 +158,6 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
     const currentVoices = voicesRef.current
     const picked = currentVoices.length > 0 ? pickVoice(currentVoices, genderRef.current) : null
 
-    console.log('[AudioPlayer] Speaking verse, length:', text.length,
-      'voice:', picked ? `${picked.name} (${picked.lang})` : 'browser default',
-      'rate:', utter.rate,
-      'gender:', genderRef.current,
-      'voices loaded:', currentVoices.length)
-
     if (picked) {
       utter.voice = picked
     }
@@ -173,7 +165,6 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
     // at its default (null) — the browser will use its built-in default voice.
 
     utter.onend = () => {
-      console.log('[AudioPlayer] Verse finished, advancing')
       onEnd()
     }
     utter.onerror = (e) => {
@@ -206,9 +197,6 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
       return
     }
 
-    console.log('[AudioPlayer] Starting playback from verse index', startIndex,
-      'total verses:', verses.length)
-
     cancelledRef.current = false
     playingRef.current = true
     setPlaying(true)
@@ -221,13 +209,11 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
         currentIndexRef.current = null
         setCurrentVerseIndex(null)
         onVerseChange?.(null)
-        console.log('[AudioPlayer] Playback complete or cancelled at index', index)
         return
       }
       currentIndexRef.current = index
       setCurrentVerseIndex(index)
       onVerseChange?.(index)
-      console.log('[AudioPlayer] Playing verse index', index, ':', verses[index])
       speakVerse(verses[index].text, () => {
         if (!cancelledRef.current) {
           playNext(index + 1)
@@ -250,9 +236,6 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange }: Au
     } else {
       // Start from the beginning or resume from the paused verse
       const startFrom = currentVerseIndex ?? 0
-      console.log('[AudioPlayer] Play pressed, starting from verse index', startFrom,
-        'verses available:', verses.length,
-        'speechSynthesis available:', hasSpeech)
       // Cancel any lingering speech first (synchronous, same gesture)
       if (hasSpeech) window.speechSynthesis.cancel()
       playFromIndex(startFrom)

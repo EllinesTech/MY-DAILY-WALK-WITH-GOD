@@ -51,7 +51,12 @@ export function PrayerView({ t }: Props) {
             <label htmlFor="prayer">{t.myPrayer}</label>
             <textarea id="prayer" value={prayer} onChange={e => setPrayer(e.target.value)} placeholder={t.prayerPlaceholder} rows={6} />
             <button className="primary-button" onClick={() => {
-              const existing = JSON.parse(localStorage.getItem('daily-walk-prayers') ?? '[]') as unknown[]
+              let existing: unknown[] = []
+              try {
+                existing = JSON.parse(localStorage.getItem('daily-walk-prayers') ?? '[]') as unknown[]
+              } catch {
+                existing = []
+              }
               localStorage.setItem('daily-walk-prayers', JSON.stringify([...existing, { text: prayer, date: new Date().toISOString() }]))
               setPrayer('')
               alert(t.prayerSaved)
