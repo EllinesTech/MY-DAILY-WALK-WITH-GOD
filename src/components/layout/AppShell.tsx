@@ -22,6 +22,11 @@ export function AppShell({ dark, mobileOpen, setMobileOpen, sidebar, header, chi
 
         <main className="main-area">
           {header}
+          <div className="quiet-place-banner" aria-label="Welcome banner">
+            <span className="quiet-place-star" aria-hidden="true">✦</span>
+            <span className="quiet-place-title">Your quiet place</span>
+            <span className="quiet-place-sub">A moment with God</span>
+          </div>
           {children}
           <footer className="footer">
             <div className="footer-row">

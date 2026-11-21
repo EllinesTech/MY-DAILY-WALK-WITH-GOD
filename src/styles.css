@@ -238,6 +238,65 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 0 auto;
 }
 
+/* Sidebar gradient divider (replaces the profile chip) */
+.sidebar-divider {
+  height: 1px;
+  margin: 0 4px 18px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(201, 168, 76, 0.5) 30%,
+    rgba(201, 168, 76, 0.5) 70%,
+    transparent
+  );
+  box-shadow: 0 0 6px rgba(201, 168, 76, 0.18);
+  border: none;
+}
+.light .sidebar-divider {
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(160, 128, 56, 0.4) 30%,
+    rgba(160, 128, 56, 0.4) 70%,
+    transparent
+  );
+}
+
+/* Quiet-place banner in main content header */
+.quiet-place-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 24px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 60%, transparent);
+}
+.quiet-place-star {
+  color: var(--gold);
+  font-size: 11px;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+.quiet-place-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--text);
+  text-transform: uppercase;
+}
+.quiet-place-sub {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: italic;
+}
+.quiet-place-sub::before {
+  content: '·';
+  margin-right: 8px;
+  color: var(--gold);
+  font-style: normal;
+}
+
 /* Profile chip */
 .profile-chip {
   display: flex;
@@ -248,8 +307,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   margin-bottom: 22px;
-}
-.avatar {
+}.avatar {
   width: 32px;
   height: 32px;
   border-radius: var(--radius-full);
@@ -674,6 +732,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--gold);
   opacity: 0.7;
   flex-shrink: 0;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.footer-verse-label {
+  color: var(--muted);
+  font-size: 11px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .footer-verse-ref {
   font-style: normal;

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { BookOpen } from 'lucide-react'
 import { getAllVersesFlat, type FlatVerse } from '../../data/bible'
 import { pickDailyIndex, todayKey } from '../../utils/dailyVerse'
 
@@ -73,7 +72,8 @@ export function DailyVerse({ now }: { now?: Date }) {
   const { verse } = state
   return (
     <p className="footer-verse">
-      <BookOpen size={12} className="footer-verse-icon" />
+      <span className="footer-verse-icon" aria-hidden="true">✦</span>
+      <span className="footer-verse-label">Today's Verse · </span>
       <span className="footer-verse-ref" data-testid="daily-verse-ref">{verse.book} {verse.chapter}:{verse.verse}</span>
     </p>
   )

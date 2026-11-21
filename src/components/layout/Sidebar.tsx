@@ -52,10 +52,7 @@ export function Sidebar({ active, mobileOpen, setActive, setMobileOpen, lang, ic
         </button>
       </div>
 
-      <div className="profile-chip">
-        <div className="avatar">✦</div>
-        <div><b>Your quiet place</b><small>A moment with God</small></div>
-      </div>
+      <div className="sidebar-divider" aria-hidden="true" />
 
       <nav className="nav-list">
         {navGroups.map(group => (
