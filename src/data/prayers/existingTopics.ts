@@ -179,7 +179,7 @@ export const existingTopics: PrayerTopic[] = [
       year: 2025,
       source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Yesu ni rafiki yangu, anayebeba huzuni zangu,\nNi neema kubwa kuenda kwa Mungu kwa sala;\nAmani ninayoipoteza, maumivu ninayoyabeba,\nYote yangeepukwa kwa sala kwa Mungu wangu.\n\nYesu anajua udhaifu wangu,\nAnasikia kilio cha moyo wangu;\nNitupe kila dhiki miguuni Mwako,\nAmani Yako itawaka ndani yangu.',
+        'Yesu ni rafiki yangu, anayebeba huzuni zangu,\nNina fahari ya kwenda kwa Mungu kwa sala;\nAmani ninayoipoteza, maumivu ninayoyabeba,\nYote yangeepukwa kwa sala kwa Mungu wangu.\n\nYesu anajua udhaifu wangu,\nAnasikia kilio cha moyo wangu;\nNitupe kila dhiki miguuni Mwako,\nAmani Yako itawaka ndani yangu.',
     },
     blessing:
       'May the Lord strengthen you on your sickbed, and in your illness restore you to health. (Based on Psalm 41:3)',
@@ -648,7 +648,7 @@ export const existingTopics: PrayerTopic[] = [
       year: 2025,
       source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Bwana asifiwe, Mwenyezi, Mfalme wa uumbaji!\nRoho yangu imsifu, Yeye ni wokovu na afya yangu;\nNinyi mliosikia, karibuni hekalu Lake,\nNjooni kwangu kwa ibada ya shangwe!\n\nBwana asifiwe, anayebariki kazi yako na kulinda wewe;\nWema Wake na huruma zake hufika kila siku;\nTafakari upya anaweza nini Mwenyezi,\nKama kwa upendo Wake anakufanya rafiki.',
+        'Bwana asifiwe, Mwenyezi, Mfalme wa uumbaji!\nRoho yangu imsifu, Yeye ni wokovu na afya yangu;\nNinyi mliosikia, karibuni hekalu Lake,\nNjiungeni nami kwa ibada ya shangwe!\n\nBwana asifiwe, anayebariki kazi yako na kulinda wewe;\nWema Wake na huruma zake hufika kila siku;\nTafakari upya anaweza nini Mwenyezi,\nKama kwa upendo Wake anakufanya rafiki.',
     },
     blessing:
       'May the Lord your God bless you in all the work of your hands and cause you to lack nothing of what you truly need. (Based on Deuteronomy 15:10)',
@@ -714,6 +714,7 @@ export const existingTopics: PrayerTopic[] = [
       author: 'Ellines Tech',
       year: 2025,
       source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
+      // REVIEW: 'yatengwe' (set apart) renders 'consecrated' — verify natural flow with native speaker
       lyrics:
         'Chukua maisha yangu, yawekwe wakfu kwako, Bwana;\nKwa utukufu wako, Bwana;\nChukua saa zangu na siku zangu,\nZitiririke katika sifa zisizokoma.\n\nChukua mikono yangu, isogeze\nKwa msukumo wa upendo Wako;\nChukua miguu yangu, iwe\nYa haraka na ya kupendeza kwako.',
     },
@@ -983,7 +984,8 @@ export const existingTopics: PrayerTopic[] = [
       year: 2025,
       source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Njoo, Chanzo cha kila baraka,\nUpenge moyo wangu kuimba neema Yako;\nMito ya rehema isiyokoma,\nInaitia nyimbo za sifa kuu.\n\nHapa ninainua Ebenezer;\nHadi hapa nimewasili kwa msaada Wako;\nNatumaini, kwa radhi Yako,\nKufika salama nyumbani.',
+        // REVIEW: 'jabali langu la shukrani' — 'Ebenezer' is a proper noun (stone of help, 1 Sam 7:12); 'jabali' (crag/rock) loses the theological meaning — native-speaker review recommended
+        'Njoo, Chanzo cha kila baraka,\nUratibu moyo wangu kuimba neema Yako;\nMito ya rehema isiyokoma,\nInaitia nyimbo za sifa kuu.\n\nHapa nainua jabali langu la shukrani;\nHadi hapa nimewasili kwa msaada Wako;\nNatumaini, kwa radhi Yako,\nKufika salama nyumbani.',
     },
     blessing:
       'May the Lord forgive you freely, cleanse you thoroughly, and restore to you the joy of His salvation. (Based on Psalm 51:12)',
@@ -1117,7 +1119,7 @@ export const existingTopics: PrayerTopic[] = [
       year: 2025,
       source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        'Niongoze, Ee Mkombozi Mkuu,\nMsafiri katika nchi hii ya ukame;\nMimi ni dhaifu, lakini Wewe ni mwenye nguvu;\nNishike kwa mkono Wako wa nguvu.\nChakula cha mbinguni, Chakula cha mbinguni,\nNishibe hadi nisitamani zaidi;\nNishibe hadi nisitamani zaidi.\n\nFungua sasa chemchemi ya kioo,\nAmbako mkondo wa uponyaji unatoka;\nNguzo ya moto na wingu niongoze\nKatika safari yangu yote.\nMkombozi Mwenye Nguvu, Mkombozi Mwenye Nguvu,\nWewe uwe Nguvu na Ngao yangu;\nWewe uwe Nguvu na Ngao yangu.',
+        'Niongoze, Ee Mkombozi Mkuu,\nMsafiri katika nchi hii ya ukame;\nMimi ni dhaifu, lakini Wewe ni mwenye nguvu;\nNishike kwa mkono Wako wa nguvu.\nChakula cha mbinguni, Chakula cha mbinguni,\nNilishe hadi sitahitaji zaidi;\nNilishe hadi sitahitaji zaidi.\n\nFungua sasa chemchemi ya kioo,\nAmbako mkondo wa uponyaji unatoka;\nNguzo ya moto na wingu niongoze\nKatika safari yangu yote.\nMkombozi Mwenye Nguvu, Mkombozi Mwenye Nguvu,\nWewe uwe Nguvu na Ngao yangu;\nWewe uwe Nguvu na Ngao yangu.',
     },
     blessing:
       'May the Lord preserve your going out and your coming in, and may you arrive safely at your destination under His watchful care. (Based on Psalm 121:7–8)',
