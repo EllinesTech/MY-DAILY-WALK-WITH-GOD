@@ -5,6 +5,7 @@ interface AudioPlayerProps {
   verses: Array<{ verse: number; text: string }>
   bookTitle: string
   onVerseChange?: (verseIndex: number | null) => void
+  onWordChange?: (verseIndex: number | null, wordIndex: number | null) => void
   t: Record<string, string>
 }
 
@@ -51,7 +52,7 @@ function pickVoice(voices: SpeechSynthesisVoice[], gender: Gender): SpeechSynthe
 // Quick guard — SSR or unusual browser environments may not have speechSynthesis
 const hasSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window
 
-export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, t }: AudioPlayerProps) {
+export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, onWordChange, t }: AudioPlayerProps) {
   const [playing, setPlaying] = useState(false)
   const [currentVerseIndex, setCurrentVerseIndex] = useState<number | null>(null)
   const [speed, setSpeed] = useState<Speed>(1)
@@ -142,7 +143,7 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, t }:
    * Reads voice list from voicesRef (not the voices state closure) so the
    * callback chain always sees the most recent loaded voices even after re-renders.
    */
-  const speakVerse = (text: string, onEnd: () => void) => {
+  const speakVerse = (text: string, verseIndex: number, onEnd: () => void) => {
     if (!hasSpeech) {
       console.warn('[AudioPlayer] speechSynthesis not available in this environment')
       onEnd()
@@ -162,10 +163,47 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, t }:
     // When picked is null (voices not yet loaded) we intentionally leave utter.voice
     // at its default (null) — the browser will use its built-in default voice.
 
+    // Pre-compute word boundary offsets for this verse text
+    const words = text.split(/\s+/)
+    const wordOffsets: number[] = []
+    let pos = 0
+    for (const word of words) {
+      const idx = text.indexOf(word, pos)
+      wordOffsets.push(idx)
+      pos = idx + word.length
+    }
+
+    // Fallback: if no onboundary fires within 600ms (Firefox), just keep verse-level highlight
+    let boundaryFired = false
+    const boundaryFallbackTimer = setTimeout(() => {
+      if (!boundaryFired) {
+        // No onboundary support — do nothing (verse-level highlight already set)
+      }
+    }, 600)
+
+    utter.onboundary = (event: SpeechSynthesisEvent) => {
+      if (event.name !== 'word') return
+      boundaryFired = true
+      clearTimeout(boundaryFallbackTimer)
+      // Find which word the charIndex falls in
+      let wordIdx = 0
+      for (let i = wordOffsets.length - 1; i >= 0; i--) {
+        if (event.charIndex >= wordOffsets[i]) {
+          wordIdx = i
+          break
+        }
+      }
+      onWordChange?.(verseIndex, wordIdx)
+    }
+
     utter.onend = () => {
+      clearTimeout(boundaryFallbackTimer)
+      onWordChange?.(null, null)
       onEnd()
     }
     utter.onerror = (e) => {
+      clearTimeout(boundaryFallbackTimer)
+      onWordChange?.(null, null)
       console.error('[AudioPlayer] SpeechSynthesisUtterance error:', e.error, e)
       // On error, still advance so playback doesn't get stuck
       onEnd()
@@ -207,12 +245,13 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, t }:
         currentIndexRef.current = null
         setCurrentVerseIndex(null)
         onVerseChange?.(null)
+        onWordChange?.(null, null)
         return
       }
       currentIndexRef.current = index
       setCurrentVerseIndex(index)
       onVerseChange?.(index)
-      speakVerse(verses[index].text, () => {
+      speakVerse(verses[index].text, index, () => {
         if (!cancelledRef.current) {
           playNext(index + 1)
         }
@@ -230,6 +269,7 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, t }:
       cancelSpeech()
       playingRef.current = false
       setPlaying(false)
+      onWordChange?.(null, null)
       // Don't clear currentVerseIndex so Resume knows where to restart
     } else {
       // Start from the beginning or resume from the paused verse
@@ -247,6 +287,7 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, t }:
     currentIndexRef.current = null
     setCurrentVerseIndex(null)
     onVerseChange?.(null)
+    onWordChange?.(null, null)
   }
 
   const handleSpeedChange = (s: Speed) => {

@@ -2143,3 +2143,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
     padding: 20px 20px 40px;
   }
 }
+
+/* ─────────────────────────────────────────────
+   Word-by-word highlight during audio playback
+───────────────────────────────────────────── */
+.word-highlight {
+  background: rgba(251, 191, 36, 0.45);
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background 0.1s ease;
+}

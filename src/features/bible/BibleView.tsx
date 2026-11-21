@@ -139,6 +139,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   const [verses, setVerses] = useState<VerseEntry[]>([])
   const [versesLoading, setVersesLoading] = useState(false)
   const [activeVerseIndex, setActiveVerseIndex] = useState<number | null>(null)
+  const [activeWordIndex, setActiveWordIndex] = useState<number | null>(null)
 
   // ── Highlights — stored per verse, refreshed when chapter changes ───────────
   const [highlightedVerses, setHighlightedVerses] = useState<Set<number>>(new Set())
@@ -187,6 +188,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     setVersesLoading(true)
     setVerses([])
     setActiveVerseIndex(null)
+    setActiveWordIndex(null)
     getChapterVersesByVersion(selectedBook, selectedChapter, selectedVersion).then(result => {
       if (!cancelled) {
         setVerses(result)
@@ -580,6 +582,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                 verses={verses}
                 bookTitle={`${selectedBook} Chapter ${selectedChapter}`}
                 onVerseChange={setActiveVerseIndex}
+                onWordChange={(vi, wi) => { setActiveVerseIndex(vi); setActiveWordIndex(wi) }}
                 t={t}
               />
             )}
@@ -606,7 +609,23 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                     >
                       {v.verse}
                     </sup>
-                    {v.text}{' '}
+                    {activeVerseIndex !== null && i === activeVerseIndex
+                      ? v.text.split(/(\s+)/).map((token, ti) => {
+                          // Split on whitespace, keeping the delimiters; even indices are words, odd are spaces
+                          if (/^\s+$/.test(token)) return token
+                          // Word index is floor(ti / 2)
+                          const wordIdx = Math.floor(ti / 2)
+                          return (
+                            <span
+                              key={ti}
+                              className={activeWordIndex !== null && wordIdx === activeWordIndex ? 'word-highlight' : undefined}
+                            >
+                              {token}
+                            </span>
+                          )
+                        })
+                      : v.text
+                    }{' '}
                     {/* Hover bookmark icon */}
                     <button
                       className="br-verse-bm"
