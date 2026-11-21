@@ -1,6 +1,6 @@
 import { Bookmark, CalendarDays } from 'lucide-react'
 import { devotion } from '../../content'
-import { formatDateLocale, todayUTC } from '../../utils/date'
+import { formatDateLocale, todayLocal } from '../../utils/date'
 
 interface Props {
   lang: string
@@ -9,7 +9,7 @@ interface Props {
 }
 
 export function DevotionView({ lang, saved, toggleSaved }: Props) {
-  const todayLabel = formatDateLocale(todayUTC(), lang)
+  const todayLabel = formatDateLocale(todayLocal(), lang)
 
   return (
     <div className="page narrow">

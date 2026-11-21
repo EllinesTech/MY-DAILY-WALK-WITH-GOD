@@ -32,7 +32,7 @@ function statusBadge(status: PrayerTopic['completenessStatus'], t: Record<string
         marginLeft: '8px',
         verticalAlign: 'middle',
       }}>
-        {t.completenessComplete}
+        {t.completenessComplete ?? 'COMPLETE'}
       </span>
     )
   }
@@ -49,7 +49,7 @@ function statusBadge(status: PrayerTopic['completenessStatus'], t: Record<string
         marginLeft: '8px',
         verticalAlign: 'middle',
       }}>
-        {t.completenesPartial}
+        {t.completenessPartial ?? 'PARTIAL'}
       </span>
     )
   }
@@ -65,7 +65,7 @@ function statusBadge(status: PrayerTopic['completenessStatus'], t: Record<string
       marginLeft: '8px',
       verticalAlign: 'middle',
     }}>
-      {t.completenessDraft}
+      {t.completenessDraft ?? 'DRAFT'}
     </span>
   )
 }

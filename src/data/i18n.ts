@@ -39,6 +39,10 @@ export const I18N = {
     importData: 'Import data',
     deleteEntry: 'Delete',
     deleteBookmark: 'Delete bookmark',
+    // Import confirmation
+    importConfirmMsg: 'This will restore {n} data items. Existing data will be overwritten.',
+    importConfirmBtn: 'Confirm restore',
+    importCancel: 'Cancel',
     // Labels
     scripture: 'SCRIPTURE · KJV',
     explanation: 'EXPLANATION — not Scripture',
@@ -127,6 +131,10 @@ export const I18N = {
     foundationEdition: 'Foundation Edition',
     comingInContentPack: 'COMING IN CONTENT PACK',
     courseOutlinePlanned: 'COURSE OUTLINE PLANNED',
+    // Prayer topic completeness badges
+    completenessComplete: 'COMPLETE',
+    completenessPartial: 'PARTIAL',
+    completenessDraft: 'DRAFT',
     // Bible reader
     previousChapter: 'Previous Chapter',
     nextChapter: 'Next Chapter',
@@ -189,6 +197,10 @@ export const I18N = {
     importData: 'Ingiza data',
     deleteEntry: 'Futa',
     deleteBookmark: 'Futa alama',
+    // Import confirmation
+    importConfirmMsg: 'Hii itarudisha vipande {n} vya data. Data iliyopo itafutwa.',
+    importConfirmBtn: 'Thibitisha urejeshaji',
+    importCancel: 'Ghairi',
     // Labels
     scripture: 'MAANDIKO · KJV',
     explanation: 'MAELEZO — si Maandiko',
@@ -277,6 +289,10 @@ export const I18N = {
     foundationEdition: 'Toleo la Msingi',
     comingInContentPack: 'INAKUJA KATIKA KIFURUSHI CHA MAUDHUI',
     courseOutlinePlanned: 'MPANGO WA KOZI UMEPANGWA',
+    // Prayer topic completeness badges
+    completenessComplete: 'KAMILI',
+    completenessPartial: 'SEHEMU',
+    completenessDraft: 'RASIMU',
     // Bible reader
     previousChapter: 'Sura Iliyopita',
     nextChapter: 'Sura Inayofuata',

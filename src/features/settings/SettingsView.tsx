@@ -137,14 +137,14 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
           ) : importState === 'pending' ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <p style={{ fontSize: '0.9rem', margin: 0 }}>
-                This will restore {pendingKeyCount} data items. Existing data will be overwritten.
+                {(t.importConfirmMsg ?? 'This will restore {n} data items. Existing data will be overwritten.').replace('{n}', String(pendingKeyCount))}
               </p>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button className="primary-button" onClick={confirmImport}>
-                  Confirm restore
+                  {t.importConfirmBtn ?? 'Confirm restore'}
                 </button>
                 <button className="secondary-button" onClick={cancelImport}>
-                  Cancel
+                  {t.importCancel ?? 'Cancel'}
                 </button>
               </div>
             </div>

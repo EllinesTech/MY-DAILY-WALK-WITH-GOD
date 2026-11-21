@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Check, Search, X } from 'lucide-react'
-import { formatDateLocale, todayUTC } from '../../utils/date'
+import { formatDateLocale, todayLocal } from '../../utils/date'
 import { saveJournalEntries } from '../../storage'
 import type { JournalEntry } from '../../types'
 
@@ -20,7 +20,7 @@ export function JournalView({ t, lang, journalEntries, setJournalEntries }: Prop
   const [journal, setJournal] = useState(localStorage.getItem('daily-walk-journal') ?? '')
   const [journalSearch, setJournalSearch] = useState('')
 
-  const todayLabel = formatDateLocale(todayUTC(), lang)
+  const todayLabel = formatDateLocale(todayLocal(), lang)
 
   const saveJournalEntry = () => {
     if (!journal.trim()) return
