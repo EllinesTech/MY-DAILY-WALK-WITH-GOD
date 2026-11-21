@@ -1,7 +1,11 @@
-import { BookOpen, Bookmark, ChevronRight, Heart, Music2, NotebookPen, Sparkles } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { BookOpen, Bookmark, ChevronRight, Heart, Music2, NotebookPen, Pause, Play, Sparkles } from 'lucide-react'
 import emblemSrc from '../../assets/logo-emblem.png'
 import { devotion } from '../../content'
+import { getAllVersesFlat, type FlatVerse } from '../../data/bible'
+import { pickDailyIndex, todayKey } from '../../utils/dailyVerse'
 import { formatDateLocale, todayLocal } from '../../utils/date'
+import { useTTS } from '../../hooks/useTTS'
 import type { SectionId } from '../../types'
 
 interface Props {
@@ -9,6 +13,52 @@ interface Props {
   saved: string[]
   toggleSaved: (item: string) => void
   setActive: (id: SectionId) => void
+}
+
+function WordToCarry({ saved, toggleSaved }: { saved: string[]; toggleSaved: (item: string) => void }) {
+  const [verse, setVerse] = useState<FlatVerse | null>(null)
+  const { speaking, speak } = useTTS()
+
+  useEffect(() => {
+    let cancelled = false
+    const load = async () => {
+      try {
+        const flat = await getAllVersesFlat()
+        if (flat.length === 0 || cancelled) return
+        const key = todayKey()
+        const pick = flat[pickDailyIndex(key, flat.length)]
+        if (!cancelled) setVerse(pick)
+      } catch {
+        // Keep null — no verse shown
+      }
+    }
+    void load()
+    return () => { cancelled = true }
+  }, [])
+
+  const ref = verse ? `${verse.book} ${verse.chapter}:${verse.verse}` : 'Proverbs 3:5'
+  const text = verse ? verse.text : 'Trust in the Lord with all your heart.'
+
+  return (
+    <div className="panel verse-panel">
+      <div className="panel-head"><span className="eyebrow">WORD TO CARRY</span><Bookmark size={17} /></div>
+      <h3>"{text}"</h3>
+      <p>{ref}</p>
+      <div className="verse-panel-actions">
+        <button
+          className={`verse-listen-btn${speaking ? ' speaking' : ''}`}
+          onClick={() => speak(text)}
+          aria-label={speaking ? 'Pause verse reading' : 'Listen to this verse'}
+        >
+          {speaking ? <Pause size={13} /> : <Play size={13} />}
+          {speaking ? 'Pause' : 'Listen'}
+        </button>
+        <button className="text-button" onClick={() => toggleSaved(ref)}>
+          {saved.includes(ref) ? 'Saved to bookmarks ✓' : 'Save this verse'} <ChevronRight size={14} />
+        </button>
+      </div>
+    </div>
+  )
 }
 
 export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
@@ -70,14 +120,7 @@ export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
       </section>
 
       <section className="bottom-grid">
-        <div className="panel verse-panel">
-          <div className="panel-head"><span className="eyebrow">WORD TO CARRY</span><Bookmark size={17} /></div>
-          <h3>"Trust in the Lord with all your heart."</h3>
-          <p>Proverbs 3:5</p>
-          <button className="text-button" onClick={() => toggleSaved('Proverbs 3:5')}>
-            {saved.includes('Proverbs 3:5') ? 'Saved to bookmarks ✓' : 'Save this verse'} <ChevronRight size={14} />
-          </button>
-        </div>
+        <WordToCarry saved={saved} toggleSaved={toggleSaved} />
         <div className="panel progress-panel">
           <div className="panel-head"><span className="eyebrow">YOUR JOURNEY</span><span className="muted">A gentle beginning</span></div>
           <div className="progress-number">01 <small>/ 365</small></div>

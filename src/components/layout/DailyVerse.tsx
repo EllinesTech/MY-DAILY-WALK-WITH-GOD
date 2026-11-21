@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { Pause, Play } from 'lucide-react'
 import { getAllVersesFlat, type FlatVerse } from '../../data/bible'
 import { pickDailyIndex, todayKey } from '../../utils/dailyVerse'
+import { useTTS } from '../../hooks/useTTS'
 
 type State =
   | { status: 'loading' }
@@ -8,6 +10,22 @@ type State =
   | { status: 'error' }
 
 const cacheKey = (key: string) => 'daily-verse:' + key
+
+function VersePlayer({ text }: { text: string }) {
+  const { speaking, speak } = useTTS()
+
+  return (
+    <button
+      className={`verse-speak-btn${speaking ? ' speaking' : ''}`}
+      onClick={() => speak(text)}
+      aria-label={speaking ? 'Pause verse reading' : 'Listen to this verse'}
+      title={speaking ? 'Pause' : 'Listen to this verse'}
+    >
+      {speaking ? <Pause size={11} /> : <Play size={11} />}
+      <span>{speaking ? 'Pause' : 'Listen'}</span>
+    </button>
+  )
+}
 
 export function DailyVerse({ now }: { now?: Date }) {
   const [state, setState] = useState<State>({ status: 'loading' })
@@ -71,10 +89,14 @@ export function DailyVerse({ now }: { now?: Date }) {
   if (state.status !== 'ok') return null
   const { verse } = state
   return (
-    <p className="footer-verse">
-      <span className="footer-verse-icon" aria-hidden="true">✦</span>
-      <span className="footer-verse-label">Today's Verse · </span>
-      <span className="footer-verse-ref" data-testid="daily-verse-ref">{verse.book} {verse.chapter}:{verse.verse}</span>
-    </p>
+    <div className="footer-verse-wrap">
+      <p className="footer-verse">
+        <span className="footer-verse-icon" aria-hidden="true">✦</span>
+        <span className="footer-verse-label">Today's Verse · </span>
+        <span className="footer-verse-ref" data-testid="daily-verse-ref">{verse.book} {verse.chapter}:{verse.verse}</span>
+      </p>
+      <p className="footer-verse-text" data-testid="daily-verse-text">{verse.text}</p>
+      <VersePlayer text={verse.text} />
+    </div>
   )
 }
