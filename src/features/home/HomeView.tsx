@@ -1,7 +1,7 @@
 import { BookOpen, Bookmark, ChevronRight, Heart, Music2, NotebookPen, Sparkles } from 'lucide-react'
 import emblemSrc from '../../assets/logo-emblem.png'
 import { devotion } from '../../content'
-import { formatDateLocale, todayUTC } from '../../utils/date'
+import { formatDateLocale, todayLocal } from '../../utils/date'
 import type { SectionId } from '../../types'
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 }
 
 export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
-  const todayLabel = formatDateLocale(todayUTC(), lang).toUpperCase()
+  const todayLabel = formatDateLocale(todayLocal(), lang).toUpperCase()
 
   return (
     <div className="page">
