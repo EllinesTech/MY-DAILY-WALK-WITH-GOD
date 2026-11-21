@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react'
 
+const STORAGE_KEY = 'daily-walk-theme'
+
 function getInitialDark(): boolean {
-  const stored = localStorage.getItem('daily-walk-theme')
-  if (stored === 'light') return false
-  if (stored === 'dark') return true
-  if (typeof window !== 'undefined' && window.matchMedia) {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
+  const stored = localStorage.getItem(STORAGE_KEY)
+  if (stored !== null) {
+    return stored === 'dark'
   }
-  return true
+  // No explicit choice yet — follow OS preference
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
 }
 
 function applyTheme(dark: boolean) {
@@ -15,7 +16,7 @@ function applyTheme(dark: boolean) {
 }
 
 export function useTheme(): [boolean, (dark: boolean) => void] {
-  const [dark, setDarkState] = useState<boolean>(() => getInitialDark())
+  const [dark, setDarkState] = useState<boolean>(getInitialDark)
 
   useEffect(() => {
     applyTheme(dark)
@@ -23,7 +24,7 @@ export function useTheme(): [boolean, (dark: boolean) => void] {
 
   const setDark = (value: boolean) => {
     setDarkState(value)
-    localStorage.setItem('daily-walk-theme', value ? 'dark' : 'light')
+    localStorage.setItem(STORAGE_KEY, value ? 'dark' : 'light')
     applyTheme(value)
   }
 
