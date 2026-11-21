@@ -77,7 +77,6 @@ export function DailyVerse({ now }: { now?: Date }) {
         <span className="footer-verse-label">Today's Verse · </span>
         <span className="footer-verse-ref" data-testid="daily-verse-ref">{verse.book} {verse.chapter}:{verse.verse}</span>
       </p>
-      <p className="footer-verse-text" data-testid="daily-verse-text">{verse.text}</p>
     </div>
   )
 }

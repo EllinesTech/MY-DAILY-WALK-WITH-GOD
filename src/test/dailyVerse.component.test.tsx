@@ -37,9 +37,8 @@ describe('DailyVerse component (jsdom, deferred load)', () => {
     const ref = await screen.findByTestId('daily-verse-ref')
     expect(ref.textContent).toBe(`${expected.book} ${expected.chapter}:${expected.verse}`)
 
-    // The sidebar now shows the full verse text beneath the reference.
-    const textEl = await screen.findByTestId('daily-verse-text')
-    expect(textEl.textContent).toBe(expected.text)
+    // The sidebar shows only the reference — no verse text element.
+    expect(screen.queryByTestId('daily-verse-text')).toBeNull()
 
     unmount()
     vi.useRealTimers()
