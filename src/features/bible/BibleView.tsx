@@ -33,17 +33,40 @@ interface Props {
 }
 
 // ── Bible versions ────────────────────────────────────────────────────────────
-const VERSIONS: Array<{ id: BibleVersion | 'niv'; label: string; available: boolean }> = [
-  { id: 'KJV', label: 'King James Version (KJV)', available: true },
-  { id: 'WEB', label: 'World English Bible (WEB)', available: true },
-  { id: 'ASV', label: 'American Standard Version (ASV)', available: true },
-  { id: 'niv', label: 'New International Version (NIV)', available: false },
+interface VersionEntry { id: BibleVersion; label: string; group: 'modern' | 'classic' }
+
+const VERSIONS: VersionEntry[] = [
+  // Modern / Popular
+  { id: 'KJV',    label: 'King James Version (KJV)',          group: 'modern' },
+  { id: 'BSB',    label: 'Berean Standard Bible (BSB)',       group: 'modern' },
+  { id: 'ASV',    label: 'American Standard Version (ASV)',   group: 'modern' },
+  { id: 'WEB',    label: 'World English Bible (WEB)',         group: 'modern' },
+  { id: 'BBE',    label: 'Bible in Basic English (BBE)',      group: 'modern' },
+  { id: 'LSV',    label: 'Literal Standard Version (LSV)',    group: 'modern' },
+  // Classic / Scholarly
+  { id: 'YLT',    label: "Young's Literal Translation (YLT)", group: 'classic' },
+  { id: 'DARBY',  label: 'Darby Translation (DARBY)',         group: 'classic' },
+  { id: 'DRA',    label: 'Douay-Rheims 1899 (DRA)',           group: 'classic' },
+  { id: 'RV1885', label: 'Revised Version 1885 (RV1885)',     group: 'classic' },
+  { id: 'GNV',    label: 'Geneva Bible 1599 (GNV)',           group: 'classic' },
 ]
+
+const ALL_VERSION_IDS = VERSIONS.map(v => v.id)
 
 function loadSavedVersion(): BibleVersion {
   const stored = localStorage.getItem('bible-version')
-  if (stored === 'KJV' || stored === 'WEB' || stored === 'ASV') return stored
+  if (stored && ALL_VERSION_IDS.includes(stored as BibleVersion)) return stored as BibleVersion
   return 'KJV'
+}
+
+function getVersionAttribution(version: BibleVersion): string {
+  switch (version) {
+    case 'WEB':    return 'World English Bible — public domain'
+    case 'BBE':    return 'Bible in Basic English © 1949, 1964 — public domain'
+    case 'BSB':    return 'Berean Standard Bible — dedicated to the public domain, berean.bible'
+    case 'LSV':    return 'Literal Standard Version — free use'
+    default:       return 'Public domain'
+  }
 }
 
 // ── Font size options ─────────────────────────────────────────────────────────
@@ -467,23 +490,38 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
               </button>
               {versionDropdownOpen && (
                 <ul className="br-version-dropdown" role="listbox" aria-label="Bible version">
-                  {VERSIONS.map(v => (
+                  <li className="br-version-group-label" role="presentation">Modern / Popular</li>
+                  {VERSIONS.filter(v => v.group === 'modern').map(v => (
                     <li
                       key={v.id}
                       role="option"
-                      aria-selected={v.available && v.id === selectedVersion}
-                      className={`br-version-option${v.available && v.id === selectedVersion ? ' br-version-option--active' : ''}${!v.available ? ' br-version-option--disabled' : ''}`}
+                      aria-selected={v.id === selectedVersion}
+                      className={`br-version-option${v.id === selectedVersion ? ' br-version-option--active' : ''}`}
                       onClick={() => {
-                        if (v.available && v.id !== 'niv') {
-                          setSelectedVersion(v.id as BibleVersion)
-                          localStorage.setItem('bible-version', v.id)
-                          setVersionDropdownOpen(false)
-                        }
+                        setSelectedVersion(v.id)
+                        localStorage.setItem('bible-version', v.id)
+                        setVersionDropdownOpen(false)
                       }}
                     >
                       <span>{v.label}</span>
-                      {!v.available && <span className="br-coming-soon">coming soon</span>}
-                      {v.available && v.id === selectedVersion && <Check size={12} className="br-version-check" />}
+                      {v.id === selectedVersion && <Check size={12} className="br-version-check" />}
+                    </li>
+                  ))}
+                  <li className="br-version-group-label" role="presentation">Classic / Scholarly</li>
+                  {VERSIONS.filter(v => v.group === 'classic').map(v => (
+                    <li
+                      key={v.id}
+                      role="option"
+                      aria-selected={v.id === selectedVersion}
+                      className={`br-version-option${v.id === selectedVersion ? ' br-version-option--active' : ''}`}
+                      onClick={() => {
+                        setSelectedVersion(v.id)
+                        localStorage.setItem('bible-version', v.id)
+                        setVersionDropdownOpen(false)
+                      }}
+                    >
+                      <span>{v.label}</span>
+                      {v.id === selectedVersion && <Check size={12} className="br-version-check" />}
                     </li>
                   ))}
                 </ul>
@@ -491,6 +529,8 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
             </div>
           </div>
         </div>
+        {/* Attribution line */}
+        <p className="br-version-attribution">{getVersionAttribution(selectedVersion)}</p>
 
         {/* ── Search mode ──────────────────────────────────────────────────── */}
         {searchMode ? (

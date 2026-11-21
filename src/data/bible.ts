@@ -26,7 +26,7 @@ export interface FlatVerse {
   text: string
 }
 
-export type BibleVersion = 'KJV' | 'WEB' | 'ASV'
+export type BibleVersion = 'KJV' | 'WEB' | 'ASV' | 'BBE' | 'DARBY' | 'YLT' | 'GNV' | 'DRA' | 'RV1885' | 'BSB' | 'LSV'
 
 const dataCache = new Map<BibleVersion, KjvBook[]>()
 
@@ -39,6 +39,22 @@ async function loadBibleData(version: BibleVersion = 'KJV'): Promise<KjvBook[]> 
     module = await import('./bible-asv.json')
   } else if (version === 'WEB') {
     module = await import('./bible-web.json')
+  } else if (version === 'BBE') {
+    module = await import('./bible-bbe.json')
+  } else if (version === 'DARBY') {
+    module = await import('./bible-darby.json')
+  } else if (version === 'YLT') {
+    module = await import('./bible-ylt.json')
+  } else if (version === 'GNV') {
+    module = await import('./bible-gnv.json')
+  } else if (version === 'DRA') {
+    module = await import('./bible-dra.json')
+  } else if (version === 'RV1885') {
+    module = await import('./bible-rv1885.json')
+  } else if (version === 'BSB') {
+    module = await import('./bible-bsb.json')
+  } else if (version === 'LSV') {
+    module = await import('./bible-lsv.json')
   } else {
     module = await import('./bible-kjv.json')
   }
