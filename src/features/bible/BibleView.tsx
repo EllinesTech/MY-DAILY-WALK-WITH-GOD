@@ -4,6 +4,7 @@ import { books } from '../../content'
 import type { BookmarkItem } from '../../types'
 import { AudioPlayer } from '../../components/bible/AudioPlayer'
 import { getChapterVerses, type VerseEntry } from '../../data/bible'
+import { Toast } from '../../components/ui/Toast'
 
 interface Props {
   t: Record<string, string>
@@ -29,7 +30,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   const [chapterNoteSaved, setChapterNoteSaved] = useState(false)
   const [verses, setVerses] = useState<VerseEntry[]>([])
   const [versesLoading, setVersesLoading] = useState(false)
-  const [bookmarkConfirmed, setBookmarkConfirmed] = useState(false)
+  const [toastMessage, setToastMessage] = useState<string | null>(null)
 
   // Scroll the highlighted verse into view when activeVerseIndex changes
   useEffect(() => {
@@ -71,8 +72,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     const updated = [...bookmarks.filter(b => !(b.book === selectedBook && b.chapter === selectedChapter)), bm]
     setBookmarks(updated)
     localStorage.setItem('daily-walk-bookmarks', JSON.stringify(updated))
-    setBookmarkConfirmed(true)
-    setTimeout(() => setBookmarkConfirmed(false), 2000)
+    setToastMessage(t.bookmarkSaved ?? 'Chapter bookmarked.')
   }
 
   const saveChapterNote = () => {
@@ -208,11 +208,6 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                 <button className="secondary-button" onClick={addBookmark}>
                   <Bookmark size={14} /> {t.bookmark}
                 </button>
-                {bookmarkConfirmed && (
-                  <span className="bookmark-confirmed-msg">
-                    <Check size={14} /> {t.bookmarkedAlert}
-                  </span>
-                )}
                 <button className="secondary-button" onClick={() => setHighlight(h => !h)}>
                   {highlight ? t.removeHighlight : t.highlight}
                 </button>
@@ -235,6 +230,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
           </>
         )
       })()}
+      <Toast message={toastMessage} onDismiss={() => setToastMessage(null)} />
     </div>
   )
 }

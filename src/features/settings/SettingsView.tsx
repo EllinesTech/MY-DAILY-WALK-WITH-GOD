@@ -1,8 +1,11 @@
+import { useRef, useState } from 'react'
 import { CalendarDays, CircleHelp, Download, ShieldCheck, Upload } from 'lucide-react'
 import { devotion } from '../../content'
 import type { Lang } from '../../types'
+import { Toast } from '../../components/ui/Toast'
 
 type FontSize = 'small' | 'medium' | 'large'
+type ImportState = 'idle' | 'pending' | 'done' | 'error'
 
 interface Props {
   t: Record<string, string>
@@ -15,6 +18,12 @@ interface Props {
 }
 
 export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, changeFontSize }: Props) {
+  const [importState, setImportState] = useState<ImportState>('idle')
+  const [pendingData, setPendingData] = useState<Record<string, string> | null>(null)
+  const [pendingKeyCount, setPendingKeyCount] = useState(0)
+  const [toastMessage, setToastMessage] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
   const exportData = () => {
     const data: Record<string, string> = {}
     for (let i = 0; i < localStorage.length; i++) {
@@ -31,7 +40,7 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
     URL.revokeObjectURL(url)
   }
 
-  const importData = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
     const reader = new FileReader()
@@ -39,17 +48,35 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
       try {
         const data = JSON.parse(ev.target?.result as string) as Record<string, string>
         const keys = Object.keys(data).filter(k => k.startsWith('daily-walk-'))
-        if (keys.length === 0) { alert('No Daily Walk data found in that file.'); return }
-        const ok = confirm(`This will restore ${keys.length} data items. Existing data will be overwritten. Continue?`)
-        if (!ok) return
-        keys.forEach(k => localStorage.setItem(k, data[k]))
-        alert('Data restored. Reload the page to see all changes.')
+        if (keys.length === 0) {
+          setToastMessage('No Daily Walk data found in that file.')
+          return
+        }
+        setPendingData(data)
+        setPendingKeyCount(keys.length)
+        setImportState('pending')
       } catch {
-        alert('Could not read that file. Please choose a valid backup JSON.')
+        setToastMessage('Could not read that file. Please choose a valid backup JSON.')
       }
     }
     reader.readAsText(file)
+    // Reset input so the same file can be re-selected if needed
     e.target.value = ''
+  }
+
+  const confirmImport = () => {
+    if (!pendingData) return
+    const keys = Object.keys(pendingData).filter(k => k.startsWith('daily-walk-'))
+    keys.forEach(k => localStorage.setItem(k, pendingData[k]))
+    setPendingData(null)
+    setImportState('done')
+    setToastMessage('Data restored. Reload the page to see all changes.')
+  }
+
+  const cancelImport = () => {
+    setPendingData(null)
+    setImportState('idle')
+    if (fileInputRef.current) fileInputRef.current.value = ''
   }
 
   return (
@@ -96,10 +123,32 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
         {/* Import */}
         <div>
           <div><b>{t.importData}</b><small>Restore a previous backup. Existing data will be overwritten.</small></div>
-          <label className="secondary-button import-label">
-            <Upload size={14} /> {t.importData}
-            <input type="file" accept=".json" style={{ display: 'none' }} onChange={importData} />
-          </label>
+          {importState === 'idle' || importState === 'done' ? (
+            <label className="secondary-button import-label">
+              <Upload size={14} /> {t.importData}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json"
+                style={{ display: 'none' }}
+                onChange={handleFileChange}
+              />
+            </label>
+          ) : importState === 'pending' ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <p style={{ fontSize: '0.9rem', margin: 0 }}>
+                This will restore {pendingKeyCount} data items. Existing data will be overwritten.
+              </p>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button className="primary-button" onClick={confirmImport}>
+                  Confirm restore
+                </button>
+                <button className="secondary-button" onClick={cancelImport}>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          ) : null}
         </div>
 
         {/* Privacy */}
@@ -118,6 +167,7 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
         {/* Help */}
         <div><div><b>{t.helpAndGuidance}</b><small>{t.helpAndGuidanceDesc}</small></div><CircleHelp /></div>
       </div>
+      <Toast message={toastMessage} onDismiss={() => setToastMessage(null)} />
     </div>
   )
 }

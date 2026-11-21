@@ -10,6 +10,7 @@ import {
   Globe,
 } from 'lucide-react'
 import type { PrayerTopic } from '../../types/prayer'
+import { Toast } from '../../components/ui/Toast'
 
 interface Props {
   topic: PrayerTopic
@@ -89,6 +90,7 @@ export function PrayerDetail({ topic, onBack, t }: Props) {
   )
   const [showKiswahili, setShowKiswahili] = useState(false)
   const [extendedOpen, setExtendedOpen] = useState(false)
+  const [toastMessage, setToastMessage] = useState<string | null>(null)
 
   function toggleBookmark() {
     const next = !bookmarked
@@ -107,7 +109,7 @@ export function PrayerDetail({ topic, onBack, t }: Props) {
     } else {
       try {
         await navigator.clipboard.writeText(text)
-        alert(t.copiedToClipboard)
+        setToastMessage(t.copiedToClipboard ?? 'Copied to clipboard!')
       } catch {
         // clipboard not available
       }
@@ -309,6 +311,7 @@ export function PrayerDetail({ topic, onBack, t }: Props) {
           ))}
         </div>
       )}
+      <Toast message={toastMessage} onDismiss={() => setToastMessage(null)} />
     </div>
   )
 }

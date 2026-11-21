@@ -5,7 +5,7 @@ interface AudioPlayerProps {
   verses: Array<{ verse: number; text: string }>
   bookTitle: string
   onVerseChange?: (verseIndex: number | null) => void
-  t?: Record<string, string>
+  t: Record<string, string>
 }
 
 type Speed = 0.75 | 1 | 1.25 | 1.5
@@ -141,9 +141,6 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, t }:
    * Speak a single verse text and call onEnd when it finishes.
    * Reads voice list from voicesRef (not the voices state closure) so the
    * callback chain always sees the most recent loaded voices even after re-renders.
-   *
-   * Smoke-test from browser console:
-   *   window.speechSynthesis.speak(new SpeechSynthesisUtterance('Hello, this is a test'))
    */
   const speakVerse = (text: string, onEnd: () => void) => {
     if (!hasSpeech) {
@@ -282,12 +279,15 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, t }:
 
   const verseCounter =
     !voicesReady
-      ? (t?.audioLoadingVoices ?? 'Loading voices…')
+      ? (t.audioLoadingVoices ?? 'Loading voices…')
       : playing && currentVerseIndex !== null
-      ? `Verse ${currentVerseIndex + 1} of ${verses.length}`
+      ? (t.audioVerseOf ?? 'Verse {n} of {total}')
+          .replace('{n}', String(currentVerseIndex + 1))
+          .replace('{total}', String(verses.length))
       : currentVerseIndex !== null
-      ? `Paused — Verse ${currentVerseIndex + 1}`
-      : (t?.audioReady ?? 'Ready')
+      ? (t.audioPausedVerse ?? 'Paused — Verse {n}')
+          .replace('{n}', String(currentVerseIndex + 1))
+      : (t.audioReady ?? 'Ready')
 
   return (
     <div className="audio-player-bar">
@@ -295,19 +295,19 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, t }:
         className="ap-play-btn"
         onClick={handlePlayPause}
         disabled={verses.length === 0}
-        title={playing ? (t?.audioPause ?? 'Pause') : (t?.audioPlay ?? 'Play')}
+        title={playing ? (t.audioPause ?? 'Pause') : (t.audioPlay ?? 'Play')}
       >
         {playing ? <Pause size={14} /> : <Play size={14} />}
-        {playing ? (t?.audioPause ?? 'Pause') : (t?.audioPlay ?? 'Play')}
+        {playing ? (t.audioPause ?? 'Pause') : (t.audioPlay ?? 'Play')}
       </button>
 
       <button
         className="audio-btn"
         onClick={handleStop}
         disabled={!playing && currentVerseIndex === null}
-        title={t?.audioStop ?? 'Stop'}
+        title={t.audioStop ?? 'Stop'}
       >
-        <Square size={12} /> {t?.audioStop ?? 'Stop'}
+        <Square size={12} /> {t.audioStop ?? 'Stop'}
       </button>
 
       <div className="ap-divider" />
@@ -315,16 +315,16 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, t }:
       <button
         className={`audio-btn${gender === 'female' ? ' active' : ''}`}
         onClick={() => handleGenderChange('female')}
-        title={t?.audioFemaleVoice ?? 'Female voice'}
+        title={t.audioFemale ?? '♀ Female'}
       >
-        ♀ {t?.audioFemaleVoice ?? 'Female'}
+        {t.audioFemale ?? '♀ Female'}
       </button>
       <button
         className={`audio-btn${gender === 'male' ? ' active' : ''}`}
         onClick={() => handleGenderChange('male')}
-        title={t?.audioMaleVoice ?? 'Male voice'}
+        title={t.audioMale ?? '♂ Male'}
       >
-        ♂ {t?.audioMaleVoice ?? 'Male'}
+        {t.audioMale ?? '♂ Male'}
       </button>
 
       <div className="ap-divider" />
