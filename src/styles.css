@@ -327,18 +327,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   letter-spacing: 2px;
 }
 .verse-mini {
-  padding: 8px 10px 6px;
+  padding: 6px 10px 4px;
   color: var(--text);
-  font: italic 12.5px/1.5 'Playfair Display', serif;
-  opacity: 0.80;
-}
-.verse-mini small {
-  display: block;
-  color: var(--gold);
-  font: 600 11px/1.4 'DM Sans', sans-serif;
-  font-style: normal;
-  margin-top: 7px;
-  letter-spacing: 0.5px;
+  font: italic 12px/1.45 'Playfair Display', serif;
+  opacity: 0.82;
 }
 .version {
   display: block;
@@ -659,30 +651,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
   flex-shrink: 0;
   margin-top: auto;
   border-top: 1px solid var(--line);
-  padding: 10px 24px;
+  padding: 6px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   background: var(--bg);
-}
-.footer-verse-line {
-  min-height: 12px;
-  margin: 0;
 }
 .footer-verse {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px;
-  font-size: 9px;
+  gap: 4px 6px;
+  font-size: 12px;
   font-style: italic;
+  line-height: 1.45;
   min-width: 0;
   margin: 0;
 }
 .footer-verse-text {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  min-width: 0;
 }
 .footer-verse-ref {
   font-style: normal;
@@ -954,7 +942,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .scripture { font-size: 17px; }
 
   /* Footer stacks */
-  .footer { gap: 4px; padding: 10px 16px; }
+  .footer { gap: 4px; padding: 6px 16px; }
   .footer-tagline { font-size: 9px; }
 
   /* Situations grid on mobile */

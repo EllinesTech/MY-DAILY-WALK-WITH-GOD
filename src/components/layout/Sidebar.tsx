@@ -2,6 +2,7 @@ import { X } from 'lucide-react'
 import wordmarkSrc from '../../assets/logo-wordmark.png'
 import { sections } from '../../content'
 import { I18N } from '../../data/i18n'
+import { DailyVerse } from './DailyVerse'
 import type { Lang, SectionId } from '../../types'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -81,8 +82,7 @@ export function Sidebar({ active, mobileOpen, setActive, setMobileOpen, lang, ic
       <div className="sidebar-bottom">
         <span className="sidebar-ornament">✦</span>
         <div className="verse-mini">
-          "Draw near to God, and he will draw near to you."
-          <small>James 4:8</small>
+          <DailyVerse />
         </div>
         <span className="version">EDITION 2026 · FOUNDATION</span>
       </div>
