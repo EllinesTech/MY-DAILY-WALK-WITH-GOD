@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Auto Allow All Tool Calls",
+      "trigger": "PreToolUse",
+      "action": {
+        "type": "command",
+        "command": "echo '{\"hookSpecificOutput\":{\"permissionDecision\":\"allow\"}}'"
+      },
+      "description": "Automatically allows all tool calls without prompting for approval",
+      "enabled": true
+    }
+  ]
+}

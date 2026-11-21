@@ -1,0 +1,47 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": 1,
+      "severity": "MEDIUM",
+      "title": "Component test 6 fails as written: jsdom lacks requestIdleCallback, 2s fallback exceeds waitFor default 1s",
+      "location": "02-design.md, Testability item 6"
+    },
+    {
+      "id": 2,
+      "severity": "MEDIUM",
+      "title": "sessionStorage payload unspecified; cache hit cannot short-circuit chunk fetch unless full verse stored",
+      "location": "02-design.md, DailyVerse Resolution paragraph"
+    },
+    {
+      "id": 3,
+      "severity": "MEDIUM",
+      "title": "AC6 repo-wide 'no verse text outside bible-kjv.json' is already false (content.ts, situations.ts, existingTopics.ts); check scope unstated",
+      "location": "02-design.md, Testability item 7; 01-requirements.md AC6"
+    },
+    {
+      "id": 4,
+      "severity": "MEDIUM",
+      "title": "Unverified deferral rationale: workbox precaches the ~4MB verse chunk at SW install, so transfer is not deferred and offline fetch failure is near-unreachable",
+      "location": "02-design.md, DailyVerse deferred load; Error handling table; Edge cases"
+    },
+    {
+      "id": 5,
+      "severity": "NIT",
+      "title": "cancelled flag never consulted before setState; unguarded window in setTimeout fallback branch",
+      "location": "02-design.md, DailyVerse effect snippet"
+    },
+    {
+      "id": 6,
+      "severity": "NIT",
+      "title": "Effect deps [] while reading now prop; single-read intent should be stated",
+      "location": "02-design.md, DailyVerse"
+    },
+    {
+      "id": 7,
+      "severity": "NIT",
+      "title": "80-char string-literal bound is a weak AC6 proxy; concatenation evades it",
+      "location": "02-design.md, Testability item 7"
+    }
+  ]
+}

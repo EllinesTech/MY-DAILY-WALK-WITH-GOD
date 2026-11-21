@@ -1,0 +1,26 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": 1,
+      "severity": "HIGH",
+      "title": "t.noteOnContent is not rendered anywhere; Change 2 has no user-visible effect",
+      "location": "Change 2 section; claim 'BibleView.tsx already renders both of these via {t.noteOnContent} and {t.sampleVerses}'",
+      "summary": "No .tsx file uses t.noteOnContent. The key is dead code in i18n.ts. The design's stated goal of removing stale user-facing text is not achieved for this key. The sentence about BibleView rendering it is factually wrong and must be corrected. Fix: either delete noteOnContent from both locales (dead-code removal) or document that the key is unused and correct the false claim."
+    },
+    {
+      "id": 2,
+      "severity": "MEDIUM",
+      "title": "AC-1 requirement references sampleVerses but the test targets getChapterVerses; ambiguity not resolved",
+      "location": "Change 3 test file; test labeled 'AC-1'; requirement AC-1 in 01-requirements.md",
+      "summary": "AC-1 says Object.keys(sampleVerses) must have 1,189 entries. The design's completeness test correctly targets getChapterVerses instead, but never explains why AC-1's literal wording is superseded. An implementer reading both documents faces a contradiction. Fix: add one sentence to the design acknowledging that AC-1's reference to sampleVerses is superseded by the getChapterVerses display path."
+    },
+    {
+      "id": 3,
+      "severity": "NIT",
+      "title": "New sampleVerses label 'Scripture' duplicates the gold-label 'SCRIPTURE · KJV' already shown above it in the same panel",
+      "location": "Change 2 section; proposed sampleVerses: 'Scripture'",
+      "summary": "BibleView.tsx line 159 renders t.scripture ('SCRIPTURE · KJV') and line 186 renders t.sampleVerses. The proposed 'Scripture' for sampleVerses repeats the word used two lines above. Consider 'Verses' or another non-duplicate label. No blocking concern."
+    }
+  ]
+}

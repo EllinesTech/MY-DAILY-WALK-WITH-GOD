@@ -1,0 +1,65 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "summary": "All three plan items are marked done and the full KJV dataset (66 books, 1,189 chapters, 31,102 verses) is correctly integrated. One blocking defect was confirmed by both reviewers: BibleView's verse-loading effect has no .catch() handler, so any dynamic-import failure (network error, corrupt chunk, offline on first load) leaves versesLoading stuck at true and shows a permanent spinner with no user feedback. The plan items are complete; this single code fix is required before approval.",
+  "plan_items": [
+    { "id": 1, "description": "Silence the Vite chunk-size warning (vite.config.ts)", "status": "done" },
+    { "id": 2, "description": "Update the two stale i18n strings in both locales (src/data/i18n.ts)", "status": "done" },
+    { "id": 3, "description": "Create the Bible data integrity test suite (src/test/bible.test.ts)", "status": "done" }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocking",
+      "confidence": "high",
+      "raised_by": ["fable", "gpt"],
+      "title": "Unhandled rejection in BibleView verse-loading effect",
+      "description": "BibleView.tsx calls getChapterVerses(...).then(...) with no .catch(). If the dynamic import of bible-kjv.json fails for any reason (network error before the chunk is cached, corrupt chunk, unexpected runtime error), the Promise rejection is unhandled, versesLoading is never set to false, and the component shows a permanent spinner with no error message and no recovery path for the user.",
+      "location": "src/features/bible/BibleView.tsx — useEffect that calls getChapterVerses()",
+      "fix": "Add a .catch() handler: .catch(() => { if (!cancelled) { setVerses([]); setVersesLoading(false); } }). Optionally add a versesError state to surface a user-visible error message."
+    },
+    {
+      "id": "F2",
+      "severity": "non-blocking",
+      "confidence": "high",
+      "raised_by": ["gpt"],
+      "title": "Dead sampleVerses export in content.ts",
+      "description": "content.ts still exports sampleVerses (41 verse strings) and the VerseKey type alias. BibleView.tsx no longer imports either; nothing else in src/ does. The dead export compiles into the main JS bundle unnecessarily.",
+      "location": "src/content.ts",
+      "fix": "Remove the sampleVerses object and the VerseKey type export."
+    },
+    {
+      "id": "F3",
+      "severity": "non-blocking",
+      "confidence": "high",
+      "raised_by": ["gpt", "fable"],
+      "title": "4.2 MB single chunk with no progressive loading",
+      "description": "The entire Bible is emitted as one Vite chunk. chunkSizeWarningLimit: 5000 suppresses the build warning but does not reduce transfer time. On slow connections, the first chapter navigation blocks on a full 4.2 MB download. The service worker precaches the chunk, so subsequent visits are instant, but the first-load latency is significant and not documented.",
+      "location": "vite.config.ts, src/data/bible.ts",
+      "fix": "Consider per-book or per-testament code splitting. At minimum, document the known latency trade-off so future maintainers understand why the warning is suppressed."
+    },
+    {
+      "id": "F4",
+      "severity": "non-blocking",
+      "confidence": "high",
+      "raised_by": ["gpt", "fable"],
+      "title": "verse-sample CSS class name is a misnomer for full chapter text",
+      "description": "BibleView.tsx wraps rendered verses in <div className=\"verse-sample ...\">. This class name made sense for the old 2–4 verse sample stub; it now wraps complete chapters of up to 176 verses. If the class carries CSS rules (fixed max-height, hidden overflow, compact line spacing) designed for a short snippet, those rules will apply to full chapters and may cause visual regressions on long chapters.",
+      "location": "src/features/bible/BibleView.tsx",
+      "fix": "Rename verse-sample to verse-block or chapter-content and update the CSS accordingly. Perform a visual regression check on a long chapter such as Psalms 119."
+    },
+    {
+      "id": "F5",
+      "severity": "non-blocking",
+      "confidence": "medium",
+      "raised_by": ["fable"],
+      "title": "fetch-kjv.mjs fetches from master with no pinned commit SHA or checksum",
+      "description": "The fetch script always downloads from the thiagobodruk/bible master branch. Re-running it after any upstream change silently replaces bible-kjv.json, which would break the verbatim John 3:16 assertion in bible.test.ts with no automated check to catch the regression.",
+      "location": "scripts/fetch-kjv.mjs",
+      "fix": "Pin the fetch URL to a specific upstream commit SHA, or commit a sha256sum of bible-kjv.json and verify it in CI."
+    }
+  ],
+  "blocking_count": 1,
+  "non_blocking_count": 4,
+  "reviewed_at": "2026-11-14T18:26:12Z",
+  "reviewers": ["fable", "gpt"]
+}

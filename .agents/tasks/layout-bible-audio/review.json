@@ -1,0 +1,8 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Chapter nav placement below verses — The nav row renders after the verse block, so on a long chapter the user must scroll past all verses to reach the Next Chapter button. Placing the row (or a copy of it) immediately after the chapter title would surface it where users expect navigation controls.",
+    "Linear verse index lookup (O(n²)) — verses.indexOf(v) is called inside every verses.map() iteration. Replace with verses.map((v, i) => ...) and compare i === activeVerseIndex."
+  ],
+  "reviewDoc": "/home/redmask/Projects/MY-DAILY-WALK-WITH-GOD/.agents/tasks/layout-bible-audio/review.md"
+}
