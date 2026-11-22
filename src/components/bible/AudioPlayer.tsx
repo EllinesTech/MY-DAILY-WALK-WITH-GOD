@@ -351,9 +351,13 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, onWo
 
   const speeds: Speed[] = [0.75, 1, 1.25, 1.5]
 
+  const noVoices = voicesReady && voicesRef.current.length === 0
+
   const verseCounter =
     !voicesReady
       ? (t.audioLoadingVoices ?? 'Loading voices…')
+      : noVoices
+      ? (t.audioNoVoices ?? 'Text-to-speech unavailable — try Chrome or Firefox')
       : playing && currentVerseIndex !== null
       ? (t.audioVerseOf ?? 'Verse {n} of {total}')
           .replace('{n}', String(currentVerseIndex + 1))
@@ -368,7 +372,7 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, onWo
       <button
         className="ap-play-btn"
         onClick={handlePlayPause}
-        disabled={verses.length === 0}
+        disabled={verses.length === 0 || noVoices}
         title={playing ? (t.audioPause ?? 'Pause') : (t.audioPlay ?? 'Play')}
       >
         {playing ? <Pause size={14} /> : <Play size={14} />}
