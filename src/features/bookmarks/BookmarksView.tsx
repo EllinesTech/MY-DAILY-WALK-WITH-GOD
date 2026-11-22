@@ -35,7 +35,7 @@ export function BookmarksView({ t, bookmarks, setBookmarks, setActive, setNaviga
           <div className="bookmark-card" key={i}>
             <div className="bookmark-head">
               <div>
-                <span className="bookmark-ref"><BookOpen size={14} /> {bm.book} · Chapter {bm.chapter}</span>
+                <span className="bookmark-ref"><BookOpen size={14} /> {bm.book} · Chapter {bm.chapter}{bm.verse ? ` : ${bm.verse}` : ''}</span>
                 <span className="bookmark-date">{formatDate(bm.date)}</span>
               </div>
               <div className="bookmark-actions">

@@ -1,4 +1,5 @@
 import type { DailyDevotion } from './devotionTypes';
 import { janDevotions } from './jan';
-export const allDevotions: DailyDevotion[] = [...janDevotions];
-export { janDevotions };
+import { febDevotions } from './feb';
+export const allDevotions: DailyDevotion[] = [...janDevotions, ...febDevotions];
+export { janDevotions, febDevotions };

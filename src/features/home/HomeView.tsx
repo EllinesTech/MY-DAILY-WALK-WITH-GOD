@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { BookOpen, Bookmark, ChevronRight, Heart, Music2, NotebookPen, Sparkles } from 'lucide-react'
 import emblemSrc from '../../assets/logo-emblem.png'
-import { devotion } from '../../content'
 import { getAllVersesFlat, type FlatVerse } from '../../data/bible'
+import { getDayOfYear, getTodaysDevotion } from '../../data/devotions/devotionService'
+import { loadDevotionProgress } from '../../storage'
 import { pickDailyIndex, todayKey } from '../../utils/dailyVerse'
 import { formatDateLocale, todayLocal } from '../../utils/date'
 import type { SectionId } from '../../types'
@@ -53,6 +54,13 @@ function WordToCarry({ saved, toggleSaved }: { saved: string[]; toggleSaved: (it
 
 export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
   const todayLabel = formatDateLocale(todayLocal(), lang).toUpperCase()
+  const progress = loadDevotionProgress()
+  const todayDayNum = getDayOfYear(new Date())
+  const completedCount = progress.completedDays.length
+  const todayDevotion = getTodaysDevotion()
+
+  const devotionTitle = todayDevotion ? todayDevotion.title : 'Walk with God, one day at a time'
+  const devotionRef = todayDevotion ? todayDevotion.mainScripture.reference : 'Proverbs 3:5–6'
 
   return (
     <div className="page">
@@ -70,8 +78,8 @@ export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
       <section className="hero-card">
         <div className="hero-content">
           <span className="gold-label"><Sparkles size={13} /> TODAY'S DEVOTION</span>
-          <h2>{devotion.title}</h2>
-          <p className="hero-ref">{devotion.reference}</p>
+          <h2>{devotionTitle}</h2>
+          <p className="hero-ref">{devotionRef}</p>
           <p className="hero-copy">Trust God with the things you understand and the things you do not. Let Him guide your next step.</p>
           <button className="primary-button" onClick={() => setActive('devotion')}>
             Begin today's devotion <ChevronRight size={16} />
@@ -112,11 +120,16 @@ export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
       <section className="bottom-grid">
         <WordToCarry saved={saved} toggleSaved={toggleSaved} />
         <div className="panel progress-panel">
-          <div className="panel-head"><span className="eyebrow">YOUR JOURNEY</span><span className="muted">A gentle beginning</span></div>
-          <div className="progress-number">01 <small>/ 365</small></div>
+          <div className="panel-head">
+            <span className="eyebrow">YOUR JOURNEY</span>
+            {progress.currentStreak > 0 && (
+              <span className="muted">{progress.currentStreak} day streak 🔥</span>
+            )}
+          </div>
+          <div className="progress-number">{String(completedCount).padStart(2, '0')} <small>/ 365</small></div>
           <p>Every day is a new opportunity to grow closer to God.</p>
-          <div className="progress-track"><span /></div>
-          <small className="muted">Day one of your 2026 walk</small>
+          <div className="progress-track"><span style={{ width: `${(completedCount / 365) * 100}%` }} /></div>
+          <small className="muted">Day {todayDayNum} of your {new Date().getFullYear()} walk</small>
         </div>
       </section>
     </div>

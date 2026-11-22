@@ -1,5 +1,7 @@
-import { Bookmark, CalendarDays } from 'lucide-react'
-import { devotion } from '../../content'
+import { useState } from 'react'
+import { Bookmark, CalendarDays, ChevronLeft, ChevronRight, CheckCircle } from 'lucide-react'
+import { getDevotionByDay, getDayOfYear } from '../../data/devotions/devotionService'
+import { markDevotionComplete, loadDevotionProgress } from '../../storage'
 import { formatDateLocale, todayLocal } from '../../utils/date'
 
 interface Props {
@@ -9,28 +11,102 @@ interface Props {
 }
 
 export function DevotionView({ lang, saved, toggleSaved }: Props) {
+  const todayDayNum = getDayOfYear(new Date())
+  const [currentDay, setCurrentDay] = useState(todayDayNum)
+  const [progress, setProgress] = useState(() => loadDevotionProgress())
+
+  const devotion = getDevotionByDay(currentDay)
+  const hasPrev = currentDay > 1 && getDevotionByDay(currentDay - 1) !== undefined
+  const hasNext = getDevotionByDay(currentDay + 1) !== undefined
+
+  const isComplete = progress.completedDays.includes(currentDay)
   const todayLabel = formatDateLocale(todayLocal(), lang)
+
+  function handleMarkComplete() {
+    markDevotionComplete(currentDay)
+    setProgress(loadDevotionProgress())
+  }
+
+  if (!devotion) {
+    return (
+      <div className="page narrow">
+        <p className="eyebrow">DAILY DEVOTION · {todayLabel.toUpperCase()}</p>
+        <h1>No devotion available</h1>
+        <div className="panel reading-panel">
+          <p>Content for today is coming soon. Check back as more devotions are added.</p>
+          <div className="divider" />
+          <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1rem' }}>
+            <button
+              className="secondary-button"
+              onClick={() => setCurrentDay(d => d - 1)}
+              disabled={currentDay <= 1}
+            >
+              <ChevronLeft size={16} /> Previous
+            </button>
+            <button
+              className="secondary-button"
+              onClick={() => setCurrentDay(d => d + 1)}
+              disabled={!hasNext}
+            >
+              Next <ChevronRight size={16} />
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="page narrow">
-      <p className="eyebrow">{devotion.dateLabel} · {todayLabel.toUpperCase()}</p>
+      <p className="eyebrow">DAILY DEVOTION · {todayLabel.toUpperCase()}</p>
       <h1>{devotion.title}</h1>
       <div className="panel reading-panel">
-        <span className="gold-label">READ · {devotion.reference}</span>
-        <p className="scripture">{devotion.passage}</p>
+        <span className="gold-label">READ · {devotion.mainScripture.reference}</span>
+        <p className="scripture">{devotion.mainScripture.text}</p>
         <div className="divider" />
         <h3>Think about it</h3>
         <p>{devotion.reflection}</p>
-        <div className="question-box"><b>Reflect</b><p>{devotion.question}</p></div>
+        <div className="question-box">
+          <b>Reflect</b>
+          <p>{devotion.reflectionQuestions[0]}</p>
+        </div>
         <h3>Let us pray</h3>
         <p>{devotion.prayer}</p>
         <div className="edition-note">
           <CalendarDays size={14} />
-          <span>{devotion.editionLabel} · {devotion.edition}</span>
+          <span>Day {devotion.dayNumber} · {devotion.monthTheme}</span>
         </div>
-        <button className="primary-button" onClick={() => toggleSaved(`Daily devotion · ${todayLabel}`)}>
-          {saved.includes(`Daily devotion · ${todayLabel}`) ? 'Devotion saved ✓' : 'Save this devotion'} <Bookmark size={15} />
-        </button>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1rem' }}>
+          <button
+            className="secondary-button"
+            onClick={() => setCurrentDay(d => d - 1)}
+            disabled={!hasPrev}
+          >
+            <ChevronLeft size={16} /> Previous
+          </button>
+          <button
+            className="secondary-button"
+            onClick={() => setCurrentDay(d => d + 1)}
+            disabled={!hasNext}
+          >
+            Next <ChevronRight size={16} />
+          </button>
+        </div>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
+          <button
+            className="primary-button"
+            onClick={handleMarkComplete}
+            disabled={isComplete}
+          >
+            {isComplete ? 'Completed ✓' : 'Mark complete'} <CheckCircle size={15} />
+          </button>
+          <button
+            className="primary-button"
+            onClick={() => toggleSaved(`Daily devotion · ${todayLabel}`)}
+          >
+            {saved.includes(`Daily devotion · ${todayLabel}`) ? 'Devotion saved ✓' : 'Save this devotion'} <Bookmark size={15} />
+          </button>
+        </div>
       </div>
     </div>
   )

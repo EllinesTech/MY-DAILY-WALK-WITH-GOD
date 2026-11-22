@@ -14,7 +14,7 @@ export function AcademyView({ t }: Props) {
             <span className="lesson-num">0{i + 1}</span>
             <h3>{x}</h3>
             <p>Simple-English guided learning with Bible references, reflection and review questions.</p>
-            <span className="tag">{t.courseOutlinePlanned}</span>
+            <span className="tag coming-soon">Coming soon</span>
           </div>
         ))}
       </div>
