@@ -54,8 +54,12 @@ function WordToCarry({ saved, toggleSaved }: { saved: string[]; toggleSaved: (it
 
 export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
   const todayLabel = formatDateLocale(todayLocal(), lang).toUpperCase()
-  const progress = loadDevotionProgress()
+  const [progress, setProgress] = useState(() => loadDevotionProgress())
   const todayDayNum = getDayOfYear(new Date())
+
+  useEffect(() => {
+    setProgress(loadDevotionProgress())
+  }, [])
   const completedCount = progress.completedDays.length
   const todayDevotion = getTodaysDevotion()
 

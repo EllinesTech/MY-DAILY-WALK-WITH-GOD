@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Bookmark, CalendarDays, ChevronLeft, ChevronRight, CheckCircle } from 'lucide-react'
-import { getDevotionByDay, getDayOfYear } from '../../data/devotions/devotionService'
+import { getDevotionByDay, getDayOfYear, getPrevDevotion, getNextDevotion } from '../../data/devotions/devotionService'
 import { markDevotionComplete, loadDevotionProgress } from '../../storage'
 import { formatDateLocale, todayLocal } from '../../utils/date'
 
@@ -16,8 +16,8 @@ export function DevotionView({ lang, saved, toggleSaved }: Props) {
   const [progress, setProgress] = useState(() => loadDevotionProgress())
 
   const devotion = getDevotionByDay(currentDay)
-  const hasPrev = currentDay > 1 && getDevotionByDay(currentDay - 1) !== undefined
-  const hasNext = getDevotionByDay(currentDay + 1) !== undefined
+  const prevDevotion = getPrevDevotion(currentDay)
+  const nextDevotion = getNextDevotion(currentDay)
 
   const isComplete = progress.completedDays.includes(currentDay)
   const todayLabel = formatDateLocale(todayLocal(), lang)
@@ -38,15 +38,15 @@ export function DevotionView({ lang, saved, toggleSaved }: Props) {
           <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1rem' }}>
             <button
               className="secondary-button"
-              onClick={() => setCurrentDay(d => d - 1)}
-              disabled={currentDay <= 1}
+              onClick={() => prevDevotion && setCurrentDay(prevDevotion.dayNumber)}
+              disabled={prevDevotion === undefined}
             >
               <ChevronLeft size={16} /> Previous
             </button>
             <button
               className="secondary-button"
-              onClick={() => setCurrentDay(d => d + 1)}
-              disabled={!hasNext}
+              onClick={() => nextDevotion && setCurrentDay(nextDevotion.dayNumber)}
+              disabled={nextDevotion === undefined}
             >
               Next <ChevronRight size={16} />
             </button>
@@ -79,15 +79,15 @@ export function DevotionView({ lang, saved, toggleSaved }: Props) {
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1rem' }}>
           <button
             className="secondary-button"
-            onClick={() => setCurrentDay(d => d - 1)}
-            disabled={!hasPrev}
+            onClick={() => prevDevotion && setCurrentDay(prevDevotion.dayNumber)}
+            disabled={prevDevotion === undefined}
           >
             <ChevronLeft size={16} /> Previous
           </button>
           <button
             className="secondary-button"
-            onClick={() => setCurrentDay(d => d + 1)}
-            disabled={!hasNext}
+            onClick={() => nextDevotion && setCurrentDay(nextDevotion.dayNumber)}
+            disabled={nextDevotion === undefined}
           >
             Next <ChevronRight size={16} />
           </button>
