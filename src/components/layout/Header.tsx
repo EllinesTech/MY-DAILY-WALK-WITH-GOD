@@ -19,6 +19,7 @@ export function Header({ active, dark, setDark, setMobileOpen, lang }: Props) {
       home: t.home,
       devotion: t.dailyDevotion,
       bible: t.holyBible,
+      search: t.bibleSearch,
       plans: t.readingPlans,
       hymns: t.hymnsAndWorship,
       prayers: t.prayerCentre,

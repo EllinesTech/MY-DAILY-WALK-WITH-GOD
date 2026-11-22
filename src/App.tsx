@@ -2,7 +2,7 @@ import { useState } from 'react'
 import {
   BookOpen, CalendarDays, Heart, Home,
   Library, Music2, NotebookPen,
-  Bookmark, Settings, Sun
+  Bookmark, Search, Settings, Sun
 } from 'lucide-react'
 import { AppShell } from './components/layout/AppShell'
 import { Header } from './components/layout/Header'
@@ -18,6 +18,7 @@ import { BookmarksView } from './features/bookmarks/BookmarksView'
 import { PlansView } from './features/plans/PlansView'
 import { AcademyView } from './features/academy/AcademyView'
 import { SettingsView } from './features/settings/SettingsView'
+import { SearchView } from './features/search/SearchView'
 import { useLanguage } from './hooks/useLanguage'
 import { useTheme } from './hooks/useTheme'
 import { useFontSize } from './hooks/useFontSize'
@@ -30,6 +31,7 @@ const iconMap: Record<SectionId, React.ComponentType<any>> = {
   home: Home,
   devotion: Sun,
   bible: BookOpen,
+  search: Search,
   plans: CalendarDays,
   hymns: Music2,
   prayers: Heart,
@@ -121,6 +123,14 @@ function App() {
             setBookmarks={handleSetBookmarks}
             setActive={setActive}
             setNavigateToBible={navigateToBible}
+          />
+        )
+      case 'search':
+        return (
+          <SearchView
+            t={t}
+            setActive={setActive}
+            navigateToBible={navigateToBible}
           />
         )
       case 'plans':

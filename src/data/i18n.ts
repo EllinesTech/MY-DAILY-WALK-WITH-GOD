@@ -134,6 +134,16 @@ export const I18N = {
     audioVerseOf: 'Verse {n} of {total}',
     audioPausedVerse: 'Paused — Verse {n}',
     audioReady: 'Ready',
+    // Bible Search
+    bibleSearch: 'Bible Search',
+    searchBiblePlaceholder: 'Search the Bible… (e.g. "grace", "faith")',
+    searchPrompt: 'Type at least 2 characters to search.',
+    searchNoResults: "No verses found for '{query}'.",
+    searchResultCount: "{count} results for '{query}'",
+    searchResultCap: 'Showing first 200 results — refine your search.',
+    searchLoading: 'Searching…',
+    searchLabel: 'Search Bible',
+    searchResultsLabel: 'Search results',
   },
   sw: {
     // Nav groups
@@ -268,6 +278,16 @@ export const I18N = {
     audioVerseOf: 'Mstari {n} kati ya {total}',
     audioPausedVerse: 'Imesimama — Mstari {n}',
     audioReady: 'Tayari',
+    // Bible Search
+    bibleSearch: 'Utafutaji wa Biblia',
+    searchBiblePlaceholder: 'Tafuta Biblia… (mfano "neema", "imani")',
+    searchPrompt: 'Andika angalau herufi 2 kutafuta.',
+    searchNoResults: "Hakuna mistari iliyopatikana kwa '{query}'.",
+    searchResultCount: "Matokeo {count} kwa '{query}'",
+    searchResultCap: 'Inaonyesha matokeo 200 ya kwanza — boresha utafutaji wako.',
+    searchLoading: 'Inatafuta…',
+    searchLabel: 'Tafuta Biblia',
+    searchResultsLabel: 'Matokeo ya utafutaji',
   }
 } as const satisfies Record<Lang, Record<string, string>>
 

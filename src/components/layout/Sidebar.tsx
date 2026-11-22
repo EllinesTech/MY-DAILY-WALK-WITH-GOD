@@ -32,6 +32,7 @@ export function Sidebar({ active, mobileOpen, setActive, setMobileOpen, lang, ic
       home: t.home,
       devotion: t.dailyDevotion,
       bible: t.holyBible,
+      search: t.bibleSearch,
       plans: t.readingPlans,
       hymns: t.hymnsAndWorship,
       prayers: t.prayerCentre,

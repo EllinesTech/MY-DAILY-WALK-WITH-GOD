@@ -1,9 +1,10 @@
-export type SectionId = 'home' | 'bible' | 'devotion' | 'hymns' | 'prayers' | 'journal' | 'plans' | 'academy' | 'bookmarks' | 'settings'
+export type SectionId = 'home' | 'bible' | 'devotion' | 'hymns' | 'prayers' | 'journal' | 'plans' | 'academy' | 'bookmarks' | 'settings' | 'search'
 
 export const sections: { id: SectionId; label: string; group: string }[] = [
   { id: 'home', label: 'Home', group: 'TODAY' },
   { id: 'devotion', label: 'Daily devotion', group: 'TODAY' },
   { id: 'bible', label: 'Holy Bible', group: 'GROW IN THE WORD' },
+  { id: 'search', label: 'Bible Search', group: 'GROW IN THE WORD' },
   { id: 'plans', label: 'Reading plans', group: 'GROW IN THE WORD' },
   { id: 'hymns', label: 'Hymns & worship', group: 'WORSHIP & PRAYER' },
   { id: 'prayers', label: 'Prayer centre', group: 'WORSHIP & PRAYER' },

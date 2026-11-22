@@ -2418,3 +2418,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Verses container */
 .hymn-verses { margin-top: 4px; }
+
+/* ── SearchView ──────────────────────────────────────────────────────────── */
+.sv-search-box {
+  max-width: 600px;
+  margin: 20px 0 16px;
+}
+.sv-version-label {
+  font-weight: 400;
+  opacity: 0.7;
+  font-size: 10px;
+}
+.sv-highlight {
+  background: rgba(201, 168, 76, 0.35);
+  color: var(--text);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+.sv-cap-hint {
+  margin-top: -4px;
+}
+.sv-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
