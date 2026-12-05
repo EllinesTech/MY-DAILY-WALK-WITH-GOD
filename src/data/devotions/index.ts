@@ -8,5 +8,9 @@ import { junDevotions } from './jun';
 import { julDevotions } from './jul';
 import { augDevotions } from './aug';
 import { sepDevotions } from './sep';
-export const allDevotions: DailyDevotion[] = [...janDevotions, ...febDevotions, ...marDevotions, ...aprDevotions, ...mayDevotions, ...junDevotions, ...julDevotions, ...augDevotions, ...sepDevotions];
-export { janDevotions, febDevotions, marDevotions, aprDevotions, mayDevotions, junDevotions, julDevotions, augDevotions, sepDevotions };
+import { octDevotions } from './oct';
+import { novDevotions } from './nov';
+import { decDevotions } from './dec';
+export const allDevotions: DailyDevotion[] = [...janDevotions, ...febDevotions, ...marDevotions, ...aprDevotions, ...mayDevotions, ...junDevotions, ...julDevotions, ...augDevotions, ...sepDevotions, ...octDevotions, ...novDevotions, ...decDevotions];
+export { janDevotions, febDevotions, marDevotions, aprDevotions, mayDevotions, junDevotions, julDevotions, augDevotions, sepDevotions, octDevotions, novDevotions, decDevotions };
+
