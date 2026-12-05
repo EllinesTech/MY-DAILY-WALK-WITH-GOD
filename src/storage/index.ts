@@ -95,6 +95,9 @@ export function markDevotionComplete(dayNumber: number): void {
   progress.currentStreak = streak;
   progress.lastCompletedDate = new Date().toISOString().slice(0, 10);
   saveDevotionProgress(progress);
+
+  // Notify any mounted views (same tab) that progress changed.
+  window.dispatchEvent(new Event('devotion-progress-changed'));
 }
 
 export function loadDevotionNotes(): Record<number, string> {

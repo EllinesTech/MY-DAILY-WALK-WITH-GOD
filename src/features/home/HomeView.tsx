@@ -59,6 +59,17 @@ export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
 
   useEffect(() => {
     setProgress(loadDevotionProgress())
+    // Re-read progress whenever it changes, even if this view stays
+    // mounted while the user completes a devotion elsewhere in the app.
+    const refresh = () => setProgress(loadDevotionProgress())
+    window.addEventListener('devotion-progress-changed', refresh)
+    window.addEventListener('storage', refresh)
+    window.addEventListener('focus', refresh)
+    return () => {
+      window.removeEventListener('devotion-progress-changed', refresh)
+      window.removeEventListener('storage', refresh)
+      window.removeEventListener('focus', refresh)
+    }
   }, [])
   const completedCount = progress.completedDays.length
   const todayDevotion = getTodaysDevotion()
