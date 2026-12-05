@@ -1,24 +1,38 @@
 import { useState } from 'react'
-import { ChevronRight, Heart } from 'lucide-react'
+import { ChevronRight, Heart, History } from 'lucide-react'
 import { prayerTopics } from '../../content'
 import { allPrayerTopics } from '../../data/prayers'
 import type { PrayerTopic } from '../../types/prayer'
 import { PrayerDetail } from './PrayerDetail'
+import { PrayerHistoryView } from './PrayerHistoryView'
 import { loadPrayers, savePrayers } from '../../storage'
 
 interface Props {
   t: Record<string, string>
+  lang: string
 }
 
-export function PrayerView({ t }: Props) {
+export function PrayerView({ t, lang }: Props) {
   const [prayer, setPrayer] = useState('')
   const [selectedTopic, setSelectedTopic] = useState<PrayerTopic | null>(null)
   const [savedMsg, setSavedMsg] = useState(false)
+  const [mode, setMode] = useState<'topics' | 'history'>('topics')
+
+  if (mode === 'history') {
+    return <PrayerHistoryView t={t} lang={lang} onBack={() => setMode('topics')} />
+  }
 
   return (
     <div className="page narrow">
-      <p className="eyebrow">{t.eyebrowPrayer}</p>
-      <h1>{t.prayerCentre}</h1>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+        <div>
+          <p className="eyebrow">{t.eyebrowPrayer}</p>
+          <h1>{t.prayerCentre}</h1>
+        </div>
+        <button className="primary-button" onClick={() => setMode('history')}>
+          <History size={15} /> {t.myPrayerHistory}
+        </button>
+      </div>
       <p className="subtext">You can come to God just as you are. There is no perfect formula.</p>
 
       {!selectedTopic && (

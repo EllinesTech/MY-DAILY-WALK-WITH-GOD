@@ -4,6 +4,18 @@ export interface BibleRef {
 export interface Hymn {
   title: string; author: string; year: number; source: string; lyrics: string;
 }
+export interface PrayerRequest {
+  id: string;
+  title: string;
+  body: string;
+  category: string;
+  dateCreated: string; // ISO
+  dateAnswered?: string;
+  status: 'PENDING' | 'ANSWERED' | 'ARCHIVED';
+  notes: string;
+  tags: string[];
+}
+
 export interface PrayerTopic {
   id: string;
   title: string;

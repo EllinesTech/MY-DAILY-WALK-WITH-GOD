@@ -105,7 +105,7 @@ function App() {
       case 'hymns':
         return <HymnsView t={t} saved={saved} toggleSaved={toggleSaved} />
       case 'prayers':
-        return <PrayerView t={t} />
+        return <PrayerView t={t} lang={lang} />
       case 'journal':
         return (
           <JournalView

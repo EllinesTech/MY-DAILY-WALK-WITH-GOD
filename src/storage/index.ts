@@ -1,4 +1,4 @@
-import type { BookmarkItem, JournalEntry, SavedPrayer } from '../types'
+import type { BookmarkItem, JournalEntry, SavedPrayer, PrayerRequest } from '../types'
 
 export function loadBookmarks(): BookmarkItem[] {
   try {
@@ -46,6 +46,85 @@ export function loadQuickSaves(): string[] {
 
 export function saveQuickSaves(items: string[]): void {
   localStorage.setItem('daily-walk-quick-saves', JSON.stringify(items))
+}
+
+// ─── Prayer requests (Prayer History) ───────────────────────────────────────
+
+const PRAYER_REQUESTS_KEY = 'daily-walk-prayer-requests';
+
+export function generateId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `id-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+}
+
+export function loadPrayerRequests(): PrayerRequest[] {
+  try {
+    return JSON.parse(localStorage.getItem(PRAYER_REQUESTS_KEY) ?? '[]') as PrayerRequest[];
+  } catch {
+    return [];
+  }
+}
+
+export function savePrayerRequests(r: PrayerRequest[]): void {
+  localStorage.setItem(PRAYER_REQUESTS_KEY, JSON.stringify(r));
+}
+
+export function addPrayerRequest(req: PrayerRequest): void {
+  savePrayerRequests([...loadPrayerRequests(), req]);
+}
+
+export function updatePrayerRequest(id: string, updates: Partial<PrayerRequest>): void {
+  savePrayerRequests(
+    loadPrayerRequests().map(r => (r.id === id ? { ...r, ...updates, id: r.id } : r))
+  );
+}
+
+export function deletePrayerRequest(id: string): void {
+  savePrayerRequests(loadPrayerRequests().filter(r => r.id !== id));
+}
+
+export function markPrayerAnswered(id: string, dateAnswered: string, notes?: string): void {
+  savePrayerRequests(
+    loadPrayerRequests().map(r =>
+      r.id === id
+        ? { ...r, status: 'ANSWERED' as const, dateAnswered, ...(notes !== undefined ? { notes } : {}) }
+        : r
+    )
+  );
+}
+
+export interface PrayerStats {
+  total: number;
+  pending: number;
+  answered: number;
+  archived: number;
+  /** answered / (total - archived), or 0 when there are no non-archived prayers. */
+  answerRate: number;
+  mostUsedCategory: string | null;
+}
+
+export function computePrayerStats(requests: PrayerRequest[]): PrayerStats {
+  const total = requests.length;
+  const pending = requests.filter(r => r.status === 'PENDING').length;
+  const answered = requests.filter(r => r.status === 'ANSWERED').length;
+  const archived = requests.filter(r => r.status === 'ARCHIVED').length;
+  const nonArchived = total - archived;
+  const answerRate = nonArchived > 0 ? answered / nonArchived : 0;
+  const counts = new Map<string, number>();
+  for (const r of requests) {
+    counts.set(r.category, (counts.get(r.category) ?? 0) + 1);
+  }
+  let mostUsedCategory: string | null = null;
+  let best = 0;
+  for (const [category, count] of counts) {
+    if (count > best) {
+      best = count;
+      mostUsedCategory = category;
+    }
+  }
+  return { total, pending, answered, archived, answerRate, mostUsedCategory };
 }
 
 // ─── Devotion progress ────────────────────────────────────────────────────────

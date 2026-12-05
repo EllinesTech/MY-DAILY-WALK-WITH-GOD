@@ -2,7 +2,7 @@
 export type { Situation } from '../data/situations'
 export type { Lang } from '../data/i18n'
 export type { SectionId } from '../content'
-export type { BibleRef, Hymn, PrayerTopic } from './prayer'
+export type { BibleRef, Hymn, PrayerTopic, PrayerRequest } from './prayer'
 
 // App-only types (not defined elsewhere)
 export interface BookmarkItem {
