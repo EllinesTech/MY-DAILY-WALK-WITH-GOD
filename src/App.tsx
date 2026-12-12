@@ -8,6 +8,7 @@ import { AppShell } from './components/layout/AppShell'
 import { Header } from './components/layout/Header'
 import { Sidebar } from './components/layout/Sidebar'
 import { Splash } from './components/ui/Splash'
+import { InstallBanner } from './components/ui/InstallBanner'
 import { HomeView } from './features/home/HomeView'
 import { DevotionView } from './features/devotion/DevotionView'
 import { BibleView } from './features/bible/BibleView'
@@ -134,7 +135,7 @@ function App() {
           />
         )
       case 'plans':
-        return <PlansView t={t} />
+        return <PlansView t={t} setActive={setActive} navigateToBible={navigateToBible} />
       case 'academy':
         return <AcademyView t={t} />
       case 'settings':
@@ -155,7 +156,9 @@ function App() {
   }
 
   return (
-    <AppShell
+    <>
+      <InstallBanner />
+      <AppShell
       dark={dark}
       mobileOpen={mobileOpen}
       setMobileOpen={setMobileOpen}
@@ -181,6 +184,7 @@ function App() {
     >
       {renderView()}
     </AppShell>
+    </>
   )
 }
 

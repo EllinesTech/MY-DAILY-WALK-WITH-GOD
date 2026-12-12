@@ -2443,3 +2443,156 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 0;
   padding: 0;
 }
+
+/* ─────────────────────────────────────────────
+   Reading Plans
+───────────────────────────────────────────── */
+.plan-badge {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+.plan-badge--active {
+  background: rgba(201,168,76,0.18);
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.4);
+}
+.plan-duration-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.plan-progress-wrap { margin-top: 18px; }
+.plan-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.plan-chapter-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.plan-chapter-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--panel2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+.plan-chapter-check {
+  background: none;
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.plan-chapter-name {
+  font-size: 14px;
+  flex: 1;
+}
+.plan-day-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+.plan-day-btn {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px 4px;
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.plan-day-btn:hover { border-color: var(--gold2); }
+.plan-day-btn--done { background: rgba(201,168,76,0.12); color: var(--gold); border-color: rgba(201,168,76,0.3); }
+.plan-day-btn--today { border-color: var(--gold); font-weight: 700; color: var(--text); }
+
+/* ─────────────────────────────────────────────
+   PWA Install Banner
+───────────────────────────────────────────── */
+.install-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--line);
+  z-index: 20;
+  position: relative;
+}
+.install-banner-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.install-banner-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.install-banner-heading {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.install-banner-sub {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+.install-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(120deg, #ddc58f, #b3945c);
+  color: #211d17;
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: filter var(--transition-fast);
+}
+.install-banner-btn:hover { filter: brightness(1.08); }
+.install-banner-dismiss {
+  background: none;
+  border: 0;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+.install-banner-dismiss:hover { color: var(--color-text-primary); }
+.install-banner-dismiss:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
