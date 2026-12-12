@@ -25,7 +25,7 @@ Substantive work is delegated to workflow agents, one phase at a time, so each s
 | Phase | Scope | Status | Workflow run | Commit(s) |
 |-------|-------|--------|--------------|-----------|
 | 1 | Eliminate all known defects | **Complete** | phase1-defects | `b18320e`–`3bd35d1` (merged `8f5cb49`) |
-| 2 | Complete missing product features (A–F) | Not started | — | — |
+| 2 | Complete missing product features (A–F) | **Partially complete** | wf_1b7b0b2968b5a504 | `4f84d85`, `7d91b32`, `d087f47` |
 | 3 | Complete internationalization (EN/SW) | Not started | — | — |
 | 4 | UX and visual quality | Not started | — | — |
 | 5 | Engineering quality (types/tests/build) | Not started | — | — |
@@ -101,7 +101,52 @@ Two phrases in `src/data/prayers/existingTopics.ts` carry `// REVIEW` comments a
 2. **`jabali langu la shukrani`** — in the hymn *Chanzo cha Kila Baraka* (topic: Forgiveness / Repentance). "Ebenezer" is a proper noun meaning "stone of help" (1 Sam 7:12). "Jabali" (crag/rock) loses the theological specificity. A native speaker should decide whether to retain the paraphrase or reintroduce "Ebenezer" as a transliterated proper noun.
 
 ### Phase 2 — Complete missing product features
-_(pending)_
+
+**Status:** Three major features completed in workflow `wf_1b7b0b2968b5a504`.
+
+#### Task 1 — Reading Plans (commit `4f84d85`)
+
+| File | Change |
+|------|--------|
+| `src/data/plans/types.ts` | New: `PlanSchedule`, `PlanDay` interfaces |
+| `src/data/plans/schedules.ts` | New: `readingPlanSchedules` — all four plans (7/30/90/365-day) |
+| `src/features/plans/PlansView.tsx` | Full replacement of placeholder — plan list, active plan view, chapter checklist, progress bar, navigate-to-Bible |
+| `src/data/i18n.ts` | Plan i18n keys added (en + sw) |
+| `src/App.tsx` | PlansView now receives `setActive` and `navigateToBible` props |
+| `src/styles.css` | Plan UI CSS added |
+
+Plans: 7-day (Mark 1-6 + John 1 bonus), 30-day (Psalms+Proverbs), 90-day (four Gospels), 365-day (M'Cheyne OT+NT, all 66 books).
+
+#### Task 2 — Bible Academy (commit `7d91b32`)
+
+| File | Change |
+|------|--------|
+| `src/data/academy/types.ts` | New: `AcademyCourse`, `AcademyLesson`, `QuizQuestion` interfaces |
+| `src/data/academy/courses.ts` | New: 3 courses, 13 lessons, 52 quiz questions (all real KJV citations) |
+| `src/features/academy/AcademyView.tsx` | Full replacement — course list, course detail, lesson viewer, quiz UI, score summary |
+| `src/data/i18n.ts` | Academy i18n keys added (en + sw) |
+
+Courses: Foundations of Faith (4), The Lord's Prayer (5), Walking in the Spirit (4).
+
+#### Task 3 — PWA Installability (commit `d087f47`)
+
+| File | Change |
+|------|--------|
+| `public/pwa-192.png` | New: 192×192 PNG (ImageMagick from logo-emblem.png) |
+| `public/pwa-512.png` | New: 512×512 PNG |
+| `public/apple-touch-icon.png` | New: 180×180 Apple touch icon |
+| `vite.config.ts` | Manifest icons include PNG with `any maskable` purpose |
+| `index.html` | Apple meta tags added |
+| `src/hooks/usePWAInstall.ts` | New: `beforeinstallprompt` hook |
+| `src/components/ui/InstallBanner.tsx` | New: dismissible install banner (iOS instructions + Android prompt) |
+| `src/App.tsx` | InstallBanner mounted above AppShell |
+| `src/styles.css` | Install banner CSS |
+
+#### Test results (workflow `wf_1b7b0b2968b5a504`)
+
+- `npx tsc --noEmit` — exit 0
+- `npx vitest run` — 11 files, 86/86 passing
+- `npm run build` — success
 
 ### Phase 3 — Complete internationalization
 _(pending)_
