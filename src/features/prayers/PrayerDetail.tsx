@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { prayerBookmarkKey } from '../../storage'
 import {
   ArrowLeft,
   Bookmark,
@@ -84,7 +85,7 @@ function getShareText(topic: PrayerTopic): string {
 }
 
 export function PrayerDetail({ topic, onBack, t }: Props) {
-  const bookmarkKey = `prayer-bookmark-${topic.id}`
+  const bookmarkKey = prayerBookmarkKey(topic.id)
   const [bookmarked, setBookmarked] = useState<boolean>(
     () => localStorage.getItem(bookmarkKey) === 'true'
   )

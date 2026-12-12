@@ -1,5 +1,5 @@
 import { BookOpen, X } from 'lucide-react'
-import { saveBookmarks } from '../../storage'
+import { saveBookmarks, chapterNoteKey } from '../../storage'
 import { formatDateLocale } from '../../utils/date'
 import type { BookmarkItem, SectionId } from '../../types'
 
@@ -39,7 +39,7 @@ export function BookmarksView({ t, lang, bookmarks, setBookmarks, setActive, set
         </>
       )}
       {bookmarks.map((bm, i) => {
-        const noteKey = `daily-walk-notes-${bm.book}-${bm.chapter}`
+        const noteKey = chapterNoteKey(bm.book, bm.chapter)
         const note = localStorage.getItem(noteKey) ?? ''
         return (
           <div className="bookmark-card" key={i}>

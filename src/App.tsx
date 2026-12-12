@@ -151,8 +151,12 @@ function App() {
             changeFontSize={setFontSize}
           />
         )
-      default:
-        return null
+      default: {
+        // Exhaustiveness guard: adding a SectionId member without a case here
+        // fails `tsc` (and the route-coverage test) instead of rendering null.
+        const _exhaustive: never = active
+        return _exhaustive
+      }
     }
   }
 

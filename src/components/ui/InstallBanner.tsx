@@ -3,7 +3,8 @@ import { X, Download } from 'lucide-react'
 import { usePWAInstall } from '../../hooks/usePWAInstall'
 import logoEmblem from '../../assets/logo-emblem.png'
 
-const DISMISSED_KEY = 'pwa-install-dismissed'
+import { STORAGE_KEYS } from '../../storage'
+const DISMISSED_KEY = STORAGE_KEYS.installBannerDismissed
 
 function isIOS(): boolean {
   return /iPhone|iPad|iPod/.test(navigator.userAgent) && !(window as Window & { MSStream?: unknown }).MSStream
@@ -42,7 +43,7 @@ export function InstallBanner({ t }: Props) {
     <div className="install-banner" role="banner" aria-label={t.installBannerLabel ?? 'Install app'}>
       <img src={logoEmblem} alt="" className="install-banner-icon" />
       <div className="install-banner-text">
-        <strong className="install-banner-heading">{t.installBannerTitle ?? 'Install Daily Walk'}</strong>
+        <strong className="install-banner-heading">{t.installBannerTitle ?? 'Install Ellines Bible'}</strong>
         {showIOS ? (
           <span className="install-banner-sub">
             {t.installBannerIos ?? 'Tap the Share button, then "Add to Home Screen"'}

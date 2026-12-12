@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { ArrowLeft, Heart, Search, Share2 } from 'lucide-react'
 import { hymns } from '../../data/hymns'
+import { STORAGE_KEYS } from '../../storage'
 import type { Hymn, HymnCategory } from '../../data/hymns'
 
 interface Props {
@@ -21,8 +22,7 @@ const CATEGORY_KEYS: { labelKey: string; value: HymnCategory | 'All' }[] = [
 ]
 
 type FontSize = 'sm' | 'md' | 'lg'
-
-const FONT_SIZE_KEY = 'hymn-font-size'
+const FONT_SIZE_KEY = STORAGE_KEYS.hymnFontSize
 
 function loadFontSize(): FontSize {
   try {

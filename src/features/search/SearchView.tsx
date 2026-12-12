@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { getAllVersesFlatByVersion, type BibleVersion, type FlatVerse } from '../../data/bible'
 import type { SectionId } from '../../types'
+import { STORAGE_KEYS } from '../../storage'
 
 // ── Translation version helpers (mirrors BibleView pattern) ──────────────────
 const ALL_VERSION_IDS: BibleVersion[] = ['KJV', 'WEB', 'ASV', 'BBE', 'DARBY', 'YLT', 'GNV', 'DRA', 'RV1885', 'BSB', 'LSV']
 
 function loadSavedVersion(): BibleVersion {
-  const stored = localStorage.getItem('bible-version')
+  const stored = localStorage.getItem(STORAGE_KEYS.bibleVersion)
   if (stored && ALL_VERSION_IDS.includes(stored as BibleVersion)) return stored as BibleVersion
   return 'KJV'
 }

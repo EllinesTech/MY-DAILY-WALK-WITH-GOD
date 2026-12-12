@@ -714,7 +714,7 @@ export const existingTopics: PrayerTopic[] = [
       author: 'Ellines Tech',
       year: 2025,
       source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
-      // REVIEW: 'yatengwe' (set apart) renders 'consecrated' — verify natural flow with native speaker
+      // TODO: native review — 'yatengwe' (set apart) renders 'consecrated'; verify natural flow with a native Kiswahili speaker
       lyrics:
         'Chukua maisha yangu, yawekwe wakfu kwako, Bwana;\nKwa utukufu wako, Bwana;\nChukua saa zangu na siku zangu,\nZitiririke katika sifa zisizokoma.\n\nChukua mikono yangu, isogeze\nKwa msukumo wa upendo Wako;\nChukua miguu yangu, iwe\nYa haraka na ya kupendeza kwako.',
     },
@@ -984,7 +984,7 @@ export const existingTopics: PrayerTopic[] = [
       year: 2025,
       source: 'Original Kiswahili rendition, © 2025 Ellines Tech',
       lyrics:
-        // REVIEW: 'jabali langu la shukrani' — 'Ebenezer' is a proper noun (stone of help, 1 Sam 7:12); 'jabali' (crag/rock) loses the theological meaning — native-speaker review recommended
+        // TODO: native review — 'jabali langu la shukrani': 'Ebenezer' is a proper noun (stone of help, 1 Sam 7:12) and 'jabali' (crag/rock) loses the theological meaning; decide whether to keep the paraphrase or transliterate 'Ebenezer'
         'Njoo, Chanzo cha kila baraka,\nUratibu moyo wangu kuimba neema Yako;\nMito ya rehema isiyokoma,\nInaitia nyimbo za sifa kuu.\n\nHapa nainua jabali langu la shukrani;\nHadi hapa nimewasili kwa msaada Wako;\nNatumaini, kwa radhi Yako,\nKufika salama nyumbani.',
     },
     blessing:

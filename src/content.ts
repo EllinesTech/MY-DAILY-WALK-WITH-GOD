@@ -14,6 +14,9 @@ export const sections: { id: SectionId; label: string; group: string }[] = [
   { id: 'settings', label: 'Settings', group: 'MY WALK' }
 ]
 
+/** Every navigable section id, derived from the nav list the Sidebar renders. */
+export const SECTION_IDS: SectionId[] = sections.map(s => s.id)
+
 export const devotion = {
   dateLabel: 'TODAY\'S WALK',
   title: 'Walk with God, one day at a time',

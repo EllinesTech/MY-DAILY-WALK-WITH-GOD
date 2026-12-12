@@ -253,7 +253,6 @@ export const I18N = {
     // Devotion
     devotionDailyEyebrow: 'DAILY DEVOTION',
     devotionNoAvailable: 'No devotion available',
-    devotionComingSoon: 'Content for today is coming soon. Check back as more devotions are added.',
     devotionPrevious: 'Previous',
     devotionNext: 'Next',
     devotionThinkAboutIt: 'Think about it',
@@ -606,7 +605,6 @@ export const I18N = {
     // Devotion
     devotionDailyEyebrow: 'IBADA YA KILA SIKU',
     devotionNoAvailable: 'Hakuna ibada inayopatikana',
-    devotionComingSoon: 'Maudhui ya leo yanakuja hivi karibuni. Angalia tena kadri ibada zaidi zinavyoongezwa.',
     devotionPrevious: 'Iliyopita',
     devotionNext: 'Inayofuata',
     devotionThinkAboutIt: 'Fikiria kuhusu hilo',

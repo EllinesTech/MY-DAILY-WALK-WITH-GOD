@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { CalendarDays, CircleHelp, Download, ShieldCheck, Upload } from 'lucide-react'
 import { devotion } from '../../content'
+import { collectBackupData, applyBackupData, isAppStorageKey } from '../../storage'
 import type { Lang } from '../../types'
 import { Toast } from '../../components/ui/Toast'
 
@@ -19,23 +20,21 @@ interface Props {
 
 export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, changeFontSize }: Props) {
   const [importState, setImportState] = useState<ImportState>('idle')
-  const [pendingData, setPendingData] = useState<Record<string, string> | null>(null)
+  const [pendingData, setPendingData] = useState<Record<string, unknown> | null>(null)
   const [pendingKeyCount, setPendingKeyCount] = useState(0)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const exportData = () => {
-    const data: Record<string, string> = {}
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i)!
-      if (k.startsWith('daily-walk-')) data[k] = localStorage.getItem(k)!
-    }
+    // Every persisted app key (canonical STORAGE_KEYS + dynamic note/highlight/
+    // prayer-bookmark keys) is captured; foreign/cache keys are left behind.
+    const data = collectBackupData()
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     const dateStr = new Date().toISOString().slice(0, 10)
     a.href = url
-    a.download = `my-walk-backup-${dateStr}.json`
+    a.download = `ellines-bible-backup-${dateStr}.json`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -46,8 +45,12 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
     const reader = new FileReader()
     reader.onload = ev => {
       try {
-        const data = JSON.parse(ev.target?.result as string) as Record<string, string>
-        const keys = Object.keys(data).filter(k => k.startsWith('daily-walk-'))
+        const data = JSON.parse(ev.target?.result as string) as Record<string, unknown>
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+          setToastMessage(t.badFile ?? 'Could not read that file. Please choose a valid backup JSON.')
+          return
+        }
+        const keys = Object.keys(data).filter(isAppStorageKey)
         if (keys.length === 0) {
           setToastMessage(t.noDataFile ?? 'No Daily Walk data found in that file.')
           return
@@ -66,8 +69,7 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
 
   const confirmImport = () => {
     if (!pendingData) return
-    const keys = Object.keys(pendingData).filter(k => k.startsWith('daily-walk-'))
-    keys.forEach(k => localStorage.setItem(k, pendingData[k]))
+    applyBackupData(pendingData)
     setPendingData(null)
     setImportState('done')
     setToastMessage(t.importSuccess ?? 'Data restored. Reload the page to see all changes.')

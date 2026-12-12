@@ -1,5 +1,77 @@
 import type { BookmarkItem, JournalEntry, SavedPrayer, PrayerRequest } from '../types'
 
+// ─── Canonical storage keys ──────────────────────────────────────────────────
+
+/**
+ * Every localStorage key the app writes, as a single canonical map.
+ * Loaders/savers and the Settings export/import both read from here so a new
+ * feature cannot silently fall outside the backup payload.
+ *
+ * Keys with dynamic suffixes (chapter notes, verse highlights, prayer-topic
+ * bookmarks) are represented by their prefixes in STORAGE_KEY_PREFIXES below.
+ */
+export const STORAGE_KEYS = {
+  bookmarks: 'daily-walk-bookmarks',
+  journalEntries: 'daily-walk-journal-entries',
+  journalDraft: 'daily-walk-journal',
+  prayers: 'daily-walk-prayers',
+  prayerRequests: 'daily-walk-prayer-requests',
+  quickSaves: 'daily-walk-quick-saves',
+  devotionProgress: 'daily-walk-devotion-progress',
+  devotionNotes: 'daily-walk-devotion-notes',
+  planProgress: 'daily-walk-plan-progress',
+  academyProgress: 'daily-walk-academy-progress',
+  theme: 'daily-walk-theme',
+  lang: 'daily-walk-lang',
+  fontSize: 'daily-walk-fontsize',
+  bibleVersion: 'bible-version',
+  bibleFontSize: 'bible-font-size',
+  bibleLastRead: 'bible-last-read',
+  hymnFontSize: 'hymn-font-size',
+  installBannerDismissed: 'pwa-install-dismissed',
+} as const
+
+/** Prefixes of keys whose full name is built at runtime (notes/highlights/etc.). */
+export const STORAGE_KEY_PREFIXES = [
+  'daily-walk-',      // canonical keys + 'daily-walk-notes-<book>-<chapter>'
+  'bible-',
+  'hymn-',
+  'highlights-',
+  'prayer-bookmark-',
+] as const
+
+/** True when a localStorage key belongs to the app's persisted user data. */
+export function isAppStorageKey(key: string): boolean {
+  if (key === STORAGE_KEYS.installBannerDismissed) return true
+  return STORAGE_KEY_PREFIXES.some(p => key.startsWith(p))
+}
+
+/** Collects every persisted app value for the Settings export payload. */
+export function collectBackupData(): Record<string, string> {
+  const data: Record<string, string> = {}
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i)
+      if (!k || !isAppStorageKey(k)) continue
+      const v = localStorage.getItem(k)
+      if (typeof v === 'string') data[k] = v
+    }
+  } catch {
+    // Storage unavailable — export what we have (possibly nothing).
+  }
+  return data
+}
+
+/** Restores persisted app values from a backup payload, defensively. Returns keys restored. */
+export function applyBackupData(data: Record<string, unknown>): number {
+  let restored = 0
+  for (const [k, v] of Object.entries(data ?? {})) {
+    if (!isAppStorageKey(k) || typeof v !== 'string') continue
+    try { localStorage.setItem(k, v); restored++ } catch { /* ignore */ }
+  }
+  return restored
+}
+
 /** Parse a stored JSON array defensively — corrupted or non-array values yield []. */
 function parseArray<T>(raw: string | null): T[] {
   try {
@@ -11,40 +83,57 @@ function parseArray<T>(raw: string | null): T[] {
 }
 
 export function loadBookmarks(): BookmarkItem[] {
-  return parseArray<BookmarkItem>(localStorage.getItem('daily-walk-bookmarks'))
+  return parseArray<BookmarkItem>(localStorage.getItem(STORAGE_KEYS.bookmarks))
 }
 
 export function saveBookmarks(bm: BookmarkItem[]): void {
-  try { localStorage.setItem('daily-walk-bookmarks', JSON.stringify(bm)) } catch { /* ignore */ }
+  try { localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(bm)) } catch { /* ignore */ }
 }
 
 export function loadJournalEntries(): JournalEntry[] {
-  return parseArray<JournalEntry>(localStorage.getItem('daily-walk-journal-entries'))
+  return parseArray<JournalEntry>(localStorage.getItem(STORAGE_KEYS.journalEntries))
 }
 
 export function saveJournalEntries(entries: JournalEntry[]): void {
-  try { localStorage.setItem('daily-walk-journal-entries', JSON.stringify(entries)) } catch { /* ignore */ }
+  try { localStorage.setItem(STORAGE_KEYS.journalEntries, JSON.stringify(entries)) } catch { /* ignore */ }
 }
 
 export function loadPrayers(): SavedPrayer[] {
-  return parseArray<SavedPrayer>(localStorage.getItem('daily-walk-prayers'))
+  return parseArray<SavedPrayer>(localStorage.getItem(STORAGE_KEYS.prayers))
 }
 
 export function savePrayers(prayers: SavedPrayer[]): void {
-  try { localStorage.setItem('daily-walk-prayers', JSON.stringify(prayers)) } catch { /* ignore */ }
+  try { localStorage.setItem(STORAGE_KEYS.prayers, JSON.stringify(prayers)) } catch { /* ignore */ }
 }
 
 export function loadQuickSaves(): string[] {
-  return parseArray<string>(localStorage.getItem('daily-walk-quick-saves'))
+  return parseArray<string>(localStorage.getItem(STORAGE_KEYS.quickSaves))
 }
 
 export function saveQuickSaves(items: string[]): void {
-  try { localStorage.setItem('daily-walk-quick-saves', JSON.stringify(items)) } catch { /* ignore */ }
+  try { localStorage.setItem(STORAGE_KEYS.quickSaves, JSON.stringify(items)) } catch { /* ignore */ }
+}
+
+// ─── Dynamic storage-key builders (notes / highlights / prayer bookmarks) ────
+
+/** localStorage key for a chapter note attached to a bookmark/reader chapter. */
+export function chapterNoteKey(book: string, chapter: number): string {
+  return `daily-walk-notes-${book}-${chapter}`
+}
+
+/** localStorage key marking one verse as highlighted. */
+export function highlightStorageKey(book: string, chapter: number, verse: number): string {
+  return `highlights-${book}-${chapter}-${verse}`
+}
+
+/** localStorage key bookmarking a prayer topic. */
+export function prayerBookmarkKey(topicId: string): string {
+  return `prayer-bookmark-${topicId}`
 }
 
 // ─── Prayer requests (Prayer History) ───────────────────────────────────────
 
-const PRAYER_REQUESTS_KEY = 'daily-walk-prayer-requests';
+const PRAYER_REQUESTS_KEY = STORAGE_KEYS.prayerRequests;
 
 export function generateId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -119,8 +208,8 @@ export function computePrayerStats(requests: PrayerRequest[]): PrayerStats {
 
 // ─── Devotion progress ────────────────────────────────────────────────────────
 
-const DEVOTION_PROGRESS_KEY = 'daily-walk-devotion-progress';
-const DEVOTION_NOTES_KEY = 'daily-walk-devotion-notes';
+const DEVOTION_PROGRESS_KEY = STORAGE_KEYS.devotionProgress;
+const DEVOTION_NOTES_KEY = STORAGE_KEYS.devotionNotes;
 
 export interface DevotionProgress {
   completedDays: number[];
@@ -206,7 +295,7 @@ export interface PlanProgress {
   completedChapters: Record<number, string[]>; // dayNum -> ['Mark 1', ...]
 }
 
-const PLAN_PROGRESS_KEY = 'daily-walk-plan-progress';
+const PLAN_PROGRESS_KEY = STORAGE_KEYS.planProgress;
 
 export function loadPlanProgress(): PlanProgress | null {
   try {
@@ -248,7 +337,7 @@ export interface AcademyProgress {
   completedLessons: string[]; // lesson ids
 }
 
-const ACADEMY_PROGRESS_KEY = 'daily-walk-academy-progress';
+const ACADEMY_PROGRESS_KEY = STORAGE_KEYS.academyProgress;
 
 export function loadAcademyProgress(): AcademyProgress {
   try {

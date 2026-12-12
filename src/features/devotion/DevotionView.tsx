@@ -35,7 +35,7 @@ export function DevotionView({ t, lang, saved, toggleSaved }: Props) {
         <p className="eyebrow">{t.devotionDailyEyebrow ?? 'DAILY DEVOTION'} · {todayLabel.toUpperCase()}</p>
         <h1>{t.devotionNoAvailable ?? 'No devotion available'}</h1>
         <div className="panel reading-panel">
-          <p>{t.devotionComingSoon ?? 'Content for today is coming soon. Check back as more devotions are added.'}</p>
+          <p>{t.devotionNoAvailable ?? 'No devotion content is available for this day.'}</p>
           <div className="divider" />
           <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1rem' }}>
             <button

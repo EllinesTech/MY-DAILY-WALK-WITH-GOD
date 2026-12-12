@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Check, NotebookPen, Search, X } from 'lucide-react'
 import { formatDateLocale, todayLocal } from '../../utils/date'
-import { saveJournalEntries } from '../../storage'
+import { saveJournalEntries, STORAGE_KEYS } from '../../storage'
 import type { JournalEntry } from '../../types'
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 }
 
 export function JournalView({ t, lang, journalEntries, setJournalEntries }: Props) {
-  const [journal, setJournal] = useState(localStorage.getItem('daily-walk-journal') ?? '')
+  const [journal, setJournal] = useState(localStorage.getItem(STORAGE_KEYS.journalDraft) ?? '')
   const [journalSearch, setJournalSearch] = useState('')
 
   const todayLabel = formatDateLocale(todayLocal(), lang)
@@ -24,7 +24,7 @@ export function JournalView({ t, lang, journalEntries, setJournalEntries }: Prop
     setJournalEntries(updated)
     saveJournalEntries(updated)
     setJournal('')
-    localStorage.setItem('daily-walk-journal', '')
+    localStorage.setItem(STORAGE_KEYS.journalDraft, '')
   }
 
   const deleteJournalEntry = (index: number) => {

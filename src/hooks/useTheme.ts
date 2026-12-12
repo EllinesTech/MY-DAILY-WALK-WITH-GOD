@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 
-const STORAGE_KEY = 'daily-walk-theme'
+import { STORAGE_KEYS } from '../storage'
+const STORAGE_KEY = STORAGE_KEYS.theme
 
 function getInitialDark(): boolean {
   const stored = localStorage.getItem(STORAGE_KEY)

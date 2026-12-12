@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { STORAGE_KEYS } from '../storage'
 
 type FontSize = 'small' | 'medium' | 'large'
 
@@ -8,7 +9,7 @@ function applyFontSize(size: FontSize) {
 
 export function useFontSize(): [FontSize, (size: FontSize) => void] {
   const [fontSize, setFontSizeState] = useState<FontSize>(
-    () => (localStorage.getItem('daily-walk-fontsize') as FontSize) ?? 'medium'
+    () => (localStorage.getItem(STORAGE_KEYS.fontSize) as FontSize) ?? 'medium'
   )
 
   useEffect(() => {
@@ -17,7 +18,7 @@ export function useFontSize(): [FontSize, (size: FontSize) => void] {
 
   const setFontSize = (size: FontSize) => {
     setFontSizeState(size)
-    localStorage.setItem('daily-walk-fontsize', size)
+    localStorage.setItem(STORAGE_KEYS.fontSize, size)
     applyFontSize(size)
   }
 

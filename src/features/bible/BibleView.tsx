@@ -23,6 +23,7 @@ import {
   type VerseEntry,
 } from '../../data/bible'
 import { Toast } from '../../components/ui/Toast'
+import { STORAGE_KEYS, chapterNoteKey, highlightStorageKey, saveBookmarks } from '../../storage'
 
 interface Props {
   t: Record<string, string>
@@ -54,7 +55,7 @@ const VERSIONS: VersionEntry[] = [
 const ALL_VERSION_IDS = VERSIONS.map(v => v.id)
 
 function loadSavedVersion(): BibleVersion {
-  const stored = localStorage.getItem('bible-version')
+  const stored = localStorage.getItem(STORAGE_KEYS.bibleVersion)
   if (stored && ALL_VERSION_IDS.includes(stored as BibleVersion)) return stored as BibleVersion
   return 'KJV'
 }
@@ -74,15 +75,13 @@ const FONT_SIZES = ['small', 'medium', 'large', 'xlarge'] as const
 type FontSize = typeof FONT_SIZES[number]
 
 function loadFontSize(): FontSize {
-  const stored = localStorage.getItem('bible-font-size')
+  const stored = localStorage.getItem(STORAGE_KEYS.bibleFontSize)
   if (stored && FONT_SIZES.includes(stored as FontSize)) return stored as FontSize
   return 'medium'
 }
 
 // ── Highlight helpers ─────────────────────────────────────────────────────────
-function highlightKey(book: string, chapter: number, verse: number) {
-  return `highlights-${book}-${chapter}-${verse}`
-}
+const highlightKey = highlightStorageKey
 function isHighlighted(book: string, chapter: number, verse: number): boolean {
   return localStorage.getItem(highlightKey(book, chapter, verse)) === '1'
 }
@@ -99,11 +98,11 @@ function toggleHighlightStorage(book: string, chapter: number, verse: number): b
 
 // ── Last-read helpers ─────────────────────────────────────────────────────────
 function saveLastRead(book: string, chapter: number) {
-  localStorage.setItem('bible-last-read', JSON.stringify({ book, chapter }))
+  localStorage.setItem(STORAGE_KEYS.bibleLastRead, JSON.stringify({ book, chapter }))
 }
 function loadLastRead(): { book: string; chapter: number } | null {
   try {
-    const raw = localStorage.getItem('bible-last-read')
+    const raw = localStorage.getItem(STORAGE_KEYS.bibleLastRead)
     if (!raw) return null
     const parsed = JSON.parse(raw)
     if (parsed && typeof parsed.book === 'string' && typeof parsed.chapter === 'number') {
@@ -223,7 +222,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
 
   // ── Load chapter note when chapter changes ─────────────────────────────────
   useEffect(() => {
-    const key = `daily-walk-notes-${selectedBook}-${selectedChapter}`
+    const key = chapterNoteKey(selectedBook, selectedChapter)
     setChapterNote(localStorage.getItem(key) ?? '')
     setChapterNoteSaved(false)
   }, [selectedBook, selectedChapter])
@@ -292,7 +291,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   // ── Font size ──────────────────────────────────────────────────────────────
   const handleFontSize = (size: FontSize) => {
     setFontSize(size)
-    localStorage.setItem('bible-font-size', size)
+    localStorage.setItem(STORAGE_KEYS.bibleFontSize, size)
   }
 
   // ── Navigation ─────────────────────────────────────────────────────────────
@@ -363,12 +362,12 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
       bm,
     ]
     setBookmarks(updated)
-    localStorage.setItem('daily-walk-bookmarks', JSON.stringify(updated))
+    saveBookmarks(updated)
     setToastMessage(t.bookmarkSaved ?? 'Verse bookmarked.')
   }
 
   const saveChapterNote = () => {
-    const key = `daily-walk-notes-${selectedBook}-${selectedChapter}`
+    const key = chapterNoteKey(selectedBook, selectedChapter)
     localStorage.setItem(key, chapterNote)
     setChapterNoteSaved(true)
   }
@@ -513,7 +512,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                       className={`br-version-option${v.id === selectedVersion ? ' br-version-option--active' : ''}`}
                       onClick={() => {
                         setSelectedVersion(v.id)
-                        localStorage.setItem('bible-version', v.id)
+                        localStorage.setItem(STORAGE_KEYS.bibleVersion, v.id)
                         setVersionDropdownOpen(false)
                       }}
                     >
@@ -530,7 +529,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                       className={`br-version-option${v.id === selectedVersion ? ' br-version-option--active' : ''}`}
                       onClick={() => {
                         setSelectedVersion(v.id)
-                        localStorage.setItem('bible-version', v.id)
+                        localStorage.setItem(STORAGE_KEYS.bibleVersion, v.id)
                         setVersionDropdownOpen(false)
                       }}
                     >

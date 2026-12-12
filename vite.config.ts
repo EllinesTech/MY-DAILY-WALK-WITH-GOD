@@ -9,12 +9,38 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'pwa-192.png', 'pwa-512.png', 'apple-touch-icon.png'],
       workbox: {
+        // Precache the app shell (html/css/icons/app js) but NOT the ~4 MB
+        // per-version Bible data chunks — those are runtime-cached below the
+        // first time a user opens a given translation, so return visits work
+        // offline without a ~50 MB install-time precache download.
         globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
-        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024
+        globIgnores: ['**/bible-*.js'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            // Bible text chunks: fetch once, serve from cache forever after.
+            urlPattern: /\/assets\/bible-[^/]*\.js$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'bible-version-chunks',
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 }
+            }
+          },
+          {
+            // Any other hashed asset fetched at runtime (e.g. lazily loaded
+            // chunks): serve a cached copy immediately, refresh in background.
+            urlPattern: /\/assets\/.*\.(js|css|png|svg)$/,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'asset-runtime',
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 }
+            }
+          }
+        ]
       },
       manifest: {
-        name: 'MY DAILY WALK WITH GOD',
-        short_name: 'Daily Walk',
+        name: 'Ellines Bible',
+        short_name: 'Ellines',
         description: 'A simple place to read the Bible, pray, worship and grow.',
         theme_color: '#11131a',
         background_color: '#11131a',
