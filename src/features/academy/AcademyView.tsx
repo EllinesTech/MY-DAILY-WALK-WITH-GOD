@@ -1,27 +1,8 @@
 import { useState } from 'react'
-import { CheckCircle, Circle, ChevronLeft, BookOpen } from 'lucide-react'
+import { CheckCircle, Circle, ChevronLeft, GraduationCap, BookOpen } from 'lucide-react'
 import { academyCourses } from '../../data/academy/courses'
+import { loadAcademyProgress, saveAcademyProgress, type AcademyProgress } from '../../storage'
 import type { AcademyCourse, AcademyLesson } from '../../data/academy/types'
-
-// ─── localStorage helpers ────────────────────────────────────────────────────
-
-interface AcademyProgress {
-  completedLessons: string[]  // lesson ids
-}
-
-const STORAGE_KEY = 'daily-walk-academy-progress'
-
-function loadAcademyProgress(): AcademyProgress {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{"completedLessons":[]}') as AcademyProgress
-  } catch {
-    return { completedLessons: [] }
-  }
-}
-
-function saveAcademyProgress(p: AcademyProgress): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(p))
-}
 
 // ─── Quiz state types ─────────────────────────────────────────────────────────
 
@@ -76,6 +57,12 @@ export function AcademyView({ t }: Props) {
         <p className="eyebrow">{t.eyebrowAcademy}</p>
         <h1>{t.academyHeading}</h1>
         <p className="subtext">{t.academyCourses}</p>
+        {progress.completedLessons.length === 0 && (
+          <div className="notice" role="status">
+            <GraduationCap size={15} />
+            {t.homeAcademyEmpty ?? 'No lessons completed yet.'}
+          </div>
+        )}
         <div className="feature-grid" style={{ marginTop: '24px' }}>
           {academyCourses.map(course => {
             const done = courseProgress(course)
@@ -112,7 +99,7 @@ export function AcademyView({ t }: Props) {
                 <div className="progress-track">
                   <span style={{ width: `${pct}%` }} />
                 </div>
-                <button className="primary-button" style={{ alignSelf: 'flex-start' }}>
+                <button className="primary-button" style={{ alignSelf: 'flex-start' }} tabIndex={-1} aria-hidden="true">
                   {done > 0 && done < total ? t.academyContinue : t.academyStartCourse}
                 </button>
               </div>

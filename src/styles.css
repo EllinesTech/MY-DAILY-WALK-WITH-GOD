@@ -695,6 +695,31 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .progress-track span { display: block; width: 1%; height: 100%; background: var(--gold); }
 
+/* Journey rows — live progress per feature (Home dashboard) */
+.journey-list { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+.journey-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.journey-row:last-child { border-bottom: 0; }
+.journey-row-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.journey-row-head svg { color: var(--gold); flex-shrink: 0; }
+.journey-row-head b { font-size: 12px; }
+.journey-row-head .muted { margin-left: auto; white-space: nowrap; }
+.journey-row .progress-track { margin: 2px 0 4px; }
+.journey-row .subtext { margin: 0; font-size: 11px; }
+
+/* Inline error with retry (Bible chapter / search) */
+.br-error {
+  margin-top: 20px;
+  padding: 18px 20px;
+}
+.br-error .subtext { margin: 0 0 12px; font-size: 13px; }
+
 /* ─────────────────────────────────────────────
    Footer
 ───────────────────────────────────────────── */
@@ -1047,8 +1072,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
     gap: 0 var(--space-2);
   }
   .topbar-wordmark { height: 20px; opacity: .82; }
-  .breadcrumb      { font-size: 8px; }
+  .breadcrumb      { font-size: 8px; min-width: 0; }
+  .breadcrumb span { overflow: hidden; text-overflow: ellipsis; }
+  .top-actions { gap: 8px; }
   .offline         { display: none; }
+
+  .nav-item { min-height: 40px; }
+  .icon-button { min-width: 40px; min-height: 40px; }
+  .topic-chip { min-height: 40px; }
+  .plan-chapter-check { padding: 8px; }
+  .secondary-button, .toggle-btn, .primary-button { min-height: 40px; }
+  .hymn-font-size-btn { width: 40px; height: 40px; }
+  .hymn-verse-card { padding: 14px 16px; }
+  .hymn-verse-lines { overflow-wrap: break-word; }
+  .br-hamburger, .br-drawer-close { min-width: 40px; min-height: 40px; }
+  .br-font-btn { padding: 8px; min-width: 34px; min-height: 34px; }
+  .br-toolbar-btn { min-width: 40px; min-height: 40px; justify-content: center; }
+  .br-version-btn { min-height: 40px; }
+  .br-nav-btn { padding: 10px 12px; min-height: 40px; }
+  .br-chapter-nav { flex-wrap: wrap; }
+  .br-search-snippet { overflow-wrap: anywhere; }
+  .br-version-dropdown { min-width: 230px; max-width: calc(100vw - 24px); }
 
   /* Pages */
   .page { padding: 24px 16px 48px; }
@@ -2184,6 +2228,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .br-search-panel {
     padding: 16px;
   }
+  .br-reader-toolbar {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .br-current-ref { flex: 1 1 auto; min-width: 0; }
+  .br-toolbar-right { flex-wrap: wrap; gap: 6px; }
+  .br-font-label { display: none; }
+  .br-version-attribution { padding: 2px 10px 4px; }
 
   /* Version dropdown: open to the left */
   .br-version-dropdown {
@@ -2250,6 +2303,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 1rem;
   line-height: 1.9;
   white-space: pre-line;
+  overflow-wrap: break-word;
   margin: 0;
   color: var(--text);
 }
@@ -2572,6 +2626,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 0;
   border-radius: var(--radius-md);
   padding: 8px 14px;
+  min-height: 40px;
   font-size: 11px;
   font-weight: 700;
   flex-shrink: 0;
@@ -2579,13 +2634,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: filter var(--transition-fast);
 }
 .install-banner-btn:hover { filter: brightness(1.08); }
+.install-banner-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
 .install-banner-dismiss {
   background: none;
   border: 0;
   color: var(--color-text-secondary);
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 4px;
+  min-width: 40px;
+  min-height: 40px;
   flex-shrink: 0;
   cursor: pointer;
   border-radius: var(--radius-sm);
@@ -2595,4 +2657,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .install-banner-dismiss:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+@media (max-width: 400px) {
+  .install-banner { padding: 8px 10px; gap: 8px; }
+  .install-banner-icon { width: 30px; height: 30px; }
+  .install-banner-heading { font-size: 12px; }
+  .install-banner-sub { font-size: 10px; }
+  .install-banner-btn { padding: 8px 10px; }
 }

@@ -113,7 +113,7 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
                   key={s}
                   className={`hymn-font-size-btn${fontSize === s ? ' active' : ''}`}
                   onClick={() => setFontSize(s)}
-                  aria-label={`Font size ${s}`}
+                  aria-label={`${t.hymnTextSize ?? 'Text size'}: ${s.toUpperCase()}`}
                 >
                   {s.toUpperCase()}
                 </button>
@@ -134,7 +134,7 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
                 title={copied ? (t.hymnCopied ?? 'Copied!') : (t.hymnCopyLyrics ?? 'Copy lyrics')}
               >
                 <Share2 size={18} />
-                {copied && <span className="hymn-copied-toast">{t.hymnCopied ?? 'Copied!'}</span>}
+                {copied && <span className="hymn-copied-toast" role="status" aria-live="polite">{t.hymnCopied ?? 'Copied!'}</span>}
               </button>
             </div>
           </div>
@@ -188,11 +188,19 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
       </div>
 
       <div className="list-panel" style={{ marginTop: 16 }}>
-        {filtered.length === 0 && (
-          <p style={{ padding: '20px 0', color: 'var(--muted)', fontSize: 13, textAlign: 'center' }}>
+      {filtered.length === 0 && (
+        <div style={{ padding: '20px 0', textAlign: 'center' }} role="status">
+          <p style={{ color: 'var(--muted)', fontSize: 13, margin: '0 0 12px' }}>
             {t.hymnSearchNoResults ?? 'No hymns match your search.'}
           </p>
-        )}
+          <button
+            className="secondary-button"
+            onClick={() => { setQuery(''); setCategory('All') }}
+          >
+            {t.hymnClearFilters ?? 'Clear search and filters'}
+          </button>
+        </div>
+      )}
         {filtered.map(h => (
           <button
             key={h.id}

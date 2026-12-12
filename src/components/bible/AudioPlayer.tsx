@@ -417,7 +417,7 @@ export function AudioPlayer({ verses, bookTitle: _bookTitle, onVerseChange, onWo
         </button>
       ))}
 
-      <span className="ap-verse-counter">
+      <span className="ap-verse-counter" role="status" aria-live="polite">
         {verseCounter}
       </span>
     </div>

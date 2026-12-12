@@ -62,6 +62,8 @@ export function SearchView({ t, setActive, navigateToBible }: Props) {
   const [results, setResults] = useState<FlatVerse[]>([])
   const [capped, setCapped] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(false)
+  const [reloadNonce, setReloadNonce] = useState(0)
   const [searched, setSearched] = useState('')
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -83,20 +85,28 @@ export function SearchView({ t, setActive, navigateToBible }: Props) {
       return
     }
     setLoading(true)
+    setError(false)
     timerRef.current = setTimeout(async () => {
-      const flat = await getFlatVerses(version)
-      const q = trimmed.toLowerCase()
-      const matched = flat.filter(v => v.text.toLowerCase().includes(q))
-      const cappedResult = matched.length > 200
-      setResults(matched.slice(0, 200))
-      setCapped(cappedResult)
-      setSearched(trimmed)
-      setLoading(false)
+      try {
+        const flat = await getFlatVerses(version)
+        const q = trimmed.toLowerCase()
+        const matched = flat.filter(v => v.text.toLowerCase().includes(q))
+        const cappedResult = matched.length > 200
+        setResults(matched.slice(0, 200))
+        setCapped(cappedResult)
+        setSearched(trimmed)
+      } catch {
+        setResults([])
+        setCapped(false)
+        setError(true)
+      } finally {
+        setLoading(false)
+      }
     }, 300)
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current)
     }
-  }, [query, version])
+  }, [query, version, reloadNonce])
 
   const handleResultClick = (r: FlatVerse) => {
     navigateToBible(r.book, r.chapter)
@@ -133,7 +143,7 @@ export function SearchView({ t, setActive, navigateToBible }: Props) {
           type="search"
         />
         {query && (
-          <button onClick={handleClear} aria-label="Clear search">
+          <button onClick={handleClear} aria-label={t.clearSearch ?? 'Clear search'}>
             <X size={14} />
           </button>
         )}
@@ -141,7 +151,16 @@ export function SearchView({ t, setActive, navigateToBible }: Props) {
 
       {/* Status line */}
       {loading && (
-        <p className="br-search-hint">{t.searchLoading ?? 'Searching…'}</p>
+        <p className="br-search-hint" role="status" aria-live="polite">{t.searchLoading ?? 'Searching…'}</p>
+      )}
+
+      {!loading && error && (
+        <div className="br-error panel" role="alert">
+          <p className="subtext">{t.searchError ?? 'Search failed.'}</p>
+          <button className="secondary-button" onClick={() => setReloadNonce(n => n + 1)}>
+            {t.retry ?? 'Retry'}
+          </button>
+        </div>
       )}
 
       {!loading && trimmedQuery.length > 0 && trimmedQuery.length < 2 && (

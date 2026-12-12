@@ -33,7 +33,7 @@ export function Header({ active, dark, setDark, setMobileOpen, lang }: Props) {
 
   return (
     <header className="topbar">
-      <button className="icon-button mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Open menu">
+      <button className="icon-button mobile-menu" onClick={() => setMobileOpen(true)} aria-label={t.openMenu ?? 'Open menu'}>
         <Menu size={21} />
       </button>
       <div className="topbar-brand">
@@ -45,7 +45,7 @@ export function Header({ active, dark, setDark, setMobileOpen, lang }: Props) {
       </div>
       <div className="top-actions">
         <span className="offline"><span /> {t.offlineReady}</span>
-        <button className="icon-button" onClick={() => setDark(!dark)} aria-label="Toggle theme">
+        <button className="icon-button" onClick={() => setDark(!dark)} aria-label={t.toggleTheme ?? 'Toggle theme'}>
           {dark ? <Sun size={18} /> : <Moon size={18} />}
         </button>
         <div className="avatar small">✦</div>

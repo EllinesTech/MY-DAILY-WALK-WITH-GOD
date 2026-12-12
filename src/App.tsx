@@ -157,12 +157,11 @@ function App() {
   }
 
   return (
-    <>
-      <InstallBanner />
-      <AppShell
+    <AppShell
       dark={dark}
       mobileOpen={mobileOpen}
       setMobileOpen={setMobileOpen}
+      banner={<InstallBanner t={t} />}
       sidebar={
         <Sidebar
           active={active}
@@ -185,7 +184,6 @@ function App() {
     >
       {renderView()}
     </AppShell>
-    </>
   )
 }
 

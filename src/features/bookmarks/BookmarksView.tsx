@@ -24,7 +24,20 @@ export function BookmarksView({ t, lang, bookmarks, setBookmarks, setActive, set
       <p className="eyebrow">{t.eyebrowBookmarks}</p>
       <h1>{t.bookmarksAndNotes}</h1>
       <p className="subtext">{t.savedBookmarks}</p>
-      {bookmarks.length === 0 && <p className="subtext">{t.noBookmarks}</p>}
+      {bookmarks.length === 0 && (
+        <>
+          <div className="notice" role="status">
+            <BookOpen size={15} />
+            {t.noBookmarks}
+          </div>
+          <button
+            className="secondary-button"
+            onClick={() => { setNavigateToBible('Genesis', 1); setActive('bible') }}
+          >
+            {t.readTheBible ?? 'Read the Bible'}
+          </button>
+        </>
+      )}
       {bookmarks.map((bm, i) => {
         const noteKey = `daily-walk-notes-${bm.book}-${bm.chapter}`
         const note = localStorage.getItem(noteKey) ?? ''

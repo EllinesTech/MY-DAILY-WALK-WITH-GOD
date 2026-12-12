@@ -1,51 +1,45 @@
 import type { BookmarkItem, JournalEntry, SavedPrayer, PrayerRequest } from '../types'
 
-export function loadBookmarks(): BookmarkItem[] {
+/** Parse a stored JSON array defensively — corrupted or non-array values yield []. */
+function parseArray<T>(raw: string | null): T[] {
   try {
-    return JSON.parse(localStorage.getItem('daily-walk-bookmarks') ?? '[]') as BookmarkItem[]
+    const parsed = JSON.parse(raw ?? '[]')
+    return Array.isArray(parsed) ? (parsed as T[]) : []
   } catch {
     return []
   }
+}
+
+export function loadBookmarks(): BookmarkItem[] {
+  return parseArray<BookmarkItem>(localStorage.getItem('daily-walk-bookmarks'))
 }
 
 export function saveBookmarks(bm: BookmarkItem[]): void {
-  localStorage.setItem('daily-walk-bookmarks', JSON.stringify(bm))
+  try { localStorage.setItem('daily-walk-bookmarks', JSON.stringify(bm)) } catch { /* ignore */ }
 }
 
 export function loadJournalEntries(): JournalEntry[] {
-  try {
-    return JSON.parse(localStorage.getItem('daily-walk-journal-entries') ?? '[]') as JournalEntry[]
-  } catch {
-    return []
-  }
+  return parseArray<JournalEntry>(localStorage.getItem('daily-walk-journal-entries'))
 }
 
 export function saveJournalEntries(entries: JournalEntry[]): void {
-  localStorage.setItem('daily-walk-journal-entries', JSON.stringify(entries))
+  try { localStorage.setItem('daily-walk-journal-entries', JSON.stringify(entries)) } catch { /* ignore */ }
 }
 
 export function loadPrayers(): SavedPrayer[] {
-  try {
-    return JSON.parse(localStorage.getItem('daily-walk-prayers') ?? '[]') as SavedPrayer[]
-  } catch {
-    return []
-  }
+  return parseArray<SavedPrayer>(localStorage.getItem('daily-walk-prayers'))
 }
 
 export function savePrayers(prayers: SavedPrayer[]): void {
-  localStorage.setItem('daily-walk-prayers', JSON.stringify(prayers))
+  try { localStorage.setItem('daily-walk-prayers', JSON.stringify(prayers)) } catch { /* ignore */ }
 }
 
 export function loadQuickSaves(): string[] {
-  try {
-    return JSON.parse(localStorage.getItem('daily-walk-quick-saves') ?? '[]') as string[]
-  } catch {
-    return []
-  }
+  return parseArray<string>(localStorage.getItem('daily-walk-quick-saves'))
 }
 
 export function saveQuickSaves(items: string[]): void {
-  localStorage.setItem('daily-walk-quick-saves', JSON.stringify(items))
+  try { localStorage.setItem('daily-walk-quick-saves', JSON.stringify(items)) } catch { /* ignore */ }
 }
 
 // ─── Prayer requests (Prayer History) ───────────────────────────────────────
@@ -60,15 +54,11 @@ export function generateId(): string {
 }
 
 export function loadPrayerRequests(): PrayerRequest[] {
-  try {
-    return JSON.parse(localStorage.getItem(PRAYER_REQUESTS_KEY) ?? '[]') as PrayerRequest[];
-  } catch {
-    return [];
-  }
+  return parseArray<PrayerRequest>(localStorage.getItem(PRAYER_REQUESTS_KEY));
 }
 
 export function savePrayerRequests(r: PrayerRequest[]): void {
-  localStorage.setItem(PRAYER_REQUESTS_KEY, JSON.stringify(r));
+  try { localStorage.setItem(PRAYER_REQUESTS_KEY, JSON.stringify(r)); } catch { /* ignore */ }
 }
 
 export function addPrayerRequest(req: PrayerRequest): void {
@@ -132,25 +122,36 @@ export function computePrayerStats(requests: PrayerRequest[]): PrayerStats {
 const DEVOTION_PROGRESS_KEY = 'daily-walk-devotion-progress';
 const DEVOTION_NOTES_KEY = 'daily-walk-devotion-notes';
 
-interface DevotionProgress {
+export interface DevotionProgress {
   completedDays: number[];
   currentStreak: number;
   lastCompletedDate: string | null;
 }
 
+const EMPTY_DEVOTION_PROGRESS: DevotionProgress = {
+  completedDays: [], currentStreak: 0, lastCompletedDate: null,
+};
+
 export function loadDevotionProgress(): DevotionProgress {
   try {
-    return JSON.parse(
+    const parsed = JSON.parse(
       localStorage.getItem(DEVOTION_PROGRESS_KEY) ??
         '{"completedDays":[],"currentStreak":0,"lastCompletedDate":null}'
-    ) as DevotionProgress;
+    ) as Partial<DevotionProgress>;
+    return {
+      completedDays: Array.isArray(parsed.completedDays)
+        ? parsed.completedDays.filter((d): d is number => typeof d === 'number')
+        : [],
+      currentStreak: typeof parsed.currentStreak === 'number' ? parsed.currentStreak : 0,
+      lastCompletedDate: typeof parsed.lastCompletedDate === 'string' ? parsed.lastCompletedDate : null,
+    };
   } catch {
-    return { completedDays: [], currentStreak: 0, lastCompletedDate: null };
+    return EMPTY_DEVOTION_PROGRESS;
   }
 }
 
 export function saveDevotionProgress(p: DevotionProgress): void {
-  localStorage.setItem(DEVOTION_PROGRESS_KEY, JSON.stringify(p));
+  try { localStorage.setItem(DEVOTION_PROGRESS_KEY, JSON.stringify(p)); } catch { /* ignore */ }
 }
 
 /** Adds dayNumber to completedDays and recalculates the streak. */
@@ -181,9 +182,10 @@ export function markDevotionComplete(dayNumber: number): void {
 
 export function loadDevotionNotes(): Record<number, string> {
   try {
-    return JSON.parse(
+    const parsed = JSON.parse(
       localStorage.getItem(DEVOTION_NOTES_KEY) ?? '{}'
     ) as Record<number, string>;
+    return parsed && typeof parsed === 'object' ? parsed : {};
   } catch {
     return {};
   }
@@ -192,5 +194,81 @@ export function loadDevotionNotes(): Record<number, string> {
 export function saveDevotionNote(dayNumber: number, note: string): void {
   const notes = loadDevotionNotes();
   notes[dayNumber] = note;
-  localStorage.setItem(DEVOTION_NOTES_KEY, JSON.stringify(notes));
+  try { localStorage.setItem(DEVOTION_NOTES_KEY, JSON.stringify(notes)); } catch { /* ignore */ }
+}
+
+// ─── Reading plan progress (Plans + Home dashboard) ──────────────────────────
+
+export interface PlanProgress {
+  planId: string;
+  startDate: string;               // ISO date YYYY-MM-DD
+  completedDays: number[];         // list of completed day numbers
+  completedChapters: Record<number, string[]>; // dayNum -> ['Mark 1', ...]
+}
+
+const PLAN_PROGRESS_KEY = 'daily-walk-plan-progress';
+
+export function loadPlanProgress(): PlanProgress | null {
+  try {
+    const raw = localStorage.getItem(PLAN_PROGRESS_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<PlanProgress>;
+    if (!parsed || typeof parsed.planId !== 'string') return null;
+    return {
+      planId: parsed.planId,
+      startDate: typeof parsed.startDate === 'string' ? parsed.startDate : '',
+      completedDays: Array.isArray(parsed.completedDays)
+        ? parsed.completedDays.filter((d): d is number => typeof d === 'number')
+        : [],
+      completedChapters:
+        parsed.completedChapters && typeof parsed.completedChapters === 'object'
+          ? parsed.completedChapters
+          : {},
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function savePlanProgress(p: PlanProgress | null): void {
+  try {
+    if (p === null) {
+      localStorage.removeItem(PLAN_PROGRESS_KEY);
+    } else {
+      localStorage.setItem(PLAN_PROGRESS_KEY, JSON.stringify(p));
+    }
+  } catch {
+    // Storage unavailable (private mode / quota) — in-memory state still updates.
+  }
+}
+
+// ─── Academy progress (Academy + Home dashboard) ─────────────────────────────
+
+export interface AcademyProgress {
+  completedLessons: string[]; // lesson ids
+}
+
+const ACADEMY_PROGRESS_KEY = 'daily-walk-academy-progress';
+
+export function loadAcademyProgress(): AcademyProgress {
+  try {
+    const parsed = JSON.parse(
+      localStorage.getItem(ACADEMY_PROGRESS_KEY) ?? '{"completedLessons":[]}'
+    ) as Partial<AcademyProgress>;
+    return {
+      completedLessons: Array.isArray(parsed.completedLessons)
+        ? parsed.completedLessons.filter((id): id is string => typeof id === 'string')
+        : [],
+    };
+  } catch {
+    return { completedLessons: [] };
+  }
+}
+
+export function saveAcademyProgress(p: AcademyProgress): void {
+  try {
+    localStorage.setItem(ACADEMY_PROGRESS_KEY, JSON.stringify(p));
+  } catch {
+    // Storage unavailable — in-memory state still updates.
+  }
 }

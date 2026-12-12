@@ -215,8 +215,13 @@ export function PrayerHistoryView({ t, lang, onBack }: Props) {
 
       {/* Search */}
       <div className="search-box" style={{ maxWidth: '100%', marginBottom: 14 }}>
-        <Search size={18} />
-        <input value={search} onChange={e => setSearch(e.target.value)} placeholder={t.searchPrayers} />
+        <Search size={18} aria-hidden="true" />
+        <input
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+          placeholder={t.searchPrayers}
+          aria-label={t.searchPrayers}
+        />
       </div>
 
       {/* Create / edit form */}

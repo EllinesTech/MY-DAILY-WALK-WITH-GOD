@@ -1,9 +1,14 @@
-import { useEffect, useState } from 'react'
-import { BookOpen, Bookmark, ChevronRight, Heart, Music2, NotebookPen, Sparkles } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { BookOpen, Bookmark, ChevronRight, GraduationCap, Heart, ListChecks, Music2, NotebookPen, Sparkles } from 'lucide-react'
 import emblemSrc from '../../assets/logo-emblem.png'
 import { getAllVersesFlat, type FlatVerse } from '../../data/bible'
+import { academyCourses } from '../../data/academy/courses'
+import { readingPlanSchedules } from '../../data/plans/schedules'
 import { getDayOfYear, getTodaysDevotion } from '../../data/devotions/devotionService'
-import { loadDevotionProgress } from '../../storage'
+import {
+  loadAcademyProgress, loadDevotionProgress, loadPlanProgress,
+  type AcademyProgress, type DevotionProgress, type PlanProgress,
+} from '../../storage'
 import { pickDailyIndex, todayKey } from '../../utils/dailyVerse'
 import { formatDateLocale, todayLocal } from '../../utils/date'
 import type { SectionId } from '../../types'
@@ -53,14 +58,58 @@ function WordToCarry({ t, saved, toggleSaved }: { t: Record<string, string>; sav
   )
 }
 
+/** One live-progress row in the "Your journey" panel. Shows a CTA when there is nothing to report yet. */
+function JourneyRow({
+  t, icon, label, done, total, emptyText, ctaLabel, onCta,
+}: {
+  t: Record<string, string>
+  icon: React.ReactNode
+  label: string
+  done: number
+  total: number
+  emptyText: string
+  ctaLabel: string
+  onCta: () => void
+}) {
+  const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0
+  return (
+    <div className="journey-row">
+      <div className="journey-row-head">
+        {icon}
+        <b>{label}</b>
+        {done > 0 && total > 0 ? (
+          <span className="muted">{done} / {total}</span>
+        ) : null}
+      </div>
+      {done > 0 && total > 0 ? (
+        <>
+          <div className="progress-track"><span style={{ width: `${pct}%` }} /></div>
+          <button className="text-button" onClick={onCta}>{t.planContinue ?? 'Continue'} <ChevronRight size={14} /></button>
+        </>
+      ) : (
+        <>
+          <p className="subtext">{emptyText}</p>
+          <button className="text-button" onClick={onCta}>{ctaLabel} <ChevronRight size={14} /></button>
+        </>
+      )}
+    </div>
+  )
+}
+
 export function HomeView({ t, lang, saved, toggleSaved, setActive }: Props) {
   const todayLabel = formatDateLocale(todayLocal(), lang).toUpperCase()
-  const [progress, setProgress] = useState(() => loadDevotionProgress())
+  const [progress, setProgress] = useState<DevotionProgress>(() => loadDevotionProgress())
+  const [planProgress, setPlanProgress] = useState<PlanProgress | null>(() => loadPlanProgress())
+  const [academyProgress, setAcademyProgress] = useState<AcademyProgress>(() => loadAcademyProgress())
   const todayDayNum = getDayOfYear(new Date())
 
   useEffect(() => {
-    setProgress(loadDevotionProgress())
-    const refresh = () => setProgress(loadDevotionProgress())
+    const refresh = () => {
+      setProgress(loadDevotionProgress())
+      setPlanProgress(loadPlanProgress())
+      setAcademyProgress(loadAcademyProgress())
+    }
+    refresh()
     window.addEventListener('devotion-progress-changed', refresh)
     window.addEventListener('storage', refresh)
     window.addEventListener('focus', refresh)
@@ -72,6 +121,28 @@ export function HomeView({ t, lang, saved, toggleSaved, setActive }: Props) {
   }, [])
   const completedCount = progress.completedDays.length
   const todayDevotion = getTodaysDevotion()
+
+  // Active reading plan (storage-backed, never fabricated)
+  const activePlan = useMemo(
+    () => (planProgress ? readingPlanSchedules.find(p => p.id === planProgress.planId) : undefined),
+    [planProgress]
+  )
+  const planDone = activePlan && planProgress ? planProgress.completedDays.length : 0
+  const planTotal = activePlan?.durationDays ?? 0
+
+  // Academy lessons completed / total across all courses
+  const academyTotals = useMemo(() => {
+    const lessonIds = new Set<string>()
+    let total = 0
+    for (const course of academyCourses) {
+      for (const lesson of course.lessons) {
+        lessonIds.add(lesson.id)
+        total++
+      }
+    }
+    const done = academyProgress.completedLessons.filter(id => lessonIds.has(id)).length
+    return { done, total }
+  }, [academyProgress])
 
   const devotionTitle = todayDevotion ? todayDevotion.title : 'Walk with God, one day at a time'
   const devotionRef = todayDevotion ? todayDevotion.mainScripture.reference : 'Proverbs 3:5–6'
@@ -140,9 +211,39 @@ export function HomeView({ t, lang, saved, toggleSaved, setActive }: Props) {
               <span className="muted">{progress.currentStreak} {t.dayStreak ?? 'day streak'} 🔥</span>
             )}
           </div>
-          <div className="progress-number">{String(completedCount).padStart(2, '0')} <small>/ 365</small></div>
+          <div className="journey-list">
+            <JourneyRow
+              t={t}
+              icon={<Sparkles size={15} />}
+              label={t.dailyDevotion ?? 'Daily devotion'}
+              done={completedCount}
+              total={365}
+              emptyText={t.homeDevotionEmpty ?? 'Begin your first devotion today.'}
+              ctaLabel={t.beginDevotion ?? "Begin today's devotion"}
+              onCta={() => setActive('devotion')}
+            />
+            <JourneyRow
+              t={t}
+              icon={<ListChecks size={15} />}
+              label={t.readingPlans ?? 'Reading plans'}
+              done={planDone}
+              total={planTotal}
+              emptyText={t.homePlansEmpty ?? 'No reading plan started yet.'}
+              ctaLabel={t.homeStartPlan ?? 'Choose a reading plan'}
+              onCta={() => setActive('plans')}
+            />
+            <JourneyRow
+              t={t}
+              icon={<GraduationCap size={15} />}
+              label={t.bibleAcademy ?? 'Bible Academy'}
+              done={academyTotals.done}
+              total={academyTotals.total}
+              emptyText={t.homeAcademyEmpty ?? 'No lessons completed yet.'}
+              ctaLabel={t.academyStartCourse ?? 'Start Course'}
+              onCta={() => setActive('academy')}
+            />
+          </div>
           <p>{t.growCloserToGod ?? 'Every day is a new opportunity to grow closer to God.'}</p>
-          <div className="progress-track"><span style={{ width: `${(completedCount / 365) * 100}%` }} /></div>
           <small className="muted">
             {(t.dayOfWalk ?? 'Day {day} of your {year} walk')
               .replace('{day}', String(todayDayNum))

@@ -1,37 +1,9 @@
 import { useState } from 'react'
-import { BookOpen, CheckCircle, Circle } from 'lucide-react'
+import { BookOpen, CalendarDays, CheckCircle, Circle } from 'lucide-react'
 import { readingPlanSchedules } from '../../data/plans/schedules'
+import { loadPlanProgress, savePlanProgress, type PlanProgress } from '../../storage'
 import type { PlanSchedule } from '../../data/plans/types'
 import type { SectionId } from '../../types'
-
-// ─── localStorage helpers ────────────────────────────────────────────────────
-
-interface PlanProgress {
-  planId: string
-  startDate: string        // ISO date YYYY-MM-DD
-  completedDays: number[]  // list of completed day numbers
-  completedChapters: Record<number, string[]>  // dayNum -> ['Mark 1', ...]
-}
-
-const STORAGE_KEY = 'daily-walk-plan-progress'
-
-function loadProgress(): PlanProgress | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return null
-    return JSON.parse(raw) as PlanProgress
-  } catch {
-    return null
-  }
-}
-
-function saveProgress(p: PlanProgress | null): void {
-  if (p === null) {
-    localStorage.removeItem(STORAGE_KEY)
-  } else {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(p))
-  }
-}
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -60,7 +32,7 @@ interface Props {
 }
 
 export function PlansView({ t, setActive, navigateToBible }: Props) {
-  const [progress, setProgress] = useState<PlanProgress | null>(loadProgress)
+  const [progress, setProgress] = useState<PlanProgress | null>(loadPlanProgress)
 
   const activePlan: PlanSchedule | undefined = progress
     ? readingPlanSchedules.find(p => p.id === progress.planId)
@@ -74,13 +46,13 @@ export function PlansView({ t, setActive, navigateToBible }: Props) {
       completedDays: [],
       completedChapters: {},
     }
-    saveProgress(p)
+    savePlanProgress(p)
     setProgress(p)
   }
 
   // ── Cancel a plan ────────────────────────────────────────────────────────
   function cancelPlan() {
-    saveProgress(null)
+    savePlanProgress(null)
     setProgress(null)
   }
 
@@ -108,7 +80,7 @@ export function PlansView({ t, setActive, navigateToBible }: Props) {
       completedDays: newCompletedDays,
       completedChapters: { ...progress.completedChapters, [dayNum]: updated },
     }
-    saveProgress(next)
+    savePlanProgress(next)
     setProgress(next)
   }
 
@@ -247,10 +219,19 @@ export function PlansView({ t, setActive, navigateToBible }: Props) {
       <h1>{t.readingPlansHeading}</h1>
       <p className="subtext">{t.planChoosePlan}</p>
 
+      <div className="notice" role="status">
+        <CalendarDays size={15} />
+        {t.planChoosePlan}
+      </div>
+
       <div className="feature-grid" style={{ marginTop: '24px' }}>
         {readingPlanSchedules.map(plan => (
           <div className="panel" key={plan.id} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <span className="plan-duration-badge">{plan.durationDays} {plan.durationDays === 1 ? 'day' : 'days'}</span>
+            <span className="plan-duration-badge">
+              {plan.durationDays === 1
+                ? (t.planDurationDay ?? '1 day')
+                : (t.planDurationDays ?? '{n} days').replace('{n}', String(plan.durationDays))}
+            </span>
             <h3 style={{ margin: '4px 0 0', fontFamily: 'Playfair Display' }}>
               {t[plan.titleKey] ?? plan.titleKey}
             </h3>

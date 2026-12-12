@@ -33,7 +33,7 @@ export function PrayerView({ t, lang }: Props) {
           <History size={15} /> {t.myPrayerHistory}
         </button>
       </div>
-      <p className="subtext">You can come to God just as you are. There is no perfect formula.</p>
+      <p className="subtext">{t.prayerCentreSubtext ?? 'You can come to God just as you are. There is no perfect formula.'}</p>
 
       {!selectedTopic && (
         <>
@@ -67,7 +67,7 @@ export function PrayerView({ t, lang }: Props) {
             <label htmlFor="prayer">{t.myPrayer}</label>
             <textarea id="prayer" value={prayer} onChange={e => { setPrayer(e.target.value); setSavedMsg(false) }} placeholder={t.prayerPlaceholder} rows={6} />
             {savedMsg && (
-              <p className="subtext" style={{ color: 'var(--color-success, #16a34a)', marginBottom: 8 }}>
+              <p className="subtext" role="status" aria-live="polite" style={{ color: 'var(--color-success, #16a34a)', marginBottom: 8 }}>
                 {t.prayerSaved}
               </p>
             )}

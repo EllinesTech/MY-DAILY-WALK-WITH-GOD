@@ -138,6 +138,8 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   // ── Reader state ────────────────────────────────────────────────────────────
   const [verses, setVerses] = useState<VerseEntry[]>([])
   const [versesLoading, setVersesLoading] = useState(false)
+  const [versesError, setVersesError] = useState(false)
+  const [reloadNonce, setReloadNonce] = useState(0)
   const [activeVerseIndex, setActiveVerseIndex] = useState<number | null>(null)
   const [activeWordIndex, setActiveWordIndex] = useState<number | null>(null)
 
@@ -186,6 +188,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   useEffect(() => {
     let cancelled = false
     setVersesLoading(true)
+    setVersesError(false)
     setVerses([])
     setActiveVerseIndex(null)
     setActiveWordIndex(null)
@@ -201,12 +204,13 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     }).catch(() => {
       if (!cancelled) {
         setVerses([])
+        setVersesError(true)
         setVersesLoading(false)
         pendingVerseRef.current = null
       }
     })
     return () => { cancelled = true }
-  }, [selectedBook, selectedChapter, selectedVersion])
+  }, [selectedBook, selectedChapter, selectedVersion, reloadNonce])
 
   // ── Reload highlights when chapter changes ─────────────────────────────────
   useEffect(() => {
@@ -269,11 +273,16 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     if (searchTimerRef.current) clearTimeout(searchTimerRef.current)
     setSearchLoading(true)
     searchTimerRef.current = setTimeout(async () => {
-      const flat = await getAllVersesFlatByVersion(selectedVersion)
-      const q = searchQuery.trim().toLowerCase()
-      const results = flat.filter(v => v.text.toLowerCase().includes(q)).slice(0, 50)
-      setSearchResults(results)
-      setSearchLoading(false)
+      try {
+        const flat = await getAllVersesFlatByVersion(selectedVersion)
+        const q = searchQuery.trim().toLowerCase()
+        const results = flat.filter(v => v.text.toLowerCase().includes(q)).slice(0, 50)
+        setSearchResults(results)
+      } catch {
+        setSearchResults([])
+      } finally {
+        setSearchLoading(false)
+      }
     }, 300)
     return () => {
       if (searchTimerRef.current) clearTimeout(searchTimerRef.current)
@@ -338,7 +347,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     navigator.clipboard.writeText(text).then(() => {
       setToastMessage(t.copiedToClipboard ?? 'Verse copied to clipboard.')
     }).catch(() => {
-      setToastMessage(t.noResultsFor ?? 'Could not copy.')
+      setToastMessage(t.copyFailed ?? 'Could not copy.')
     })
   }
 
@@ -378,19 +387,19 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     <div className="br-layout">
       {/* Mobile drawer overlay */}
       {drawerOpen && (
-        <button className="br-scrim" onClick={() => setDrawerOpen(false)} aria-label="Close book list" />
+        <button className="br-scrim" onClick={() => setDrawerOpen(false)} aria-label={t.closeBookList ?? 'Close book list'} />
       )}
 
       {/* ── Left panel: book list ──────────────────────────────────────────── */}
       <aside className={`br-books-panel${drawerOpen ? ' br-books-panel--open' : ''}`}>
         <div className="br-books-header">
           <span className="br-panel-heading">{t.booksPanel ?? 'Books'}</span>
-          <button className="br-drawer-close" onClick={() => setDrawerOpen(false)} aria-label="Close">
+          <button className="br-drawer-close" onClick={() => setDrawerOpen(false)} aria-label={t.closeBookList ?? 'Close book list'}>
             <X size={16} />
           </button>
         </div>
         <div className="br-book-search">
-          <Search size={14} />
+          <Search size={14} aria-hidden="true" />
           <input
             value={bookSearch}
             onChange={e => setBookSearch(e.target.value)}
@@ -398,7 +407,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
             aria-label={t.searchBooks ?? 'Search books'}
           />
           {bookSearch && (
-            <button onClick={() => setBookSearch('')} aria-label="Clear">
+            <button onClick={() => setBookSearch('')} aria-label={t.clearSearch ?? 'Clear'}>
               <X size={12} />
             </button>
           )}
@@ -433,7 +442,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
         {/* Reader toolbar */}
         <div className="br-reader-toolbar">
           {/* Mobile: open drawer */}
-          <button className="br-hamburger" onClick={() => setDrawerOpen(true)} aria-label="Open book list">
+          <button className="br-hamburger" onClick={() => setDrawerOpen(true)} aria-label={t.openBookList ?? 'Open book list'}>
             <Menu size={20} />
           </button>
 
@@ -453,8 +462,8 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                   if (idx > 0) handleFontSize(FONT_SIZES[idx - 1])
                 }}
                 disabled={fontSize === 'small'}
-                aria-label="Decrease font size"
-                title="Smaller text"
+                aria-label={t.decreaseFontSize ?? 'Decrease font size'}
+                title={t.decreaseFontSize ?? 'Smaller text'}
               >
                 <Minus size={13} />
               </button>
@@ -466,8 +475,8 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                   if (idx < FONT_SIZES.length - 1) handleFontSize(FONT_SIZES[idx + 1])
                 }}
                 disabled={fontSize === 'xlarge'}
-                aria-label="Increase font size"
-                title="Larger text"
+                aria-label={t.increaseFontSize ?? 'Increase font size'}
+                title={t.increaseFontSize ?? 'Larger text'}
               >
                 <Plus size={13} />
               </button>
@@ -477,8 +486,8 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
             <button
               className={`br-toolbar-btn${searchMode ? ' br-toolbar-btn--active' : ''}`}
               onClick={() => { setSearchMode(s => !s); setSearchQuery(''); setSearchResults([]) }}
-              aria-label={searchMode ? 'Close search' : 'Search Bible'}
-              title="Search Bible"
+              aria-label={searchMode ? (t.closeSearch ?? 'Close search') : (t.searchBibleAction ?? 'Search Bible')}
+              title={t.searchBibleAction ?? 'Search Bible'}
             >
               <Search size={16} />
             </button>
@@ -547,14 +556,15 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder={t.bibleSearchInline ?? 'Search the Bible…'}
+                aria-label={t.bibleSearchInline ?? 'Search the Bible'}
               />
               {searchQuery && (
-                <button onClick={() => { setSearchQuery(''); setSearchResults([]) }} aria-label="Clear">
+                <button onClick={() => { setSearchQuery(''); setSearchResults([]) }} aria-label={t.clearSearch ?? 'Clear'}>
                   <X size={14} />
                 </button>
               )}
             </div>
-            {searchLoading && <p className="br-search-hint">{t.searchLoading ?? 'Searching…'}</p>}
+            {searchLoading && <p className="br-search-hint" role="status" aria-live="polite">{t.searchLoading ?? 'Searching…'}</p>}
             {!searchLoading && searchQuery.trim().length >= 2 && searchResults.length === 0 && (
               <p className="br-search-hint">{t.noResultsFor ?? 'No results for'} "{searchQuery}".</p>
             )}
@@ -592,7 +602,14 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
 
             {/* Verses */}
             {versesLoading ? (
-              <p className="br-loading">{t.loadingVerses ?? 'Loading…'}</p>
+              <p className="br-loading" role="status" aria-live="polite">{t.loadingVerses ?? 'Loading…'}</p>
+            ) : versesError ? (
+              <div className="br-error panel" role="alert">
+                <p className="subtext">{t.bibleLoadError ?? 'Could not load this chapter.'}</p>
+                <button className="secondary-button" onClick={() => setReloadNonce(n => n + 1)}>
+                  {t.retry ?? 'Retry'}
+                </button>
+              </div>
             ) : verses.length > 0 ? (
               <div className={`br-verses ${fontSizeClass}`}>
                 {verses.map((v, i) => (

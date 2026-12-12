@@ -9,11 +9,19 @@ function isIOS(): boolean {
   return /iPhone|iPad|iPod/.test(navigator.userAgent) && !(window as Window & { MSStream?: unknown }).MSStream
 }
 
-export function InstallBanner() {
+interface Props {
+  t: Record<string, string>
+}
+
+export function InstallBanner({ t }: Props) {
   const { canInstall, promptInstall, isInstalled } = usePWAInstall()
-  const [dismissed, setDismissed] = useState(
-    () => localStorage.getItem(DISMISSED_KEY) === '1'
-  )
+  const [dismissed, setDismissed] = useState(() => {
+    try {
+      return localStorage.getItem(DISMISSED_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
 
   const ios = isIOS()
   const showIOS = ios && !isInstalled && !dismissed
@@ -22,22 +30,26 @@ export function InstallBanner() {
   if (!showIOS && !showAndroid) return null
 
   function dismiss() {
-    localStorage.setItem(DISMISSED_KEY, '1')
+    try {
+      localStorage.setItem(DISMISSED_KEY, '1')
+    } catch {
+      // Storage unavailable — banner hides for this session only.
+    }
     setDismissed(true)
   }
 
   return (
-    <div className="install-banner" role="banner" aria-label="Install app">
-      <img src={logoEmblem} alt="Daily Walk" className="install-banner-icon" />
+    <div className="install-banner" role="banner" aria-label={t.installBannerLabel ?? 'Install app'}>
+      <img src={logoEmblem} alt="" className="install-banner-icon" />
       <div className="install-banner-text">
-        <strong className="install-banner-heading">Install Daily Walk</strong>
+        <strong className="install-banner-heading">{t.installBannerTitle ?? 'Install Daily Walk'}</strong>
         {showIOS ? (
           <span className="install-banner-sub">
-            Tap the Share button, then &ldquo;Add to Home Screen&rdquo;
+            {t.installBannerIos ?? 'Tap the Share button, then "Add to Home Screen"'}
           </span>
         ) : (
           <span className="install-banner-sub">
-            Add to your home screen for the best experience
+            {t.installBannerAndroid ?? 'Add to your home screen for the best experience'}
           </span>
         )}
       </div>
@@ -45,16 +57,15 @@ export function InstallBanner() {
         <button
           className="install-banner-btn"
           onClick={promptInstall}
-          aria-label="Install"
         >
           <Download size={14} />
-          Install
+          {t.installBannerInstall ?? 'Install'}
         </button>
       )}
       <button
         className="install-banner-dismiss"
         onClick={dismiss}
-        aria-label="Dismiss install banner"
+        aria-label={t.installBannerDismiss ?? 'Dismiss install banner'}
       >
         <X size={16} />
       </button>

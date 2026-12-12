@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Check, Search, X } from 'lucide-react'
+import { Check, NotebookPen, Search, X } from 'lucide-react'
 import { formatDateLocale, todayLocal } from '../../utils/date'
 import { saveJournalEntries } from '../../storage'
 import type { JournalEntry } from '../../types'
@@ -55,10 +55,20 @@ export function JournalView({ t, lang, journalEntries, setJournalEntries }: Prop
       <div className="journal-past">
         <h3 className="past-entries-heading">{t.pastEntries}</h3>
         <div className="search-box" style={{ maxWidth: '100%', marginBottom: 14 }}>
-          <Search size={18} />
-          <input value={journalSearch} onChange={e => setJournalSearch(e.target.value)} placeholder={t.searchEntries} />
+          <Search size={18} aria-hidden="true" />
+          <input
+            value={journalSearch}
+            onChange={e => setJournalSearch(e.target.value)}
+            placeholder={t.searchEntries}
+            aria-label={t.searchEntries}
+          />
         </div>
-        {filteredEntries.length === 0 && <p className="subtext">{t.noEntries}</p>}
+        {filteredEntries.length === 0 && (
+          <div className="notice" role="status">
+            <NotebookPen size={15} />
+            {t.noEntries}
+          </div>
+        )}
         {filteredEntries.map((entry, i) => (
           <div className="journal-entry-card" key={i}>
             <div className="journal-entry-head">

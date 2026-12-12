@@ -7,10 +7,11 @@ interface Props {
   setMobileOpen: (open: boolean) => void
   sidebar: ReactNode
   header: ReactNode
+  banner?: ReactNode
   children: ReactNode
 }
 
-export function AppShell({ dark, mobileOpen, setMobileOpen, sidebar, header, children }: Props) {
+export function AppShell({ dark, mobileOpen, setMobileOpen, sidebar, header, banner, children }: Props) {
   return (
     <div className={dark ? 'app-shell dark' : 'app-shell light'}>
       <div className="app-body">
@@ -21,6 +22,7 @@ export function AppShell({ dark, mobileOpen, setMobileOpen, sidebar, header, chi
         )}
 
         <main className="main-area">
+          {banner}
           {header}
           <div className="quiet-place-banner" aria-label="Welcome banner">
             <span className="quiet-place-title">Your quiet place</span>

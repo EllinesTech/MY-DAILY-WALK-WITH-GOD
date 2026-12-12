@@ -48,7 +48,7 @@ export function Sidebar({ active, mobileOpen, setActive, setMobileOpen, lang, ic
     <aside className={`sidebar ${mobileOpen ? 'open' : ''}`}>
       <div className="brand">
         <img src={wordmarkSrc} alt="My Daily Walk With God" className="brand-wordmark" />
-        <button className="close-mobile icon-button" onClick={() => setMobileOpen(false)} aria-label="Close menu">
+        <button className="close-mobile icon-button" onClick={() => setMobileOpen(false)} aria-label={t.closeMenu ?? 'Close menu'}>
           <X size={19} />
         </button>
       </div>
