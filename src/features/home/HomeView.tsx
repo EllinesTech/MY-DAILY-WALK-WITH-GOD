@@ -9,13 +9,14 @@ import { formatDateLocale, todayLocal } from '../../utils/date'
 import type { SectionId } from '../../types'
 
 interface Props {
+  t: Record<string, string>
   lang: string
   saved: string[]
   toggleSaved: (item: string) => void
   setActive: (id: SectionId) => void
 }
 
-function WordToCarry({ saved, toggleSaved }: { saved: string[]; toggleSaved: (item: string) => void }) {
+function WordToCarry({ t, saved, toggleSaved }: { t: Record<string, string>; saved: string[]; toggleSaved: (item: string) => void }) {
   const [verse, setVerse] = useState<FlatVerse | null>(null)
 
   useEffect(() => {
@@ -40,27 +41,25 @@ function WordToCarry({ saved, toggleSaved }: { saved: string[]; toggleSaved: (it
 
   return (
     <div className="panel verse-panel">
-      <div className="panel-head"><span className="eyebrow">WORD TO CARRY</span><Bookmark size={17} /></div>
+      <div className="panel-head"><span className="eyebrow">{t.wordToCarry ?? 'WORD TO CARRY'}</span><Bookmark size={17} /></div>
       <h3>"{text}"</h3>
       <p>{ref}</p>
       <div className="verse-panel-actions">
         <button className="text-button" onClick={() => toggleSaved(ref)}>
-          {saved.includes(ref) ? 'Saved to bookmarks ✓' : 'Save this verse'} <ChevronRight size={14} />
+          {saved.includes(ref) ? (t.savedToBookmarks ?? 'Saved to bookmarks ✓') : (t.saveThisVerse ?? 'Save this verse')} <ChevronRight size={14} />
         </button>
       </div>
     </div>
   )
 }
 
-export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
+export function HomeView({ t, lang, saved, toggleSaved, setActive }: Props) {
   const todayLabel = formatDateLocale(todayLocal(), lang).toUpperCase()
   const [progress, setProgress] = useState(() => loadDevotionProgress())
   const todayDayNum = getDayOfYear(new Date())
 
   useEffect(() => {
     setProgress(loadDevotionProgress())
-    // Re-read progress whenever it changes, even if this view stays
-    // mounted while the user completes a devotion elsewhere in the app.
     const refresh = () => setProgress(loadDevotionProgress())
     window.addEventListener('devotion-progress-changed', refresh)
     window.addEventListener('storage', refresh)
@@ -82,8 +81,8 @@ export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
       <section className="welcome-row">
         <div>
           <p className="eyebrow">{todayLabel}</p>
-          <h1>Make room for <em>God</em> today.</h1>
-          <p className="subtext">A little time in His Word can shape your whole day.</p>
+          <h1>{t.makeRoomForGod ?? 'Make room for God today.'}</h1>
+          <p className="subtext">{t.homeSubtext ?? 'A little time in His Word can shape your whole day.'}</p>
         </div>
         <div className="welcome-badge">
           <img src={emblemSrc} alt="" className="welcome-badge-emblem" />
@@ -92,12 +91,12 @@ export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
 
       <section className="hero-card">
         <div className="hero-content">
-          <span className="gold-label"><Sparkles size={13} /> TODAY'S DEVOTION</span>
+          <span className="gold-label"><Sparkles size={13} /> {t.todaysDevotion ?? "TODAY'S DEVOTION"}</span>
           <h2>{devotionTitle}</h2>
           <p className="hero-ref">{devotionRef}</p>
-          <p className="hero-copy">Trust God with the things you understand and the things you do not. Let Him guide your next step.</p>
+          <p className="hero-copy">{t.heroCopy ?? 'Trust God with the things you understand and the things you do not. Let Him guide your next step.'}</p>
           <button className="primary-button" onClick={() => setActive('devotion')}>
-            Begin today's devotion <ChevronRight size={16} />
+            {t.beginDevotion ?? "Begin today's devotion"} <ChevronRight size={16} />
           </button>
         </div>
         <div className="hero-art">
@@ -109,42 +108,46 @@ export function HomeView({ lang, saved, toggleSaved, setActive }: Props) {
       </section>
 
       <div className="section-title">
-        <div><p className="eyebrow">YOUR DAILY RHYTHM</p><h2>Spend time with God</h2></div>
-        <span className="muted">One step at a time</span>
+        <div><p className="eyebrow">{t.yourDailyRhythm ?? 'YOUR DAILY RHYTHM'}</p><h2>{t.spendTimeWithGod ?? 'Spend time with God'}</h2></div>
+        <span className="muted">{t.oneStepAtATime ?? 'One step at a time'}</span>
       </div>
 
       <section className="quick-grid">
         <button className="quick-card" onClick={() => setActive('bible')}>
           <div className="quick-icon amber"><BookOpen size={20} /></div>
-          <b>Read the Bible</b><span>Explore Scripture in simple English</span><ChevronRight size={16} />
+          <b>{t.readTheBible ?? 'Read the Bible'}</b><span>{t.readTheBibleDesc ?? 'Explore Scripture in simple English'}</span><ChevronRight size={16} />
         </button>
         <button className="quick-card" onClick={() => setActive('prayers')}>
           <div className="quick-icon rose"><Heart size={20} /></div>
-          <b>Prayer centre</b><span>Talk with God, honestly and freely</span><ChevronRight size={16} />
+          <b>{t.prayerCentre ?? 'Prayer centre'}</b><span>{t.prayerCentreDesc ?? 'Talk with God, honestly and freely'}</span><ChevronRight size={16} />
         </button>
         <button className="quick-card" onClick={() => setActive('hymns')}>
           <div className="quick-icon blue"><Music2 size={20} /></div>
-          <b>Hymns & worship</b><span>Give thanks through song</span><ChevronRight size={16} />
+          <b>{t.hymnsAndWorship ?? 'Hymns & worship'}</b><span>{t.hymnsAndWorshipDesc ?? 'Give thanks through song'}</span><ChevronRight size={16} />
         </button>
         <button className="quick-card" onClick={() => setActive('journal')}>
           <div className="quick-icon green"><NotebookPen size={20} /></div>
-          <b>My journal</b><span>Keep notes from your walk</span><ChevronRight size={16} />
+          <b>{t.myJournal ?? 'My journal'}</b><span>{t.myJournalDesc ?? 'Keep notes from your walk'}</span><ChevronRight size={16} />
         </button>
       </section>
 
       <section className="bottom-grid">
-        <WordToCarry saved={saved} toggleSaved={toggleSaved} />
+        <WordToCarry t={t} saved={saved} toggleSaved={toggleSaved} />
         <div className="panel progress-panel">
           <div className="panel-head">
-            <span className="eyebrow">YOUR JOURNEY</span>
+            <span className="eyebrow">{t.yourJourney ?? 'YOUR JOURNEY'}</span>
             {progress.currentStreak > 0 && (
-              <span className="muted">{progress.currentStreak} day streak 🔥</span>
+              <span className="muted">{progress.currentStreak} {t.dayStreak ?? 'day streak'} 🔥</span>
             )}
           </div>
           <div className="progress-number">{String(completedCount).padStart(2, '0')} <small>/ 365</small></div>
-          <p>Every day is a new opportunity to grow closer to God.</p>
+          <p>{t.growCloserToGod ?? 'Every day is a new opportunity to grow closer to God.'}</p>
           <div className="progress-track"><span style={{ width: `${(completedCount / 365) * 100}%` }} /></div>
-          <small className="muted">Day {todayDayNum} of your {new Date().getFullYear()} walk</small>
+          <small className="muted">
+            {(t.dayOfWalk ?? 'Day {day} of your {year} walk')
+              .replace('{day}', String(todayDayNum))
+              .replace('{year}', String(new Date().getFullYear()))}
+          </small>
         </div>
       </section>
     </div>

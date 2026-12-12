@@ -116,7 +116,7 @@ export function SearchView({ t, setActive, navigateToBible }: Props) {
 
   return (
     <div className="page narrow">
-      <p className="eyebrow">SEARCH</p>
+      <p className="eyebrow">{t.searchLabel ?? 'SEARCH'}</p>
       <h1>{t.bibleSearch ?? 'Bible Search'}</h1>
 
       {/* Search input */}

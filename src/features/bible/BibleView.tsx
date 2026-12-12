@@ -336,9 +336,9 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
     if (!verse) return
     const text = `${selectedBook} ${selectedChapter}:${verseNum} – ${verse.text}`
     navigator.clipboard.writeText(text).then(() => {
-      setToastMessage('Verse copied to clipboard.')
+      setToastMessage(t.copiedToClipboard ?? 'Verse copied to clipboard.')
     }).catch(() => {
-      setToastMessage('Could not copy.')
+      setToastMessage(t.noResultsFor ?? 'Could not copy.')
     })
   }
 
@@ -384,7 +384,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
       {/* ── Left panel: book list ──────────────────────────────────────────── */}
       <aside className={`br-books-panel${drawerOpen ? ' br-books-panel--open' : ''}`}>
         <div className="br-books-header">
-          <span className="br-panel-heading">Books</span>
+          <span className="br-panel-heading">{t.booksPanel ?? 'Books'}</span>
           <button className="br-drawer-close" onClick={() => setDrawerOpen(false)} aria-label="Close">
             <X size={16} />
           </button>
@@ -394,8 +394,8 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
           <input
             value={bookSearch}
             onChange={e => setBookSearch(e.target.value)}
-            placeholder="Search books…"
-            aria-label="Search books"
+            placeholder={t.searchBooks ?? 'Search books…'}
+            aria-label={t.searchBooks ?? 'Search books'}
           />
           {bookSearch && (
             <button onClick={() => setBookSearch('')} aria-label="Clear">
@@ -407,9 +407,12 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
           {(['Old Testament', 'New Testament'] as const).map(testament => {
             const group = filteredBooks.filter(b => b.testament === testament)
             if (group.length === 0) return null
+            const testamentLabel = testament === 'Old Testament'
+              ? (t.oldTestament ?? 'Old Testament')
+              : (t.newTestament ?? 'New Testament')
             return (
               <div key={testament}>
-                <p className="br-testament-label">{testament}</p>
+                <p className="br-testament-label">{testamentLabel}</p>
                 {group.map(book => (
                   <button
                     key={book.name}
@@ -437,7 +440,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
           {/* Current reference */}
           <span className="br-current-ref">
             <BookOpen size={14} />
-            {selectedBook} · Ch {selectedChapter}
+            {selectedBook} · {t.chapterOf ?? 'Ch'} {selectedChapter}
           </span>
 
           <div className="br-toolbar-right">
@@ -543,7 +546,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                 autoFocus
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Search the Bible… (e.g. &quot;love&quot;, &quot;grace&quot;)"
+                placeholder={t.bibleSearchInline ?? 'Search the Bible…'}
               />
               {searchQuery && (
                 <button onClick={() => { setSearchQuery(''); setSearchResults([]) }} aria-label="Clear">
@@ -551,13 +554,13 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                 </button>
               )}
             </div>
-            {searchLoading && <p className="br-search-hint">Searching…</p>}
+            {searchLoading && <p className="br-search-hint">{t.searchLoading ?? 'Searching…'}</p>}
             {!searchLoading && searchQuery.trim().length >= 2 && searchResults.length === 0 && (
-              <p className="br-search-hint">No results for "{searchQuery}".</p>
+              <p className="br-search-hint">{t.noResultsFor ?? 'No results for'} "{searchQuery}".</p>
             )}
             {searchResults.length > 0 && (
               <div className="br-search-results">
-                <p className="br-search-count">{searchResults.length === 50 ? 'Top 50' : searchResults.length} result{searchResults.length !== 1 ? 's' : ''}</p>
+                <p className="br-search-count">{searchResults.length === 50 ? (t.topResults ?? 'Top 50') : searchResults.length} {t.results ?? 'result'}{searchResults.length !== 1 ? 's' : ''}</p>
                 {searchResults.map(r => (
                   <button
                     key={`${r.book}-${r.chapter}-${r.verse}`}
@@ -574,7 +577,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
         ) : (
           /* ── Reading view ─────────────────────────────────────────────── */
           <div className="br-reader-content">
-            <h1 className="br-chapter-heading">{selectedBook} – Chapter {selectedChapter}</h1>
+            <h1 className="br-chapter-heading">{selectedBook} – {t.chapterList ?? 'Chapter'} {selectedChapter}</h1>
 
             {/* Audio player */}
             {verses.length > 0 && (
@@ -649,7 +652,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                 onClick={handlePrevChapter}
                 disabled={selectedChapter === 1 && selectedBook === books[0].name}
               >
-                <ChevronLeft size={15} /> Previous
+                <ChevronLeft size={15} /> {t.previousChapter ?? 'Previous'}
               </button>
               <span className="br-nav-counter">
                 {selectedChapter} / {totalChapters}
@@ -659,7 +662,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                 onClick={handleNextChapter}
                 disabled={selectedChapter === totalChapters && selectedBook === books[books.length - 1].name}
               >
-                Next <ChevronRight size={15} />
+                {t.nextChapter ?? 'Next'} <ChevronRight size={15} />
               </button>
             </div>
 
@@ -695,20 +698,20 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
             className="br-context-item"
             onClick={() => { copyVerse(contextMenu.verseNum); setContextMenu(null) }}
           >
-            <Copy size={13} /> Copy verse
+            <Copy size={13} /> {t.copiedToClipboard ?? 'Copy verse'}
           </button>
           <button
             className="br-context-item"
             onClick={() => { toggleVerseHighlight(contextMenu.verseNum); setContextMenu(null) }}
           >
             <Highlighter size={13} />
-            {highlightedVerses.has(contextMenu.verseNum) ? 'Remove highlight' : 'Highlight'}
+            {highlightedVerses.has(contextMenu.verseNum) ? (t.removeHighlight ?? 'Remove highlight') : (t.highlight ?? 'Highlight')}
           </button>
           <button
             className="br-context-item"
             onClick={() => { addVerseBookmark(contextMenu.verseNum); setContextMenu(null) }}
           >
-            <Bookmark size={13} /> Bookmark verse
+            <Bookmark size={13} /> {t.bookmarkVerse ?? 'Bookmark verse'}
           </button>
         </div>
       )}

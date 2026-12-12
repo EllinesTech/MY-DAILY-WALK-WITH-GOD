@@ -90,9 +90,9 @@ function App() {
   const renderView = () => {
     switch (active) {
       case 'home':
-        return <HomeView lang={lang} saved={saved} toggleSaved={toggleSaved} setActive={setActive} />
+        return <HomeView t={t} lang={lang} saved={saved} toggleSaved={toggleSaved} setActive={setActive} />
       case 'devotion':
-        return <DevotionView lang={lang} saved={saved} toggleSaved={toggleSaved} />
+        return <DevotionView t={t} lang={lang} saved={saved} toggleSaved={toggleSaved} />
       case 'bible':
         return (
           <BibleView
@@ -120,6 +120,7 @@ function App() {
         return (
           <BookmarksView
             t={t}
+            lang={lang}
             bookmarks={bookmarks}
             setBookmarks={handleSetBookmarks}
             setActive={setActive}

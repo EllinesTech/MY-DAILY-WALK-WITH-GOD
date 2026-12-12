@@ -5,12 +5,13 @@ import { markDevotionComplete, loadDevotionProgress } from '../../storage'
 import { formatDateLocale, todayLocal } from '../../utils/date'
 
 interface Props {
+  t: Record<string, string>
   lang: string
   saved: string[]
   toggleSaved: (item: string) => void
 }
 
-export function DevotionView({ lang, saved, toggleSaved }: Props) {
+export function DevotionView({ t, lang, saved, toggleSaved }: Props) {
   const todayDayNum = getDayOfYear(new Date())
   const [currentDay, setCurrentDay] = useState(todayDayNum)
   const [progress, setProgress] = useState(() => loadDevotionProgress())
@@ -21,6 +22,7 @@ export function DevotionView({ lang, saved, toggleSaved }: Props) {
 
   const isComplete = progress.completedDays.includes(currentDay)
   const todayLabel = formatDateLocale(todayLocal(), lang)
+  const devotionSaveKey = `Daily devotion · ${todayLabel}`
 
   function handleMarkComplete() {
     markDevotionComplete(currentDay)
@@ -30,10 +32,10 @@ export function DevotionView({ lang, saved, toggleSaved }: Props) {
   if (!devotion) {
     return (
       <div className="page narrow">
-        <p className="eyebrow">DAILY DEVOTION · {todayLabel.toUpperCase()}</p>
-        <h1>No devotion available</h1>
+        <p className="eyebrow">{t.devotionDailyEyebrow ?? 'DAILY DEVOTION'} · {todayLabel.toUpperCase()}</p>
+        <h1>{t.devotionNoAvailable ?? 'No devotion available'}</h1>
         <div className="panel reading-panel">
-          <p>Content for today is coming soon. Check back as more devotions are added.</p>
+          <p>{t.devotionComingSoon ?? 'Content for today is coming soon. Check back as more devotions are added.'}</p>
           <div className="divider" />
           <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1rem' }}>
             <button
@@ -41,14 +43,14 @@ export function DevotionView({ lang, saved, toggleSaved }: Props) {
               onClick={() => prevDevotion && setCurrentDay(prevDevotion.dayNumber)}
               disabled={prevDevotion === undefined}
             >
-              <ChevronLeft size={16} /> Previous
+              <ChevronLeft size={16} /> {t.devotionPrevious ?? 'Previous'}
             </button>
             <button
               className="secondary-button"
               onClick={() => nextDevotion && setCurrentDay(nextDevotion.dayNumber)}
               disabled={nextDevotion === undefined}
             >
-              Next <ChevronRight size={16} />
+              {t.devotionNext ?? 'Next'} <ChevronRight size={16} />
             </button>
           </div>
         </div>
@@ -58,19 +60,19 @@ export function DevotionView({ lang, saved, toggleSaved }: Props) {
 
   return (
     <div className="page narrow">
-      <p className="eyebrow">DAILY DEVOTION · {todayLabel.toUpperCase()}</p>
+      <p className="eyebrow">{t.devotionDailyEyebrow ?? 'DAILY DEVOTION'} · {todayLabel.toUpperCase()}</p>
       <h1>{devotion.title}</h1>
       <div className="panel reading-panel">
         <span className="gold-label">READ · {devotion.mainScripture.reference}</span>
         <p className="scripture">{devotion.mainScripture.text}</p>
         <div className="divider" />
-        <h3>Think about it</h3>
+        <h3>{t.devotionThinkAboutIt ?? 'Think about it'}</h3>
         <p>{devotion.reflection}</p>
         <div className="question-box">
-          <b>Reflect</b>
+          <b>{t.devotionReflect ?? 'Reflect'}</b>
           <p>{devotion.reflectionQuestions[0]}</p>
         </div>
-        <h3>Let us pray</h3>
+        <h3>{t.devotionLetUsPray ?? 'Let us pray'}</h3>
         <p>{devotion.prayer}</p>
         <div className="edition-note">
           <CalendarDays size={14} />
@@ -82,14 +84,14 @@ export function DevotionView({ lang, saved, toggleSaved }: Props) {
             onClick={() => prevDevotion && setCurrentDay(prevDevotion.dayNumber)}
             disabled={prevDevotion === undefined}
           >
-            <ChevronLeft size={16} /> Previous
+            <ChevronLeft size={16} /> {t.devotionPrevious ?? 'Previous'}
           </button>
           <button
             className="secondary-button"
             onClick={() => nextDevotion && setCurrentDay(nextDevotion.dayNumber)}
             disabled={nextDevotion === undefined}
           >
-            Next <ChevronRight size={16} />
+            {t.devotionNext ?? 'Next'} <ChevronRight size={16} />
           </button>
         </div>
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
@@ -98,13 +100,13 @@ export function DevotionView({ lang, saved, toggleSaved }: Props) {
             onClick={handleMarkComplete}
             disabled={isComplete}
           >
-            {isComplete ? 'Completed ✓' : 'Mark complete'} <CheckCircle size={15} />
+            {isComplete ? (t.devotionCompleted ?? 'Completed ✓') : (t.devotionMarkComplete ?? 'Mark complete')} <CheckCircle size={15} />
           </button>
           <button
             className="primary-button"
-            onClick={() => toggleSaved(`Daily devotion · ${todayLabel}`)}
+            onClick={() => toggleSaved(devotionSaveKey)}
           >
-            {saved.includes(`Daily devotion · ${todayLabel}`) ? 'Devotion saved ✓' : 'Save this devotion'} <Bookmark size={15} />
+            {saved.includes(devotionSaveKey) ? (t.devotionSaved ?? 'Devotion saved ✓') : (t.saveThisDevotion ?? 'Save this devotion')} <Bookmark size={15} />
           </button>
         </div>
       </div>

@@ -9,15 +9,15 @@ interface Props {
   toggleSaved: (item: string) => void
 }
 
-const CATEGORIES: { label: string; value: HymnCategory | 'All' }[] = [
-  { label: 'All', value: 'All' },
-  { label: 'Classic Hymns', value: 'Classic Hymns' },
-  { label: 'Praise & Worship', value: 'Praise & Worship' },
-  { label: 'Christmas', value: 'Christmas' },
-  { label: 'Easter & Resurrection', value: 'Easter & Resurrection' },
-  { label: 'Prayer', value: 'Prayer' },
-  { label: 'Comfort & Hope', value: 'Comfort & Hope' },
-  { label: 'Doxology & Benediction', value: 'Doxology & Benediction' },
+const CATEGORY_KEYS: { labelKey: string; value: HymnCategory | 'All' }[] = [
+  { labelKey: 'hymnCatAll', value: 'All' },
+  { labelKey: 'hymnCatClassic', value: 'Classic Hymns' },
+  { labelKey: 'hymnCatPraise', value: 'Praise & Worship' },
+  { labelKey: 'hymnCatChristmas', value: 'Christmas' },
+  { labelKey: 'hymnCatEaster', value: 'Easter & Resurrection' },
+  { labelKey: 'hymnCatPrayer', value: 'Prayer' },
+  { labelKey: 'hymnCatComfort', value: 'Comfort & Hope' },
+  { labelKey: 'hymnCatDoxology', value: 'Doxology & Benediction' },
 ]
 
 type FontSize = 'sm' | 'md' | 'lg'
@@ -85,11 +85,11 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
     return (
       <div className="page narrow">
         <button className="back-button" onClick={() => setSelected(null)}>
-          <ArrowLeft size={14} /> Back to hymns
+          <ArrowLeft size={14} /> {t.hymnBackToHymns ?? 'Back to hymns'}
         </button>
 
         <div className={`hymn-font-${fontSize}`}>
-          <p className="eyebrow">WORSHIP &amp; PRAISE</p>
+          <p className="eyebrow">{t.hymnWorshipAndPraise ?? 'WORSHIP & PRAISE'}</p>
           <h1 className="hymn-title-font">{selected.title}</h1>
 
           <div className="hymn-detail-meta">
@@ -107,7 +107,7 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
 
           <div className="hymn-controls-row">
             <div className="hymn-font-controls">
-              <span className="hymn-controls-label">Text size</span>
+              <span className="hymn-controls-label">{t.hymnTextSize ?? 'Text size'}</span>
               {(['sm', 'md', 'lg'] as FontSize[]).map(s => (
                 <button
                   key={s}
@@ -123,18 +123,18 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
               <button
                 className="icon-button hymn-heart-btn"
                 onClick={() => toggleSaved(selected.id)}
-                aria-label={isSaved ? 'Remove from saved' : 'Save hymn'}
+                aria-label={isSaved ? (t.hymnRemoveSaved ?? 'Remove from saved') : (t.hymnSave ?? 'Save hymn')}
               >
                 <Heart size={18} fill={isSaved ? 'currentColor' : 'none'} />
               </button>
               <button
                 className="icon-button"
                 onClick={() => handleShare(selected)}
-                aria-label="Copy lyrics to clipboard"
-                title={copied ? 'Copied!' : 'Copy lyrics'}
+                aria-label={t.hymnCopyLyrics ?? 'Copy lyrics to clipboard'}
+                title={copied ? (t.hymnCopied ?? 'Copied!') : (t.hymnCopyLyrics ?? 'Copy lyrics')}
               >
                 <Share2 size={18} />
-                {copied && <span className="hymn-copied-toast">Copied!</span>}
+                {copied && <span className="hymn-copied-toast">{t.hymnCopied ?? 'Copied!'}</span>}
               </button>
             </div>
           </div>
@@ -154,31 +154,35 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
     )
   }
 
+  const countText = filtered.length === 1
+    ? (t.hymnCountSingular ?? '1 hymn')
+    : (t.hymnCount ?? '{count} hymns').replace('{count}', String(filtered.length))
+
   return (
     <div className="page narrow">
-      <p className="eyebrow">WORSHIP &amp; PRAISE</p>
+      <p className="eyebrow">{t.hymnWorshipAndPraise ?? 'WORSHIP & PRAISE'}</p>
       <h1>{t.hymnsAndWorship ?? 'Hymns and Worship'}</h1>
-      <p className="subtext">{filtered.length} hymn{filtered.length !== 1 ? 's' : ''}</p>
+      <p className="subtext">{countText}</p>
 
       <div className="search-box">
         <Search size={15} />
         <input
           type="search"
-          placeholder="Search by title, author or theme…"
+          placeholder={t.hymnSearchPlaceholder ?? 'Search by title, author or theme…'}
           value={query}
           onChange={e => setQuery(e.target.value)}
-          aria-label="Search hymns"
+          aria-label={t.hymnSearchPlaceholder ?? 'Search hymns'}
         />
       </div>
 
       <div className="hymn-filter-pills">
-        {CATEGORIES.map(cat => (
+        {CATEGORY_KEYS.map(cat => (
           <button
             key={cat.value}
             className={`hymn-filter-pill${category === cat.value ? ' active' : ''}`}
             onClick={() => setCategory(cat.value)}
           >
-            {cat.label}
+            {t[cat.labelKey] ?? cat.value}
           </button>
         ))}
       </div>
@@ -186,7 +190,7 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
       <div className="list-panel" style={{ marginTop: 16 }}>
         {filtered.length === 0 && (
           <p style={{ padding: '20px 0', color: 'var(--muted)', fontSize: 13, textAlign: 'center' }}>
-            No hymns match your search.
+            {t.hymnSearchNoResults ?? 'No hymns match your search.'}
           </p>
         )}
         {filtered.map(h => (
@@ -206,7 +210,7 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
             <button
               className="icon-button"
               onClick={e => { e.stopPropagation(); toggleSaved(h.id) }}
-              aria-label={saved.includes(h.id) ? 'Remove from saved' : 'Save hymn'}
+              aria-label={saved.includes(h.id) ? (t.hymnRemoveSaved ?? 'Remove from saved') : (t.hymnSave ?? 'Save hymn')}
             >
               <Heart size={16} fill={saved.includes(h.id) ? 'currentColor' : 'none'} />
             </button>

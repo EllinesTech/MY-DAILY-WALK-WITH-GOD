@@ -49,14 +49,14 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
         const data = JSON.parse(ev.target?.result as string) as Record<string, string>
         const keys = Object.keys(data).filter(k => k.startsWith('daily-walk-'))
         if (keys.length === 0) {
-          setToastMessage('No Daily Walk data found in that file.')
+          setToastMessage(t.noDataFile ?? 'No Daily Walk data found in that file.')
           return
         }
         setPendingData(data)
         setPendingKeyCount(keys.length)
         setImportState('pending')
       } catch {
-        setToastMessage('Could not read that file. Please choose a valid backup JSON.')
+        setToastMessage(t.badFile ?? 'Could not read that file. Please choose a valid backup JSON.')
       }
     }
     reader.readAsText(file)
@@ -70,7 +70,7 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
     keys.forEach(k => localStorage.setItem(k, pendingData[k]))
     setPendingData(null)
     setImportState('done')
-    setToastMessage('Data restored. Reload the page to see all changes.')
+    setToastMessage(t.importSuccess ?? 'Data restored. Reload the page to see all changes.')
   }
 
   const cancelImport = () => {
@@ -114,7 +114,7 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
 
         {/* Export */}
         <div>
-          <div><b>{t.exportData}</b><small>Download all your prayers, notes and journal entries as a JSON file.</small></div>
+          <div><b>{t.exportData}</b><small>{t.exportDesc ?? 'Download all your prayers, notes and journal entries as a JSON file.'}</small></div>
           <button className="secondary-button" onClick={exportData}>
             <Download size={14} /> {t.exportData}
           </button>
@@ -122,7 +122,7 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
 
         {/* Import */}
         <div>
-          <div><b>{t.importData}</b><small>Restore a previous backup. Existing data will be overwritten.</small></div>
+          <div><b>{t.importData}</b><small>{t.importDesc ?? 'Restore a previous backup. Existing data will be overwritten.'}</small></div>
           {importState === 'idle' || importState === 'done' ? (
             <label className="secondary-button import-label">
               <Upload size={14} /> {t.importData}

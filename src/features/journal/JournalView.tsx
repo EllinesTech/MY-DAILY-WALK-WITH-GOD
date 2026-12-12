@@ -11,11 +11,6 @@ interface Props {
   setJournalEntries: (entries: JournalEntry[]) => void
 }
 
-function formatDate(iso: string) {
-  const d = new Date(iso)
-  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })
-}
-
 export function JournalView({ t, lang, journalEntries, setJournalEntries }: Props) {
   const [journal, setJournal] = useState(localStorage.getItem('daily-walk-journal') ?? '')
   const [journalSearch, setJournalSearch] = useState('')
@@ -46,8 +41,8 @@ export function JournalView({ t, lang, journalEntries, setJournalEntries }: Prop
   return (
     <div className="page narrow">
       <p className="eyebrow">{t.eyebrowJournal}</p>
-      <h1>My spiritual journal</h1>
-      <p className="subtext">Capture what you are learning, what you are thankful for, and what you want to pray about.</p>
+      <h1>{t.myJournalTitle ?? 'My spiritual journal'}</h1>
+      <p className="subtext">{t.myJournalSubtext ?? 'Capture what you are learning, what you are thankful for, and what you want to pray about.'}</p>
       <div className="panel editor-panel">
         <div className="journal-date-header">{todayLabel}</div>
         <label htmlFor="journal">{t.todayEntry}</label>
@@ -67,7 +62,7 @@ export function JournalView({ t, lang, journalEntries, setJournalEntries }: Prop
         {filteredEntries.map((entry, i) => (
           <div className="journal-entry-card" key={i}>
             <div className="journal-entry-head">
-              <span className="journal-entry-date">{formatDate(entry.date)}</span>
+              <span className="journal-entry-date">{formatDateLocale(new Date(entry.date), lang)}</span>
               <button className="text-button delete-btn" onClick={() => deleteJournalEntry(journalEntries.indexOf(entry))} aria-label={t.deleteEntry}>
                 <X size={14} /> {t.deleteEntry}
               </button>
