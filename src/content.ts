@@ -30,11 +30,6 @@ export const devotion = {
 }
 
 
-export const prayerTopics = [
-  'Thanksgiving', 'Guidance and wisdom', 'Family and friends', 'Forgiveness', 'Healing and comfort',
-  'Work and provision', 'Fear and difficult times', 'Peace before sleep', 'Praying for others'
-]
-
 export const books: { name: string; testament: string; chapters: number }[] = [
   // Old Testament — 39 books
   { name: 'Genesis', testament: 'Old Testament', chapters: 50 },

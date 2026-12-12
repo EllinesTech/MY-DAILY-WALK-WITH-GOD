@@ -93,7 +93,7 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
           <h1 className="hymn-title-font">{selected.title}</h1>
 
           <div className="hymn-detail-meta">
-            <span className="hymn-category-badge">{selected.category}</span>
+            <span className="hymn-category-badge">{t[CATEGORY_KEYS.find(c => c.value === selected.category)?.labelKey ?? ''] ?? selected.category}</span>
             {selected.year > 0 && (
               <span className="hymn-meta-item">{selected.author} · {selected.year}</span>
             )}
@@ -142,7 +142,7 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
           <div className="hymn-verses">
             {selected.verses.map((verse, i) => (
               <div key={i} className="hymn-verse-card">
-                <span className="hymn-verse-label">{verse.label}</span>
+                <span className="hymn-verse-label">{`${t.hymnVerseLabel ?? 'Verse'} ${i + 1}`}</span>
                 <p className="hymn-verse-lines hymn-title-font">
                   {verse.lines.join('\n')}
                 </p>
@@ -212,7 +212,7 @@ export function HymnsView({ t, saved, toggleSaved }: Props) {
               <b>{h.title}</b>
               <small>
                 {h.author}{h.year > 0 ? ` · ${h.year}` : ''}
-                <span className="hymn-category-badge" style={{ marginLeft: 8 }}>{h.category}</span>
+                <span className="hymn-category-badge" style={{ marginLeft: 8 }}>{t[CATEGORY_KEYS.find(c => c.value === h.category)?.labelKey ?? ''] ?? h.category}</span>
               </small>
             </div>
             <button

@@ -1,0 +1,5 @@
+- Added `search` SectionId (lucide `Search` icon) between bible and plans in nav; renderView placeholder `<div>Search coming in next run</div>`.
+- Added ~90 i18n keys (en + sw, identical key sets) for devotion, search, plans, hymns, academy, and prayer history in `src/data/i18n.ts`.
+- Created type stubs: `src/data/devotions/types.ts` (DevotionEntry), `src/data/hymns/types.ts` (Hymn), `src/data/plans/types.ts` (PlanSchedule), `src/data/academy/types.ts` (QuizQuestion/AcademyLesson/AcademyCourse).
+- Added 7 localStorage load/save pairs in `src/storage/index.ts` (prayer history, prayer requests, plan progress, devotion completed, hymn favorites, academy progress, recent searches) with new payload types in `src/types/index.ts`.
+- Extended `src/test/storage.test.ts` with 21 new tests (absent key, corrupted JSON, roundtrip per helper); `npx tsc -b` exit 0, `npx vitest run` 85/85 passed.

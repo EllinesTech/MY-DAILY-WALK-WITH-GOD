@@ -19,7 +19,7 @@ export function AppShell({ dark, mobileOpen, setMobileOpen, sidebar, header, ban
         {sidebar}
 
         {mobileOpen && (
-          <button className="scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation" />
+          <button className="scrim" onClick={() => setMobileOpen(false)} aria-label={t.closeMenu ?? 'Close navigation'} />
         )}
 
         <main className="main-area">

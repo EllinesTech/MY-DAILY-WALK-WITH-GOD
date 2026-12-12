@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { ChevronRight, Heart, History } from 'lucide-react'
-import { prayerTopics } from '../../content'
 import { allPrayerTopics } from '../../data/prayers'
 import type { PrayerTopic } from '../../types/prayer'
 import { PrayerDetail } from './PrayerDetail'
@@ -56,13 +55,6 @@ export function PrayerView({ t, lang }: Props) {
 
       {!selectedTopic && (
         <>
-          <div className="topic-grid">
-            {prayerTopics.map(topic => (
-              <button className="topic-chip" key={topic} onClick={() => setPrayer(topic)}>
-                <Heart size={15} />{topic}
-              </button>
-            ))}
-          </div>
           <div className="panel editor-panel">
             <label htmlFor="prayer">{t.myPrayer}</label>
             <textarea id="prayer" value={prayer} onChange={e => { setPrayer(e.target.value); setSavedMsg(false) }} placeholder={t.prayerPlaceholder} rows={6} />

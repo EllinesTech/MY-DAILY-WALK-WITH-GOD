@@ -16,10 +16,27 @@ interface Props {
   onBack: () => void
 }
 
-const PRAYER_CATEGORIES = [
-  'Thanksgiving', 'Worship', 'Health and Healing', 'Protection', 'Deliverance',
-  'Family', 'Marriage', 'Children', 'Finances', 'Guidance', 'Salvation',
-  'Repentance', 'Other',
+const PRAYER_CATEGORIES: { value: string; labelKey: string }[] = [
+  { value: 'Thanksgiving', labelKey: 'prayCatThanksgiving' },
+  { value: 'Worship', labelKey: 'prayCatWorship' },
+  { value: 'Health and Healing', labelKey: 'prayCatHealthHealing' },
+  { value: 'Protection', labelKey: 'prayCatProtection' },
+  { value: 'Deliverance', labelKey: 'prayCatDeliverance' },
+  { value: 'Family', labelKey: 'prayCatFamily' },
+  { value: 'Marriage', labelKey: 'prayCatMarriage' },
+  { value: 'Children', labelKey: 'prayCatChildren' },
+  { value: 'Finances', labelKey: 'prayCatFinances' },
+  { value: 'Guidance', labelKey: 'prayCatGuidance' },
+  { value: 'Salvation', labelKey: 'prayCatSalvation' },
+  { value: 'Praise', labelKey: 'prayCatPraise' },
+  { value: 'Comfort', labelKey: 'prayCatComfort' },
+  { value: 'Strength', labelKey: 'prayCatStrength' },
+  { value: 'Peace', labelKey: 'prayCatPeace' },
+  { value: 'Wisdom', labelKey: 'prayCatWisdom' },
+  { value: 'Gratitude', labelKey: 'prayCatGratitude' },
+  { value: 'Repentance', labelKey: 'prayCatRepentance' },
+  { value: 'Mission', labelKey: 'prayCatMission' },
+  { value: 'General', labelKey: 'prayCatGeneral' },
 ]
 
 type Tab = 'ALL' | 'PENDING' | 'ANSWERED' | 'ARCHIVED'
@@ -41,7 +58,7 @@ interface FormState {
 const emptyForm = (): FormState => ({
   title: '',
   body: '',
-  category: PRAYER_CATEGORIES[0],
+  category: PRAYER_CATEGORIES[0].value,
   tags: '',
   notes: '',
 })
@@ -257,7 +274,7 @@ export function PrayerHistoryView({ t, lang, onBack }: Props) {
             onChange={e => setForm({ ...form, category: e.target.value })}
             style={{ width: '100%', marginBottom: 10 }}
           >
-            {PRAYER_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+          {PRAYER_CATEGORIES.map(c => <option key={c.value} value={c.value}>{t[c.labelKey] ?? c.value}</option>)}
           </select>
           <label htmlFor="prayer-tags">{t.tags}</label>
           <input
@@ -345,7 +362,7 @@ export function PrayerHistoryView({ t, lang, onBack }: Props) {
                   padding: '2px 10px', borderRadius: '999px', fontSize: '0.75rem',
                   background: 'var(--color-surface-alt, #f0f0f0)', color: 'var(--color-muted, #555)',
                 }}>
-                  {r.category}
+                  {t[PRAYER_CATEGORIES.find(c => c.value === r.category)?.labelKey ?? ''] ?? r.category}
                 </span>
                 {r.dateAnswered && (
                   <span className="subtext" style={{ fontSize: '0.75rem', margin: 0 }}>

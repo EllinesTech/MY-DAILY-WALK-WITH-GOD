@@ -68,22 +68,42 @@ export function DevotionView({ t, lang, saved, toggleSaved, initialDay }: Props)
     )
   }
 
+  const title = lang === 'sw' && devotion.titleKiswahili ? devotion.titleKiswahili : devotion.title
+  const reflection = lang === 'sw' && devotion.reflectionKiswahili ? devotion.reflectionKiswahili : devotion.reflection
+  const practicalApplication = lang === 'sw' && devotion.practicalApplicationKiswahili ? devotion.practicalApplicationKiswahili : devotion.practicalApplication
+  const prayer = lang === 'sw' && devotion.prayerKiswahili ? devotion.prayerKiswahili : devotion.prayer
+  const reflectionQuestion = lang === 'sw' && devotion.reflectionQuestionsKiswahili?.[0] ? devotion.reflectionQuestionsKiswahili[0] : devotion.reflectionQuestions[0]
+
   return (
     <div className="page narrow">
       <p className="eyebrow">{t.devotionDailyEyebrow ?? 'DAILY DEVOTION'} · {todayLabel.toUpperCase()}</p>
-      <h1>{devotion.title}</h1>
+      <h1>{title}</h1>
       <div className="panel reading-panel">
         <span className="gold-label">READ · {devotion.mainScripture.reference}</span>
         <p className="scripture">{devotion.mainScripture.text}</p>
+        {devotion.supportingScriptures && devotion.supportingScriptures.length > 0 && (
+          <div style={{ marginTop: '0.5rem' }}>
+            <b style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              {t.devotionSupportingScriptures ?? 'Supporting scriptures'}
+            </b>
+            <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.25rem' }}>
+              {devotion.supportingScriptures.map(s => (
+                <li key={s.reference} style={{ fontSize: '0.9rem' }}>{s.reference}</li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="divider" />
         <h3>{t.devotionThinkAboutIt ?? 'Think about it'}</h3>
-        <p>{devotion.reflection}</p>
+        <p>{reflection}</p>
         <div className="question-box">
           <b>{t.devotionReflect ?? 'Reflect'}</b>
-          <p>{devotion.reflectionQuestions[0]}</p>
+          <p>{reflectionQuestion}</p>
         </div>
+        <h3>{t.devotionApplication ?? 'Practical application'}</h3>
+        <p>{practicalApplication}</p>
         <h3>{t.devotionLetUsPray ?? 'Let us pray'}</h3>
-        <p>{devotion.prayer}</p>
+        <p>{prayer}</p>
         <div className="edition-note">
           <CalendarDays size={14} />
           <span>Day {devotion.dayNumber} · {devotion.monthTheme}</span>

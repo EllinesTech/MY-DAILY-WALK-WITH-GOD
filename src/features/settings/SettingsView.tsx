@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
-import { CalendarDays, CircleHelp, Download, ShieldCheck, Upload } from 'lucide-react'
-import { devotion } from '../../content'
+import { CircleHelp, Download, ShieldCheck, Upload } from 'lucide-react'
 import { collectBackupData, applyBackupData, isAppStorageKey } from '../../storage'
 import type { Lang } from '../../types'
 import { Toast } from '../../components/ui/Toast'
@@ -23,6 +22,8 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
   const [pendingData, setPendingData] = useState<Record<string, unknown> | null>(null)
   const [pendingKeyCount, setPendingKeyCount] = useState(0)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
+  const [privacyOpen, setPrivacyOpen] = useState(false)
+  const [helpOpen, setHelpOpen] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const exportData = () => {
@@ -154,21 +155,55 @@ export function SettingsView({ t, dark, setDark, lang, changeLang, fontSize, cha
         </div>
 
         {/* Privacy */}
-        <div><div><b>{t.privacy}</b><small>{t.privacyDesc}</small></div><ShieldCheck /></div>
-
-        {/* Annual editions */}
         <div>
-          <div>
-            <b>{t.annualEditions}</b>
-            <small>{devotion.editionLabel} · {devotion.edition}</small>
-            <small style={{ marginTop: 4 }}>{t.annualEditionsDesc}</small>
-          </div>
-          <CalendarDays />
+          <div><b>{t.privacy}</b><small>{t.privacyDesc}</small></div>
+          <button className="secondary-button" onClick={() => setPrivacyOpen(true)}>
+            <ShieldCheck size={14} /> {t.privacy}
+          </button>
         </div>
 
         {/* Help */}
-        <div><div><b>{t.helpAndGuidance}</b><small>{t.helpAndGuidanceDesc}</small></div><CircleHelp /></div>
+        <div>
+          <div><b>{t.helpAndGuidance}</b><small>{t.helpAndGuidanceDesc}</small></div>
+          <button className="secondary-button" onClick={() => setHelpOpen(true)}>
+            <CircleHelp size={14} /> {t.helpAndGuidance}
+          </button>
+        </div>
       </div>
+
+      {/* Privacy modal */}
+      {privacyOpen && (
+        <div className="modal-overlay" role="dialog" aria-modal="true" aria-label={t.privacy}>
+          <div className="modal-panel">
+            <div className="modal-header">
+              <b>{t.privacy}</b>
+              <button className="icon-button" onClick={() => setPrivacyOpen(false)} aria-label={t.dialogClose ?? 'Close'}>✕</button>
+            </div>
+            <p>{t.privacyBodyLocal}</p>
+            <p>{t.privacyBodyServer}</p>
+            <p>{t.privacyBodyExport}</p>
+            <button className="primary-button" onClick={() => setPrivacyOpen(false)}>{t.dialogClose ?? 'Close'}</button>
+          </div>
+        </div>
+      )}
+
+      {/* Help modal */}
+      {helpOpen && (
+        <div className="modal-overlay" role="dialog" aria-modal="true" aria-label={t.helpAndGuidance}>
+          <div className="modal-panel">
+            <div className="modal-header">
+              <b>{t.helpAndGuidance}</b>
+              <button className="icon-button" onClick={() => setHelpOpen(false)} aria-label={t.dialogClose ?? 'Close'}>✕</button>
+            </div>
+            <p><b>{t.holyBible ?? 'Holy Bible'}:</b> {t.helpHowToBible}</p>
+            <p><b>{t.dailyDevotion ?? 'Daily devotion'}:</b> {t.helpHowToDevotion}</p>
+            <p><b>{t.readingPlans ?? 'Reading plans'}:</b> {t.helpHowToPlans}</p>
+            <p><b>{t.prayerCentre ?? 'Prayer centre'}:</b> {t.helpHowToPrayers}</p>
+            <p><b>{t.bibleAcademy ?? 'Bible Academy'}:</b> {t.helpHowToAcademy}</p>
+            <button className="primary-button" onClick={() => setHelpOpen(false)}>{t.dialogClose ?? 'Close'}</button>
+          </div>
+        </div>
+      )}
       <Toast message={toastMessage} onDismiss={() => setToastMessage(null)} />
     </div>
   )

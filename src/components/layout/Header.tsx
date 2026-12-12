@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { ChevronRight, Menu, Moon, Sun } from 'lucide-react'
 import wordmarkSrc from '../../assets/logo-wordmark.png'
 import { I18N } from '../../data/i18n'
@@ -13,6 +14,13 @@ interface Props {
 
 export function Header({ active, dark, setDark, setMobileOpen, lang }: Props) {
   const t = I18N[lang]
+  const [swReady, setSwReady] = useState(false)
+
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.ready.then(() => setSwReady(true)).catch(() => {/* ignore */})
+    }
+  }, [])
 
   const sectionLabel = (id: SectionId): string => {
     const map: Record<SectionId, string> = {
@@ -44,7 +52,7 @@ export function Header({ active, dark, setDark, setMobileOpen, lang }: Props) {
         <span>{sectionLabel(active).toUpperCase()}</span>
       </div>
       <div className="top-actions">
-        <span className="offline"><span /> {t.offlineReady}</span>
+        <span className="offline" style={{ display: swReady ? undefined : 'none' }}><span /> {t.offlineReady}</span>
         <button className="icon-button" onClick={() => setDark(!dark)} aria-label={t.toggleTheme ?? 'Toggle theme'}>
           {dark ? <Sun size={18} /> : <Moon size={18} />}
         </button>

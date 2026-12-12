@@ -359,6 +359,32 @@ export const I18N = {
     footerCredit: 'Built by',
     editionBadge: 'EDITION 2026 · FOUNDATION',
     todayVerseLabel: "Today's Verse · ",
+    // Devotion (additional)
+    devotionApplication: 'Practical application',
+    devotionSupportingScriptures: 'Supporting scriptures',
+    // Hymns (additional)
+    hymnVerseLabel: 'Verse',
+    // Prayer categories
+    prayCatThanksgiving: 'Thanksgiving',
+    prayCatWorship: 'Worship',
+    prayCatHealthHealing: 'Health and Healing',
+    prayCatProtection: 'Protection',
+    prayCatDeliverance: 'Deliverance',
+    prayCatFamily: 'Family',
+    prayCatMarriage: 'Marriage',
+    prayCatChildren: 'Children',
+    prayCatFinances: 'Finances',
+    prayCatGuidance: 'Guidance',
+    prayCatSalvation: 'Salvation',
+    prayCatPraise: 'Praise',
+    prayCatComfort: 'Comfort',
+    prayCatStrength: 'Strength',
+    prayCatPeace: 'Peace',
+    prayCatWisdom: 'Wisdom',
+    prayCatGratitude: 'Gratitude',
+    prayCatRepentance: 'Repentance',
+    prayCatMission: 'Mission',
+    prayCatGeneral: 'General',
   },
   sw: {
     // Nav groups
@@ -716,6 +742,34 @@ export const I18N = {
     footerCredit: 'Imejengwa na',
     editionBadge: 'TOLEO 2026 · MSINGI',
     todayVerseLabel: 'Andiko la Leo · ',
+    // Devotion (additional)
+    devotionApplication: 'Matumizi ya vitendo',
+    devotionSupportingScriptures: 'Maandiko ya msaada',
+    // Hymns (additional)
+    hymnVerseLabel: 'Ubeti',
+    // Prayer categories
+    prayCatThanksgiving: 'Shukrani',
+    prayCatWorship: 'Ibada',
+    prayCatHealthHealing: 'Afya na Uponyaji',
+    prayCatProtection: 'Ulinzi',
+    prayCatDeliverance: 'Ukombozi',
+    prayCatFamily: 'Familia',
+    prayCatMarriage: 'Ndoa',
+    prayCatChildren: 'Watoto',
+    prayCatFinances: 'Fedha',
+    prayCatGuidance: 'Mwongozo',
+    prayCatSalvation: 'Wokovu',
+    prayCatPraise: 'Sifa',
+    prayCatComfort: 'Faraja',
+    prayCatStrength: 'Nguvu',
+    prayCatPeace: 'Amani',
+    prayCatWisdom: 'Hekima',
+    prayCatGratitude: 'Uthamini',
+    // TODO: native review — prayCatGratitude
+    prayCatRepentance: 'Toba',
+    // TODO: native review — prayCatMission
+    prayCatMission: 'Utume',
+    prayCatGeneral: 'Jumla',
   }
 } as const satisfies Record<Lang, Record<string, string>>
 

@@ -125,7 +125,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
   // ── Navigation state ────────────────────────────────────────────────────────
   const lastRead = loadLastRead()
   const defaultBook = initialBook ?? lastRead?.book ?? 'Genesis'
-  const defaultChapter = initialChapter ?? (initialBook ? (lastRead?.chapter ?? 1) : (lastRead?.chapter ?? 1))
+  const defaultChapter = initialBook ? (initialChapter ?? 1) : (lastRead?.chapter ?? 1)
 
   const [selectedBook, setSelectedBook] = useState<string>(defaultBook)
   const [selectedChapter, setSelectedChapter] = useState<number>(defaultChapter)
@@ -368,7 +368,11 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
 
   const saveChapterNote = () => {
     const key = chapterNoteKey(selectedBook, selectedChapter)
-    localStorage.setItem(key, chapterNote)
+    try {
+      localStorage.setItem(key, chapterNote)
+    } catch {
+      // ignore quota / private-mode errors
+    }
     setChapterNoteSaved(true)
   }
 
@@ -503,7 +507,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
               </button>
               {versionDropdownOpen && (
                 <ul className="br-version-dropdown" role="listbox" aria-label="Bible version">
-                  <li className="br-version-group-label" role="presentation">Modern / Popular</li>
+                  <li className="br-version-group-label" role="presentation">{t.modernVersions ?? 'Modern / Popular'}</li>
                   {VERSIONS.filter(v => v.group === 'modern').map(v => (
                     <li
                       key={v.id}
@@ -512,7 +516,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                       className={`br-version-option${v.id === selectedVersion ? ' br-version-option--active' : ''}`}
                       onClick={() => {
                         setSelectedVersion(v.id)
-                        localStorage.setItem(STORAGE_KEYS.bibleVersion, v.id)
+                        try { localStorage.setItem(STORAGE_KEYS.bibleVersion, v.id) } catch { /* ignore */ }
                         setVersionDropdownOpen(false)
                       }}
                     >
@@ -520,7 +524,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                       {v.id === selectedVersion && <Check size={12} className="br-version-check" />}
                     </li>
                   ))}
-                  <li className="br-version-group-label" role="presentation">Classic / Scholarly</li>
+                  <li className="br-version-group-label" role="presentation">{t.classicVersions ?? 'Classic / Scholarly'}</li>
                   {VERSIONS.filter(v => v.group === 'classic').map(v => (
                     <li
                       key={v.id}
@@ -529,7 +533,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
                       className={`br-version-option${v.id === selectedVersion ? ' br-version-option--active' : ''}`}
                       onClick={() => {
                         setSelectedVersion(v.id)
-                        localStorage.setItem(STORAGE_KEYS.bibleVersion, v.id)
+                        try { localStorage.setItem(STORAGE_KEYS.bibleVersion, v.id) } catch { /* ignore */ }
                         setVersionDropdownOpen(false)
                       }}
                     >
