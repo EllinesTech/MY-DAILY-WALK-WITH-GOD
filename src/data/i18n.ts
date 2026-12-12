@@ -21,7 +21,7 @@ export const I18N = {
     donate: 'Donate',
     // Page eyebrows / headings
     eyebrowPrayer: 'WORSHIP & PRAYER',
-    
+    eyebrowDonate: 'Support This Website',
     eyebrowJournal: 'MY WALK WITH GOD',
     eyebrowSettings: 'MAKE IT YOURS',
     eyebrowPlans: 'BUILD A DAILY RHYTHM',
@@ -350,6 +350,19 @@ export const I18N = {
     spiritL2Title: 'The Fruit of the Spirit',
     spiritL3Title: 'Spiritual Gifts',
     spiritL4Title: 'The Armour of God',
+    // Donate
+    donateHeading: 'Keep This Ministry Free',
+    donateIntlCardPaypal: 'International — Card or PayPal',
+    donateKofiDesc: 'Support with a one-time or monthly donation',
+    donateSupportOnKofi: 'Support on Ko-fi',
+    donateIntlPaypal: 'International — PayPal',
+    donatePaypalDesc: 'Send directly to this PayPal email',
+    donateKenyaMpesa: 'Kenya — M-Pesa',
+    donateMpesaDesc: 'Send via M-Pesa to this number',
+    donateKenyaEquity: 'Kenya — Equity Bank',
+    donateEquityDesc: 'Send via Equity Bank paybill',
+    donatePaybill: 'Paybill',
+    donateAccountNumber: 'Account Number',
     // App chrome
     splashTagline: 'Read His Word. Pray Without Ceasing. Grow Every Day.',
     quietPlaceTitle: 'Your quiet place',
@@ -406,6 +419,7 @@ export const I18N = {
     donate: 'Changia',
     // Page eyebrows / headings
     eyebrowPrayer: 'IBADA NA SALA',
+    eyebrowDonate: 'Saidia Tovuti Hii',
     eyebrowJournal: 'SAFARI YANGU NA MUNGU',
     eyebrowSettings: 'FANYA IWE YAKO',
     eyebrowPlans: 'JENGA UTARATIBU WA KILA SIKU',
@@ -733,6 +747,19 @@ export const I18N = {
     spiritL2Title: 'Matunda ya Roho',
     spiritL3Title: 'Karama za Kiroho',
     spiritL4Title: 'Silaha za Mungu',
+    // Donate
+    donateHeading: 'Weka Huduma Hii Bure',
+    donateIntlCardPaypal: 'Kimataifa — Kadi au PayPal',
+    donateKofiDesc: 'Saidia kwa mchango wa mara moja au wa kila mwezi',
+    donateSupportOnKofi: 'Saidia kwenye Ko-fi',
+    donateIntlPaypal: 'Kimataifa — PayPal',
+    donatePaypalDesc: 'Tuma moja kwa moja kwa barua pepe hii ya PayPal',
+    donateKenyaMpesa: 'Kenya — M-Pesa',
+    donateMpesaDesc: 'Tuma kupitia M-Pesa kwa nambari hii',
+    donateKenyaEquity: 'Kenya — Benki ya Equity',
+    donateEquityDesc: 'Tuma kupitia paybill ya Benki ya Equity',
+    donatePaybill: 'Paybill',
+    donateAccountNumber: 'Nambari ya Akaunti',
     // App chrome
     splashTagline: 'Soma Neno Lake. Waomba Bila Kukoma. Kua Kila Siku.',
     quietPlaceTitle: 'Mahali pa utulivu',
