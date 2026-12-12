@@ -9,6 +9,8 @@ interface Props {
   lang: string
   saved: string[]
   toggleSaved: (item: string) => void
+  /** Initial devotion day to open (used when navigating from the Saved list). */
+  initialDay?: number
 }
 
 /**
@@ -20,9 +22,9 @@ export function devotionSaveKey(dayNumber: number): string {
   return `Daily devotion · Day ${dayNumber}`
 }
 
-export function DevotionView({ t, lang, saved, toggleSaved }: Props) {
+export function DevotionView({ t, lang, saved, toggleSaved, initialDay }: Props) {
   const todayDayNum = getTodaysDayNumber()
-  const [currentDay, setCurrentDay] = useState(todayDayNum)
+  const [currentDay, setCurrentDay] = useState(initialDay ?? todayDayNum)
   const [progress, setProgress] = useState(() => loadDevotionProgress())
 
   const devotion = getDevotionByDay(currentDay)

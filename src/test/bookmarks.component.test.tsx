@@ -14,6 +14,14 @@ const t: Record<string, string> = {
   openBookmark: 'Open',
   deleteBookmark: 'Delete',
   associatedNotes: 'Notes',
+  savedItemsTitle: 'Saved items',
+  savedItemsDesc: 'Verses, devotions and hymns you saved',
+  savedVerses: 'Saved verses',
+  savedDevotions: 'Saved devotions',
+  savedHymns: 'Saved hymns',
+  noSavedItems: 'Nothing saved yet',
+  dayLabel: 'Day',
+  hymnRemoveSaved: 'Remove from saved',
 }
 
 function baseBookmark(book: string, chapter: number, verse?: number): BookmarkItem {
@@ -44,6 +52,9 @@ describe('BookmarksView — verse-scoped deletion', () => {
         setBookmarks={setBookmarks}
         setActive={setActive}
         setNavigateToBible={setNavigateToBible}
+        saved={[]}
+        toggleSaved={vi.fn()}
+        openDevotion={vi.fn()}
       />
     )
 
@@ -78,6 +89,9 @@ describe('BookmarksView — verse-scoped deletion', () => {
         setBookmarks={setBookmarks}
         setActive={vi.fn()}
         setNavigateToBible={vi.fn()}
+        saved={[]}
+        toggleSaved={vi.fn()}
+        openDevotion={vi.fn()}
       />
     )
 

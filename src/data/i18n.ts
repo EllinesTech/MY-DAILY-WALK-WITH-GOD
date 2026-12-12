@@ -85,6 +85,8 @@ export const I18N = {
     myPrayer: 'My prayer',
     prayerPlaceholder: 'Write what is on your heart…',
     prayerSaved: 'Your prayer has been saved on this device.',
+    savedPrayersTitle: 'Saved prayers',
+    savedPrayersEmpty: 'No saved prayers yet.',
     lifeSituations: 'Life situations',
     lifeSituationsSubtext: 'Find prayers, Scripture, and guidance for where you are right now.',
     // Prayer history
@@ -133,6 +135,12 @@ export const I18N = {
     // Bookmarks
     savedBookmarks: 'Saved bookmarks',
     noBookmarks: 'No bookmarks saved yet.',
+    savedItemsTitle: 'Saved items',
+    savedItemsDesc: 'Verses, devotions and hymns you saved, kept on this device.',
+    savedVerses: 'Saved verses',
+    savedDevotions: 'Saved devotions',
+    savedHymns: 'Saved hymns',
+    noSavedItems: 'Nothing saved yet. Saved verses, devotions and hymns will appear here.',
     associatedNotes: 'Notes',
     // General
     offlineReady: 'Offline-ready',
@@ -238,7 +246,7 @@ export const I18N = {
     myJournalDesc: 'Keep notes from your walk',
     wordToCarry: 'WORD TO CARRY',
     saveThisVerse: 'Save this verse',
-    savedToBookmarks: 'Saved to bookmarks ✓',
+    savedToast: 'Saved ✓',
     yourJourney: 'YOUR JOURNEY',
     dayStreak: 'day streak',
     dayOfWalk: 'Day {day} of your {year} walk',
@@ -301,6 +309,7 @@ export const I18N = {
     myJournalSubtext: 'Capture what you are learning, what you are thankful for, and what you want to pray about.',
     // Bookmarks (additional)
     chapterLabel: 'Chapter',
+    dayLabel: 'Day',
     openBookmark: 'Open',
     // Settings (additional)
     exportDesc: 'Download all your prayers, notes and journal entries as a JSON file.',
@@ -440,6 +449,8 @@ export const I18N = {
     myPrayer: 'Sala yangu',
     prayerPlaceholder: 'Andika kinachokusumbua moyoni…',
     prayerSaved: 'Sala yako imehifadhiwa kwenye kifaa hiki.',
+    savedPrayersTitle: 'Maombi yaliyohifadhiwa',
+    savedPrayersEmpty: 'Hakuna sala iliyohifadhiwa bado.',
     lifeSituations: 'Hali za maisha',
     lifeSituationsSubtext: 'Pata sala, Maandiko, na mwongozo kwa hali yako ya sasa.',
     // Prayer history
@@ -488,6 +499,12 @@ export const I18N = {
     // Bookmarks
     savedBookmarks: 'Alama zilizohifadhiwa',
     noBookmarks: 'Hakuna alama zilizohifadhiwa bado.',
+    savedItemsTitle: 'Vilivyohifadhiwa',
+    savedItemsDesc: 'Mistari, ibada na nyimbo ulizohifadhiwa, zinahifadhiwa kwenye kifaa hiki.',
+    savedVerses: 'Mistari iliyohifadhiwa',
+    savedDevotions: 'Ibada zilizohifadhiwa',
+    savedHymns: 'Nyimbo zilizohifadhiwa',
+    noSavedItems: 'Hakuna kilichohifadhiwa bado. Mistari, ibada na nyimbo unazohifadhiwa zitaonekana hapa.',
     associatedNotes: 'Maelezo',
     // General
     offlineReady: 'Tayari bila mtandao',
@@ -593,7 +610,7 @@ export const I18N = {
     myJournalDesc: 'Hifadhi maelezo kutoka safari yako',
     wordToCarry: 'NENO LA KUBEBA',
     saveThisVerse: 'Hifadhi mstari huu',
-    savedToBookmarks: 'Imehifadhiwa kwenye alama ✓',
+    savedToast: 'Imehifadhiwa ✓',
     yourJourney: 'SAFARI YAKO',
     dayStreak: 'siku mfululizo',
     dayOfWalk: 'Siku {day} ya safari yako ya {year}',
@@ -656,6 +673,7 @@ export const I18N = {
     myJournalSubtext: 'Rekodi unachojifunza, unachoshukuru, na unachotaka kuomba.',
     // Bookmarks (additional)
     chapterLabel: 'Sura',
+    dayLabel: 'Siku',
     openBookmark: 'Fungua',
     // Settings (additional)
     exportDesc: 'Pakua sala, maelezo na maingizo yako ya jarida kama faili la JSON.',

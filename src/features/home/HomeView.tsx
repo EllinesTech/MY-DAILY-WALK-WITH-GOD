@@ -51,7 +51,7 @@ function WordToCarry({ t, saved, toggleSaved }: { t: Record<string, string>; sav
       <p>{ref}</p>
       <div className="verse-panel-actions">
         <button className="text-button" onClick={() => toggleSaved(ref)}>
-          {saved.includes(ref) ? (t.savedToBookmarks ?? 'Saved to bookmarks ✓') : (t.saveThisVerse ?? 'Save this verse')} <ChevronRight size={14} />
+          {saved.includes(ref) ? (t.savedToast ?? 'Saved ✓') : (t.saveThisVerse ?? 'Save this verse')} <ChevronRight size={14} />
         </button>
       </div>
     </div>

@@ -4,7 +4,8 @@ import {
 } from 'lucide-react'
 import {
   addPrayerRequest, computePrayerStats, deletePrayerRequest, generateId,
-  loadPrayerRequests, markPrayerAnswered, updatePrayerRequest,
+  loadPrayerRequests, loadPrayers, markPrayerAnswered, savePrayers,
+  updatePrayerRequest,
 } from '../../storage'
 import { formatDateLocale } from '../../utils/date'
 import type { PrayerRequest } from '../../types'
@@ -74,8 +75,13 @@ export function PrayerHistoryView({ t, lang, onBack }: Props) {
   const [answerDate, setAnswerDate] = useState(() => new Date().toISOString().slice(0, 10))
   const [answerNote, setAnswerNote] = useState('')
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({})
+  const [savedPrayers, setSavedPrayers] = useState(loadPrayers)
+  const [confirmDeleteSavedIdx, setConfirmDeleteSavedIdx] = useState<number | null>(null)
 
-  const refresh = () => setRequests(loadPrayerRequests())
+  const refresh = () => {
+    setRequests(loadPrayerRequests())
+    setSavedPrayers(loadPrayers())
+  }
 
   const stats = useMemo(() => computePrayerStats(requests), [requests])
 
@@ -444,6 +450,43 @@ export function PrayerHistoryView({ t, lang, onBack }: Props) {
           )
         })
       )}
+
+      {/* Saved private prayers (from the Prayer centre composer) */}
+      <section className="saved-prayers-group" style={{ marginTop: 24 }}>
+        <p className="eyebrow">{t.savedPrayersTitle ?? 'Saved prayers'}</p>
+        {savedPrayers.length === 0 ? (
+          <p className="subtext">{t.savedPrayersEmpty ?? 'No saved prayers yet.'}</p>
+        ) : (
+          savedPrayers.map((p, i) => (
+            <div className="journal-entry-card saved-prayer-card" key={`${p.date}-${i}`}>
+              <div className="journal-entry-head">
+                <span className="journal-entry-date">
+                  {t.dateCreated}: {formatDateLocale(new Date(p.date), lang)}
+                </span>
+              </div>
+              <h4 style={{ margin: '10px 0 4px' }}>{p.text.slice(0, 60)}{p.text.length > 60 ? '…' : ''}</h4>
+              <p className="journal-entry-text">{p.text}</p>
+              <button
+                className="text-button delete-btn"
+                onClick={() => {
+                  if (confirmDeleteSavedIdx !== i) {
+                    setConfirmDeleteSavedIdx(i)
+                    return
+                  }
+                  const next = savedPrayers.filter((_, idx) => idx !== i)
+                  savePrayers(next)
+                  setSavedPrayers(next)
+                  setConfirmDeleteSavedIdx(null)
+                }}
+                style={confirmDeleteSavedIdx === i ? { color: '#dc2626', fontWeight: 600 } : undefined}
+              >
+                <Trash2 size={14} />
+                {confirmDeleteSavedIdx === i ? t.confirmDelete : (t.deletePrayer ?? 'Delete')}
+              </button>
+            </div>
+          ))
+        )}
+      </section>
 
     </div>
   )

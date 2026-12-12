@@ -52,6 +52,9 @@ function App() {
   const [bibleBook, setBibleBook] = useState<string | null>(null)
   const [bibleChapter, setBibleChapter] = useState<number | null>(null)
 
+  // Devotion day to open — set when the Saved list opens a saved devotion
+  const [devotionDay, setDevotionDay] = useState<number | null>(null)
+
   // Bookmarks and journal stored at top level so both Bible and Bookmarks views can share them
   const [bookmarks, setBookmarks] = useState<BookmarkItem[]>(loadBookmarks)
   const [journalEntries, setJournalEntries] = useState<JournalEntry[]>(loadJournalEntries)
@@ -85,6 +88,11 @@ function App() {
     setBibleChapter(chapter)
   }
 
+  const openDevotion = (day: number) => {
+    setDevotionDay(day)
+    setActive('devotion')
+  }
+
   if (!splashDone) return <Splash onDone={() => setSplashDone(true)} t={t} />
 
   const renderView = () => {
@@ -92,7 +100,17 @@ function App() {
       case 'home':
         return <HomeView t={t} lang={lang} saved={saved} toggleSaved={toggleSaved} setActive={setActive} />
       case 'devotion':
-        return <DevotionView t={t} lang={lang} saved={saved} toggleSaved={toggleSaved} />
+        // key remounts the view so opening a saved devotion switches its day
+        return (
+          <DevotionView
+            key={devotionDay ?? 'today'}
+            t={t}
+            lang={lang}
+            saved={saved}
+            toggleSaved={toggleSaved}
+            initialDay={devotionDay ?? undefined}
+          />
+        )
       case 'bible':
         return (
           <BibleView
@@ -125,6 +143,9 @@ function App() {
             setBookmarks={handleSetBookmarks}
             setActive={setActive}
             setNavigateToBible={navigateToBible}
+            saved={saved}
+            toggleSaved={toggleSaved}
+            openDevotion={openDevotion}
           />
         )
       case 'search':
