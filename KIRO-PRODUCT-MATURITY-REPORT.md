@@ -25,11 +25,11 @@ Substantive work is delegated to workflow agents, one phase at a time, so each s
 | Phase | Scope | Status | Workflow run | Commit(s) |
 |-------|-------|--------|--------------|-----------|
 | 1 | Eliminate all known defects | **Complete** | phase1-defects | `b18320e`–`3bd35d1` (merged `8f5cb49`) |
-| 2 | Complete missing product features (A–F) | **Partially complete** | wf_1b7b0b2968b5a504 | `4f84d85`, `7d91b32`, `d087f47` |
-| 3 | Complete internationalization (EN/SW) | Not started | — | — |
-| 4 | UX and visual quality | Not started | — | — |
-| 5 | Engineering quality (types/tests/build) | Not started | — | — |
-| 6 | Production readiness | Not started | — | — |
+| 2 | Complete missing product features (A–F) | **Complete** | wf_1b7b0b2968b5a504 | `4f84d85`, `7d91b32`, `d087f47` (+ docs `2394da5`) |
+| 3 | Complete internationalization (EN/SW) | **Complete** | wf (phase 3 sweep) | `c3be230` |
+| 4 | UX and visual quality | **Complete** | wf (phase 4 sweep) | `e6ded9e` |
+| 5 | Engineering quality (types/tests/build) | **Complete** | wf (phase 5 sweep) | `f59c336` |
+| 6 | Production readiness (release) | **Complete** | wf_12b9f3695e5c4e76 | `ce31b2e` (+ docs commit for this report) |
 
 ## Phase detail
 
@@ -102,7 +102,7 @@ Two phrases in `src/data/prayers/existingTopics.ts` carry `// REVIEW` comments a
 
 ### Phase 2 — Complete missing product features
 
-**Status:** Three major features completed in workflow `wf_1b7b0b2968b5a504`.
+**Status:** Complete (commit `4f84d85` plans, `7d91b32` academy, `d087f47` PWA installability; docs `2394da5`).
 
 #### Task 1 — Reading Plans (commit `4f84d85`)
 
@@ -149,22 +149,53 @@ Courses: Foundations of Faith (4), The Lord's Prayer (5), Walking in the Spirit 
 - `npm run build` — success
 
 ### Phase 3 — Complete internationalization
-_(pending)_
+**Status:** Complete — commit `c3be230`.
+
+Full EN/SW localization sweep across every view (Bible reader, search, plans, academy, hymns, prayers + prayer history, journal, bookmarks, devotion, settings, splash/shell/footer chrome, install banner, accessibility labels). `src/data/i18n.ts` carries both languages with identical key sets, enforced by `src/test/i18n.test.ts` (key parity + non-empty values in both languages). Kiswahili render path also sets `document.documentElement.lang` on switch. Scripture content is never translated — only interface chrome.
 
 ### Phase 4 — UX and visual quality
-_(pending)_
+**Status:** Complete — commit `e6ded9e`. Full per-view detail in `.agents/tasks/phase4-ux-summary.md`.
+
+Highlights: storage-backed Home progress dashboard (devotion/plan/academy real numbers with empty-state CTAs, no placeholder metrics); inline error + retry states for Bible chapter and search loads; loading regions exposed as `role="status"` live regions; localized aria-labels across reader, search, menu, theme toggle, font controls and install banner; defensive localStorage loaders so corrupted data degrades to empty-state UI instead of a white screen; mobile touch-target (≥40px) and overflow fixes under 650px/400px; install banner moved into the layout slot above the header so it can never cover content. No visual redesign and no Scripture changes.
 
 ### Phase 5 — Engineering quality
-_(pending)_
+**Status:** Complete — commit `f59c336`. Full detail in `.agents/tasks/phase5-quality-summary.md`.
+
+Highlights: chrome-string i18n completion (`splashTagline`, quiet-place banner, footer tagline/credit, edition badge, "Today's Verse" label, EN+SW); new structural coverage tests for reading plans (`src/test/plans.test.ts`), Bible Academy (`src/test/academy.test.ts`) and 365-day devotion completeness (`src/test/devotionCoverage.test.ts` — exactly 365 unique days, every field non-empty, every scripture reference resolving to a real book/chapter via the new `BIBLE_BOOKS` export); storage loader hardening tests; zero production `console.log`, unused locals kept at zero by `tsc`. Totals moved from 89 tests / 12 files to **113 tests / 15 files**, with `tsc -b` clean and the build succeeding.
 
 ### Phase 6 — Production readiness
-_(pending)_
+**Status:** Complete — commit `ce31b2e`. Full detail in `.agents/tasks/phase6-release-summary.md`.
+
+- **Manifest rename:** PWA manifest `name` 'Ellines Bible' / `short_name` 'Ellines'; `index.html` title and Apple title meta renamed; install-banner fallback copy and backup filename aligned. Description/theme colors unchanged.
+- **Offline completeness:** service worker precache now excludes the eleven ~4 MB Bible data chunks (`globIgnores ['**/bible-*.js']`, precache fell 32 → 21 entries ≈ 8.4 MiB) while keeping the app shell precached; new runtime caching caches any visited Bible translation chunk **CacheFirst** under `bible-version-chunks` (20 entries / 1 year) and other hashed assets **StaleWhileRevalidate** under `asset-runtime`. A version opened once keeps working offline on return visits without a ~50 MB install-time download.
+- **Route coverage test:** `src/test/routes.test.ts` asserts every section id has a `renderView` case, no orphan cases exist, and the icon map covers all ids; `App.tsx`'s switch ends in a compile-time `never` exhaustiveness guard (replacing the reachable `default: return null`), so an unrendered section cannot compile.
+- **Placeholder scan test:** `src/test/placeholders.test.ts` scans `src/features/**` + `src/data/**` source for 'coming soon' / 'lorem ipsum' copy and non-comment `TODO:` markers (Scripture JSON excluded because the Bible text itself says "I am coming soon"); dead 'coming soon' devotion fallback and its EN/SW i18n key were removed to make the scan green.
+- **Export/import completeness:** canonical `STORAGE_KEYS` / `STORAGE_KEY_PREFIXES` / dynamic key builders (`chapterNoteKey`, `highlightStorageKey`, `prayerBookmarkKey`) exported from `src/storage/index.ts` and used by every loader, saver, hook and feature; `collectBackupData()` / `applyBackupData()` back the Settings export/import, so the payload now also carries Bible version/font/last-read prefs, verse highlights, chapter/prayer-topic notes and bookmarks, hymn font size and install-banner dismissal (previously lost because export filtered on `daily-walk-*` only). Covered by the new `src/test/backup.test.ts`.
 
 ## Outstanding issues / blockers
-_(none yet)_
+
+None. All six phases are complete; there is no remaining unfinished scope inside the mission brief.
+
+Storage-backed state that is intentionally in-memory today (no persisted key, therefore nothing to export): recent Bible search terms and TTS voice/rate choices. Hymn favourites, devotion-day saves and quick-saved verses share the `daily-walk-quick-saves` key and are fully covered by export/import.
 
 ## Items requiring human or native-speaker verification
-_(none yet)_
+
+`grep 'TODO: native review'` across `src` currently yields exactly two locations (both Kiswahili hymn lines, carried forward from Phase 1):
+
+1. `src/data/prayers/existingTopics.ts:717` — `// TODO: native review — 'yatengwe' (set apart) renders 'consecrated'; verify natural flow with a native Kiswahili speaker` (hymn *Chukua Maisha Yangu*, topic: Work / Vocation).
+2. `src/data/prayers/existingTopics.ts:987` — `// TODO: native review — 'jabali langu la shukrani': 'Ebenezer' is a proper noun (stone of help, 1 Sam 7:12) and 'jabali' (crag/rock) loses the theological meaning; decide whether to keep the paraphrase or transliterate 'Ebenezer'` (hymn *Chanzo cha Kila Baraka*, topic: Forgiveness / Repentance).
+
+Beyond those two inline markers, native-speaker Kiswahili review is recommended for the whole SW interface translation layer (`src/data/i18n.ts` `sw` block) and the Kiswahili prayer/hymn content in `src/data/prayers/existingTopics.ts` — both were produced against English sources and are structurally validated (key parity, non-empty values) but have not been read by a native speaker. Scripture text itself is untouched public-domain translation data and needs no review.
 
 ## Final production-readiness assessment
-_(pending — delivered at mission completion)_
+
+**Verdict: production-ready.** All phases (1–6) are complete on `master`; the release commit is `ce31b2e`.
+
+- **Features shipped:** complete Bible reader with 11 public-domain translations (KJV/WEB/ASV/BBE/DARBY/YLT/GNV/DRA/RV1885/BSB/LSV), navigation, verse bookmarks, chapter notes, verse highlights, TTS listen, last-read resume; 365-day devotion plan with streaks and notes; Daily Verse; full-text Bible search; four reading plans (7/30/90/365-day) with progress; Bible Academy (3 courses, 13 lessons, quizzes with completion tracking); hymns library with favourites and font controls; Prayer Centre (20 topics, Kiswahili/English toggle) plus Prayer History CRUD/filters/stats; journal; bookmarks manager; real Home progress dashboard; settings with appearance/language/font-size plus full backup export & import; EN/SW localization end to end; dark/light theme.
+- **Test totals:** `npx vitest run` → **18 test files / 130 tests, all passing** (33 pre-mission → 64 after Phase 1 → 86 after Phase 2 → 89 after Phase 4 UX hardening → 113 after Phase 5 → 130 after Phase 6). Coverage now includes i18n parity, plans/academy/devotion structural completeness, storage defensiveness, backup key coverage, route coverage and placeholder scanning.
+- **Build status:** `npx tsc -b` exit 0; `npm run build` succeeds (Vite 6 + vite-plugin-pwa generateSW, autoUpdate registration).
+- **PWA / install status:** installable on Android/Chrome via `beforeinstallprompt` banner and on iOS via Share → Add to Home Screen; manifest is `name: Ellines Bible`, `short_name: Ellines`, standalone display, theme/background `#11131a`, PNG (any + maskable) and SVG (any) icons at 192/512 plus an Apple touch icon. Install-banner dismissal persists and is included in backups.
+- **Offline behavior:** the service worker precaches the app shell (21 entries ≈ 8.4 MiB: HTML, CSS, app JS, icons); each Bible translation chunk is fetched on demand and then served from the `bible-version-chunks` CacheFirst cache, so any translation the user has opened keeps reading offline; other runtime assets refresh via StaleWhileRevalidate under `asset-runtime`. No Bible version is precached eagerly.
+- **Items requiring native-speaker Kiswahili verification:** the two `TODO: native review` hymn lines listed above, plus a general read-through of the SW interface strings and Kiswahili prayer/hymn content.
+- **Documented external-service needs:** none. The app is fully offline/local: Scripture is bundled public-domain JSON, audio is browser SpeechSynthesis TTS, all user data lives in localStorage with JSON export/import for portability. No network API, account system, analytics or paid dependency is required for any shipped feature.
+
