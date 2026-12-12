@@ -8,11 +8,17 @@
  * https://github.com/thiagobodruk/bible
  */
 
+import { books } from '../content'
 interface KjvBook {
   abbrev: string
   name: string
   chapters: string[][]
 }
+/** Canonical book list (name + chapter count) for validating plan/devotion references. */
+export const BIBLE_BOOKS: { name: string; chapters: number }[] = books.map(b => ({
+  name: b.name,
+  chapters: b.chapters,
+}))
 
 export interface VerseEntry {
   verse: number

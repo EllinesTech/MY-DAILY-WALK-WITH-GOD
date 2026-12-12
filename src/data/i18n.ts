@@ -344,6 +344,15 @@ export const I18N = {
     spiritL2Title: 'The Fruit of the Spirit',
     spiritL3Title: 'Spiritual Gifts',
     spiritL4Title: 'The Armour of God',
+    // App chrome
+    splashTagline: 'Read His Word. Pray Without Ceasing. Grow Every Day.',
+    quietPlaceTitle: 'Your quiet place',
+    quietPlaceSub: 'A moment with God',
+    quietBannerAria: 'Welcome banner',
+    footerTagline: 'Read His Word · Sing His Praise · Pray Without Ceasing · Grow Every Day',
+    footerCredit: 'Built by',
+    editionBadge: 'EDITION 2026 · FOUNDATION',
+    todayVerseLabel: "Today's Verse · ",
   },
   sw: {
     // Nav groups
@@ -688,6 +697,15 @@ export const I18N = {
     spiritL2Title: 'Matunda ya Roho',
     spiritL3Title: 'Karama za Kiroho',
     spiritL4Title: 'Silaha za Mungu',
+    // App chrome
+    splashTagline: 'Soma Neno Lake. Waomba Bila Kukoma. Kua Kila Siku.',
+    quietPlaceTitle: 'Mahali pa utulivu',
+    quietPlaceSub: 'Wakati na Mungu',
+    quietBannerAria: 'Benki ya karibisho',
+    footerTagline: 'Soma Neno Lake · Imba Sifa Zake · Waomba Bila Kukoma · Kua Kila Siku',
+    footerCredit: 'Imejengwa na',
+    editionBadge: 'TOLEO 2026 · MSINGI',
+    todayVerseLabel: 'Andiko la Leo · ',
   }
 } as const satisfies Record<Lang, Record<string, string>>
 

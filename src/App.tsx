@@ -85,7 +85,7 @@ function App() {
     setBibleChapter(chapter)
   }
 
-  if (!splashDone) return <Splash onDone={() => setSplashDone(true)} />
+  if (!splashDone) return <Splash onDone={() => setSplashDone(true)} t={t} />
 
   const renderView = () => {
     switch (active) {
@@ -162,6 +162,7 @@ function App() {
       mobileOpen={mobileOpen}
       setMobileOpen={setMobileOpen}
       banner={<InstallBanner t={t} />}
+      t={t}
       sidebar={
         <Sidebar
           active={active}

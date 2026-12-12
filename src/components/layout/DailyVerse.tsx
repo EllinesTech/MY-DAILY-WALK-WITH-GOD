@@ -9,7 +9,7 @@ type State =
 
 const cacheKey = (key: string) => 'daily-verse:' + key
 
-export function DailyVerse({ now }: { now?: Date }) {
+export function DailyVerse({ now, t }: { now?: Date; t?: Record<string, string> }) {
   const [state, setState] = useState<State>({ status: 'loading' })
 
   useEffect(() => {
@@ -74,7 +74,7 @@ export function DailyVerse({ now }: { now?: Date }) {
     <div className="footer-verse-wrap">
       <p className="footer-verse">
         <span className="footer-verse-icon" aria-hidden="true">✦</span>
-        <span className="footer-verse-label">Today's Verse · </span>
+        <span className="footer-verse-label">{t?.todayVerseLabel ?? "Today's Verse · "}</span>
         <span className="footer-verse-ref" data-testid="daily-verse-ref">{verse.book} {verse.chapter}:{verse.verse}</span>
       </p>
     </div>

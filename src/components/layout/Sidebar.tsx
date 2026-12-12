@@ -79,9 +79,9 @@ export function Sidebar({ active, mobileOpen, setActive, setMobileOpen, lang, ic
 
       <div className="sidebar-bottom">
         <div className="verse-mini">
-          <DailyVerse />
+          <DailyVerse t={t} />
         </div>
-        <span className="version">EDITION 2026 · FOUNDATION</span>
+        <span className="version">{t.editionBadge ?? 'EDITION 2026 · FOUNDATION'}</span>
       </div>
     </aside>
   )

@@ -1,5 +1,8 @@
 import { beforeEach, describe, it, expect } from 'vitest'
-import { loadPrayers, savePrayers, loadQuickSaves, saveQuickSaves } from '../storage'
+import {
+  loadPrayers, savePrayers, loadQuickSaves, saveQuickSaves,
+  loadPlanProgress, loadAcademyProgress
+} from '../storage'
 
 beforeEach(() => {
   localStorage.clear()
@@ -41,5 +44,19 @@ describe('loadQuickSaves / saveQuickSaves', () => {
   it('roundtrips: saveQuickSaves then loadQuickSaves returns the same array', () => {
     saveQuickSaves(['Proverbs 3:5'])
     expect(loadQuickSaves()).toEqual(['Proverbs 3:5'])
+  })
+})
+describe('Phase 4 progress loaders — corrupted JSON falls back to safe defaults', () => {
+  it('loadPlanProgress returns null when stored value is corrupted JSON', () => {
+    localStorage.setItem('daily-walk-plan-progress', 'not-json')
+    expect(loadPlanProgress()).toBeNull()
+  })
+  it('loadAcademyProgress returns empty progress when stored value is corrupted JSON', () => {
+    localStorage.setItem('daily-walk-academy-progress', '{bad json')
+    expect(loadAcademyProgress()).toEqual({ completedLessons: [] })
+  })
+  it('loadAcademyProgress drops non-string lesson ids from a malformed array', () => {
+    localStorage.setItem('daily-walk-academy-progress', JSON.stringify({ completedLessons: ['fnd-1-god', 7, null] }))
+    expect(loadAcademyProgress()).toEqual({ completedLessons: ['fnd-1-god'] })
   })
 })
