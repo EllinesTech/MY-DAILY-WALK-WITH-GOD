@@ -714,7 +714,7 @@ export function BibleView({ t, bookmarks, setBookmarks, initialBook = null, init
             className="br-context-item"
             onClick={() => { copyVerse(contextMenu.verseNum); setContextMenu(null) }}
           >
-            <Copy size={13} /> {t.copiedToClipboard ?? 'Copy verse'}
+            <Copy size={13} /> {t.copyVerse ?? 'Copy verse'}
           </button>
           <button
             className="br-context-item"

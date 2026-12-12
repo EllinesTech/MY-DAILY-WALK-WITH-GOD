@@ -403,11 +403,11 @@ export function AcademyView({ t }: Props) {
                 onClick={submitAnswer}
                 style={{ opacity: selectedAnswer === null ? 0.5 : 1 }}
               >
-                {t.academyCorrect}?
+                {t.academySubmit ?? 'Submit'}
               </button>
             ) : (
               <button className="primary-button" onClick={nextQuestion}>
-                {questionIndex + 1 < lesson.quiz.length ? `${t.academyLesson} →` : t.academyScore}
+                {questionIndex + 1 < lesson.quiz.length ? (t.academyNext ?? 'Next') : (t.academyFinish ?? 'Finish')}
               </button>
             )}
           </div>

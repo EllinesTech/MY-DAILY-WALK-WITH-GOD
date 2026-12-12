@@ -3,8 +3,11 @@ import { allDevotions } from '../data/devotions'
 import {
   getDayOfYear,
   getTodaysDevotion,
-  getDevotionByDay
-} from '../services/devotionService'
+  getTodaysDayNumber,
+  getDevotionByDay,
+  getDevotionByDate
+} from '../data/devotions/devotionService'
+import { devotionSaveKey } from '../features/devotion/DevotionView'
 
 describe('allDevotions — 365-day completeness', () => {
   it('has exactly 365 entries', () => {
@@ -74,5 +77,37 @@ describe('devotionService — day lookup and rotation', () => {
     expect(today.status).toBe('COMPLETE')
     expect(today.title.trim().length).toBeGreaterThan(0)
     expect(today.mainScripture.text.trim().length).toBeGreaterThan(0)
+  })
+
+  it('getDayOfYear maps leap-year Dec 31 to 366, and lookups clamp it to day 365', () => {
+    const leapDec31 = new Date(2024, 11, 31)
+    expect(getDayOfYear(leapDec31)).toBe(366)
+    expect(getTodaysDayNumber()).toBeLessThanOrEqual(365)
+    expect(getDevotionByDate(leapDec31)?.dayNumber).toBe(365)
+    expect(getDevotionByDate(leapDec31)?.date).toBe('12-31')
+  })
+
+  it('getDevotionByDay(366) is null but the clamped date lookup still resolves a devotion', () => {
+    expect(getDevotionByDay(366)).toBeNull()
+    const leapDec31 = new Date(2024, 11, 31)
+    expect(getDevotionByDate(leapDec31)).toBe(getDevotionByDay(365))
+  })
+})
+
+describe('devotion save key — stable across languages, distinct per day', () => {
+  it('does not depend on the language/locale of the date label', () => {
+    const day = getDevotionByDate(new Date(2026, 4, 12))!.dayNumber
+    const key = devotionSaveKey(day)
+    // Same day → same key regardless of UI language, and the day number (not a
+    // locale-formatted date) is what identifies it.
+    expect(key).toBe(devotionSaveKey(day))
+    expect(key).toContain(String(day))
+    expect(key).not.toMatch(/(?:January|Februari|Maggio|Mwaka|May) \d{4}/)
+  })
+
+  it('is day-specific: two different devotion days never share a save key', () => {
+    const keys = allDevotions.map((d) => devotionSaveKey(d.dayNumber))
+    expect(new Set(keys).size).toBe(365)
+    expect(devotionSaveKey(64)).not.toBe(devotionSaveKey(65))
   })
 })

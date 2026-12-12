@@ -13,8 +13,15 @@ interface Props {
 }
 
 export function BookmarksView({ t, lang, bookmarks, setBookmarks, setActive, setNavigateToBible }: Props) {
-  const deleteBookmark = (book: string, chapter: number) => {
-    const updated = bookmarks.filter(b => !(b.book === book && b.chapter === chapter))
+  const deleteBookmark = (book: string, chapter: number, verse?: number) => {
+    // Verse bookmarks must be scoped by verse: deleting one verse bookmark must
+    // keep sibling verse bookmarks of the same chapter. Chapter-level bookmarks
+    // (no verse) are matched only against other chapter-level bookmarks.
+    const verseOf = (v: number | undefined) => (v == null || v <= 0 ? undefined : v)
+    const target = verseOf(verse)
+    const updated = bookmarks.filter(
+      b => !(b.book === book && b.chapter === chapter && verseOf(b.verse) === target)
+    )
     setBookmarks(updated)
     saveBookmarks(updated)
   }
@@ -57,7 +64,7 @@ export function BookmarksView({ t, lang, bookmarks, setBookmarks, setActive, set
                 >
                   {t.openBookmark ?? 'Open'}
                 </button>
-                <button className="text-button delete-btn" onClick={() => deleteBookmark(bm.book, bm.chapter)}>
+                <button className="text-button delete-btn" onClick={() => deleteBookmark(bm.book, bm.chapter, bm.verse)}>
                   <X size={14} /> {t.deleteBookmark}
                 </button>
               </div>

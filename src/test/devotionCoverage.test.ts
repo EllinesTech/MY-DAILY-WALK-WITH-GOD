@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { allDevotions } from '../data/devotions'
-import { getDevotionByDay } from '../services/devotionService'
+import { getDevotionByDay } from '../data/devotions/devotionService'
 import { BIBLE_BOOKS } from '../data/bible'
 
 const bookChapters = new Map(BIBLE_BOOKS.map(b => [b.name, b.chapters]))

@@ -4,7 +4,7 @@ import emblemSrc from '../../assets/logo-emblem.png'
 import { getAllVersesFlat, type FlatVerse } from '../../data/bible'
 import { academyCourses } from '../../data/academy/courses'
 import { readingPlanSchedules } from '../../data/plans/schedules'
-import { getDayOfYear, getTodaysDevotion } from '../../data/devotions/devotionService'
+import { getTodaysDayNumber, getTodaysDevotion } from '../../data/devotions/devotionService'
 import {
   loadAcademyProgress, loadDevotionProgress, loadPlanProgress,
   type AcademyProgress, type DevotionProgress, type PlanProgress,
@@ -101,7 +101,7 @@ export function HomeView({ t, lang, saved, toggleSaved, setActive }: Props) {
   const [progress, setProgress] = useState<DevotionProgress>(() => loadDevotionProgress())
   const [planProgress, setPlanProgress] = useState<PlanProgress | null>(() => loadPlanProgress())
   const [academyProgress, setAcademyProgress] = useState<AcademyProgress>(() => loadAcademyProgress())
-  const todayDayNum = getDayOfYear(new Date())
+  const todayDayNum = getTodaysDayNumber()
 
   useEffect(() => {
     const refresh = () => {

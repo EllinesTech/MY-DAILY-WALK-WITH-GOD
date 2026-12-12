@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Bookmark, CalendarDays, ChevronLeft, ChevronRight, CheckCircle } from 'lucide-react'
-import { getDevotionByDay, getDayOfYear, getPrevDevotion, getNextDevotion } from '../../data/devotions/devotionService'
+import { getDevotionByDay, getTodaysDayNumber, getPrevDevotion, getNextDevotion } from '../../data/devotions/devotionService'
 import { markDevotionComplete, loadDevotionProgress } from '../../storage'
 import { formatDateLocale, todayLocal } from '../../utils/date'
 
@@ -11,8 +11,17 @@ interface Props {
   toggleSaved: (item: string) => void
 }
 
+/**
+ * Stable, language-independent save key for a devotion: keyed by the devotion's
+ * day number so switching language never loses saved state and two different
+ * devotions browsed on the same day never overwrite each other's save.
+ */
+export function devotionSaveKey(dayNumber: number): string {
+  return `Daily devotion · Day ${dayNumber}`
+}
+
 export function DevotionView({ t, lang, saved, toggleSaved }: Props) {
-  const todayDayNum = getDayOfYear(new Date())
+  const todayDayNum = getTodaysDayNumber()
   const [currentDay, setCurrentDay] = useState(todayDayNum)
   const [progress, setProgress] = useState(() => loadDevotionProgress())
 
@@ -22,7 +31,6 @@ export function DevotionView({ t, lang, saved, toggleSaved }: Props) {
 
   const isComplete = progress.completedDays.includes(currentDay)
   const todayLabel = formatDateLocale(todayLocal(), lang)
-  const devotionSaveKey = `Daily devotion · ${todayLabel}`
 
   function handleMarkComplete() {
     markDevotionComplete(currentDay)
@@ -104,9 +112,9 @@ export function DevotionView({ t, lang, saved, toggleSaved }: Props) {
           </button>
           <button
             className="primary-button"
-            onClick={() => toggleSaved(devotionSaveKey)}
+            onClick={() => toggleSaved(devotionSaveKey(devotion.dayNumber))}
           >
-            {saved.includes(devotionSaveKey) ? (t.devotionSaved ?? 'Devotion saved ✓') : (t.saveThisDevotion ?? 'Save this devotion')} <Bookmark size={15} />
+            {saved.includes(devotionSaveKey(devotion.dayNumber)) ? (t.devotionSaved ?? 'Devotion saved ✓') : (t.saveThisDevotion ?? 'Save this devotion')} <Bookmark size={15} />
           </button>
         </div>
       </div>
