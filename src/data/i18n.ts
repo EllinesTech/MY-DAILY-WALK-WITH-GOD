@@ -18,6 +18,7 @@ export const I18N = {
     bibleAcademy: 'Bible Academy',
     bookmarksAndNotes: 'Bookmarks & notes',
     settings: 'Settings',
+    donate: 'Donate',
     // Page eyebrows / headings
     eyebrowPrayer: 'WORSHIP & PRAYER',
     
@@ -402,6 +403,7 @@ export const I18N = {
     bibleAcademy: 'Chuo cha Biblia',
     bookmarksAndNotes: 'Alama za kurasa na maelezo',
     settings: 'Mipangilio',
+    donate: 'Changia',
     // Page eyebrows / headings
     eyebrowPrayer: 'IBADA NA SALA',
     eyebrowJournal: 'SAFARI YANGU NA MUNGU',

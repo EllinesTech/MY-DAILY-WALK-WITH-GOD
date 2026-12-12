@@ -34,7 +34,8 @@ export function Header({ active, dark, setDark, setMobileOpen, lang }: Props) {
       journal: t.myJournal,
       bookmarks: t.bookmarksAndNotes,
       academy: t.bibleAcademy,
-      settings: t.settings
+      settings: t.settings,
+      donate: t.donate ?? 'Donate'
     }
     return map[id]
   }

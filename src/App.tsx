@@ -20,6 +20,7 @@ import { PlansView } from './features/plans/PlansView'
 import { AcademyView } from './features/academy/AcademyView'
 import { SettingsView } from './features/settings/SettingsView'
 import { SearchView } from './features/search/SearchView'
+import { DonateView } from './features/donate/DonateView'
 import { useLanguage } from './hooks/useLanguage'
 import { useTheme } from './hooks/useTheme'
 import { useFontSize } from './hooks/useFontSize'
@@ -39,7 +40,8 @@ const iconMap: Record<SectionId, React.ComponentType<any>> = {
   journal: NotebookPen,
   bookmarks: Bookmark,
   academy: Library,
-  settings: Settings
+  settings: Settings,
+  donate: Heart
 }
 
 function App() {
@@ -172,6 +174,8 @@ function App() {
             changeFontSize={setFontSize}
           />
         )
+      case 'donate':
+        return <DonateView t={t} />
       default: {
         // Exhaustiveness guard: adding a SectionId member without a case here
         // fails `tsc` (and the route-coverage test) instead of rendering null.

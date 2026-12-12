@@ -1,4 +1,4 @@
-export type SectionId = 'home' | 'bible' | 'devotion' | 'hymns' | 'prayers' | 'journal' | 'plans' | 'academy' | 'bookmarks' | 'settings' | 'search'
+export type SectionId = 'home' | 'bible' | 'devotion' | 'hymns' | 'prayers' | 'journal' | 'plans' | 'academy' | 'bookmarks' | 'settings' | 'search' | 'donate'
 
 export const sections: { id: SectionId; label: string; group: string }[] = [
   { id: 'home', label: 'Home', group: 'TODAY' },
@@ -11,7 +11,8 @@ export const sections: { id: SectionId; label: string; group: string }[] = [
   { id: 'journal', label: 'My journal', group: 'MY WALK' },
   { id: 'bookmarks', label: 'Bookmarks & notes', group: 'MY WALK' },
   { id: 'academy', label: 'Bible Academy', group: 'MY WALK' },
-  { id: 'settings', label: 'Settings', group: 'MY WALK' }
+  { id: 'settings', label: 'Settings', group: 'MY WALK' },
+  { id: 'donate', label: 'Donate', group: 'MY WALK' }
 ]
 
 /** Every navigable section id, derived from the nav list the Sidebar renders. */
