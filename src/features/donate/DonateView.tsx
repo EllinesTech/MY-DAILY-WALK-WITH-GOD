@@ -97,18 +97,23 @@ export function DonateView({ t }: Props) {
           </span>
         </div>
         <p className="subtext" style={{ margin: '0 0 12px' }}>
-          {t.donatePaypalDesc ?? 'Send a one-time gift via PayPal to support this website.'}
+          {t.donatePaypalDesc ?? 'International donors — send directly to this PayPal email'}
         </p>
-        <a
-          href="https://paypal.me/mwangimelijah"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="primary-button"
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
-        >
-          {t.donateSendViaPaypal ?? 'Send via PayPal'}
-          <ExternalLink size={13} />
-        </a>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <code
+            style={{
+              fontSize: '1.05rem',
+              fontWeight: 600,
+              letterSpacing: '0.03em',
+              background: 'var(--surface-alt, rgba(128,128,128,0.12))',
+              borderRadius: '6px',
+              padding: '4px 10px',
+            }}
+          >
+            mwangimelijah@gmail.com
+          </code>
+          <CopyButton value="mwangimelijah@gmail.com" label="PayPal email" />
+        </div>
       </div>
 
       {/* M-Pesa */}
