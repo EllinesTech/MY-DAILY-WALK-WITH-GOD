@@ -48,7 +48,6 @@ describe('canonical STORAGE_KEYS list', () => {
     expect(STORAGE_KEYS.planProgress).toBe('daily-walk-plan-progress')
     expect(STORAGE_KEYS.academyProgress).toBe('daily-walk-academy-progress')
     expect(STORAGE_KEYS.devotionProgress).toBe('daily-walk-devotion-progress')
-    expect(STORAGE_KEYS.devotionNotes).toBe('daily-walk-devotion-notes')
     // Reader + appearance + install prefs
     expect(STORAGE_KEYS.bibleVersion).toBe('bible-version')
     expect(STORAGE_KEYS.bibleFontSize).toBe('bible-font-size')

@@ -3,6 +3,8 @@
 **Product owner:** Ellines Tech  
 **Last updated:** November 2025
 
+> **Historical pre-build notes** — This document was written before the app was built. All phases are now complete. See `KIRO-PRODUCT-MATURITY-REPORT.md` for the current implementation status and test results.
+
 Status: ✅ Done | 🔄 In progress | 🔲 Not started | ⚠️ Partial / blocked
 
 ---

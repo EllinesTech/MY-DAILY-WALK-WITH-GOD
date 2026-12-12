@@ -193,6 +193,16 @@ Beyond those two inline markers, native-speaker Kiswahili review is recommended 
 
 - **Features shipped:** complete Bible reader with 11 public-domain translations (KJV/WEB/ASV/BBE/DARBY/YLT/GNV/DRA/RV1885/BSB/LSV), navigation, verse bookmarks, chapter notes, verse highlights, TTS listen, last-read resume; 365-day devotion plan with streaks and notes; Daily Verse; full-text Bible search; four reading plans (7/30/90/365-day) with progress; Bible Academy (3 courses, 13 lessons, quizzes with completion tracking); hymns library with favourites and font controls; Prayer Centre (20 topics, Kiswahili/English toggle) plus Prayer History CRUD/filters/stats; journal; bookmarks manager; real Home progress dashboard; settings with appearance/language/font-size plus full backup export & import; EN/SW localization end to end; dark/light theme.
 - **Test totals:** `npx vitest run` → **18 test files / 130 tests, all passing** (33 pre-mission → 64 after Phase 1 → 86 after Phase 2 → 89 after Phase 4 UX hardening → 113 after Phase 5 → 130 after Phase 6). Coverage now includes i18n parity, plans/academy/devotion structural completeness, storage defensiveness, backup key coverage, route coverage and placeholder scanning.
+
+### Additional runs (post-Phase 6)
+
+| Commit | Description |
+|---|---|
+| `c75a754` | i18n sweep: install banner title, academy submit/next/finish labels, copyVerse/modernVersions/classicVersions wired |
+| `4f0ab5a` | Confirmed-fixes run: leap-year clamp, bookmark verse-scoped delete, devotion save key, corrupt lang fallback, Bible context menu label |
+| `60461f2` | Baseline for final cleanup run (153 tests / 21 files) |
+| *(fix-run-d)* | Dead-code removal (`useTTS`, `situations.ts`, `content/index.ts`, unused `loadDevotionNotes`/`saveDevotionNote`, dead i18n key `bookmarkedAlert`); new tests: SearchView behaviour, HymnsView filtering/favourites, PlansView view logic, AcademyView quiz flow, DevotionView SW rendering — **26 test files / 190 tests, all passing** |
+
 - **Build status:** `npx tsc -b` exit 0; `npm run build` succeeds (Vite 6 + vite-plugin-pwa generateSW, autoUpdate registration).
 - **PWA / install status:** installable on Android/Chrome via `beforeinstallprompt` banner and on iOS via Share → Add to Home Screen; manifest is `name: Ellines Bible`, `short_name: Ellines`, standalone display, theme/background `#11131a`, PNG (any + maskable) and SVG (any) icons at 192/512 plus an Apple touch icon. Install-banner dismissal persists and is included in backups.
 - **Offline behavior:** the service worker precaches the app shell (21 entries ≈ 8.4 MiB: HTML, CSS, app JS, icons); each Bible translation chunk is fetched on demand and then served from the `bible-version-chunks` CacheFirst cache, so any translation the user has opened keeps reading offline; other runtime assets refresh via StaleWhileRevalidate under `asset-runtime`. No Bible version is precached eagerly.

@@ -18,7 +18,6 @@ export const STORAGE_KEYS = {
   prayerRequests: 'daily-walk-prayer-requests',
   quickSaves: 'daily-walk-quick-saves',
   devotionProgress: 'daily-walk-devotion-progress',
-  devotionNotes: 'daily-walk-devotion-notes',
   planProgress: 'daily-walk-plan-progress',
   academyProgress: 'daily-walk-academy-progress',
   theme: 'daily-walk-theme',
@@ -209,7 +208,6 @@ export function computePrayerStats(requests: PrayerRequest[]): PrayerStats {
 // ─── Devotion progress ────────────────────────────────────────────────────────
 
 const DEVOTION_PROGRESS_KEY = STORAGE_KEYS.devotionProgress;
-const DEVOTION_NOTES_KEY = STORAGE_KEYS.devotionNotes;
 
 export interface DevotionProgress {
   completedDays: number[];
@@ -267,23 +265,6 @@ export function markDevotionComplete(dayNumber: number): void {
 
   // Notify any mounted views (same tab) that progress changed.
   window.dispatchEvent(new Event('devotion-progress-changed'));
-}
-
-export function loadDevotionNotes(): Record<number, string> {
-  try {
-    const parsed = JSON.parse(
-      localStorage.getItem(DEVOTION_NOTES_KEY) ?? '{}'
-    ) as Record<number, string>;
-    return parsed && typeof parsed === 'object' ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-export function saveDevotionNote(dayNumber: number, note: string): void {
-  const notes = loadDevotionNotes();
-  notes[dayNumber] = note;
-  try { localStorage.setItem(DEVOTION_NOTES_KEY, JSON.stringify(notes)); } catch { /* ignore */ }
 }
 
 // ─── Reading plan progress (Plans + Home dashboard) ──────────────────────────

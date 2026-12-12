@@ -1,70 +1,108 @@
-# MY DAILY WALK WITH GOD
+# Ellines Bible
 
 **Read His Word. Sing His Praise. Pray Without Ceasing. Grow Every Day.**
 
-A local-first, installable web app foundation built with React, TypeScript, Vite and PWA support.
+A fully offline-capable, installable Bible app built with React, TypeScript, Vite and a PWA service worker. Available in English and Kiswahili.
 
-## 1. Requirements
+---
+
+## Features
+
+| Section | What it does |
+|---|---|
+| **Home** | Live date, Today's Verse (randomised per session), devotion/plan/academy progress dashboard |
+| **Daily Devotion** | 365 daily entries with EN/SW title, reflection, practical application, prayer and reflection questions; streak tracking |
+| **Holy Bible** | 11 public-domain translations (KJV, WEB, ASV, BBE, DARBY, YLT, GNV, DRA, RV1885, BSB, LSV); verse bookmarks, chapter notes, verse highlights, TTS listen, last-read resume |
+| **Bible Search** | Full-text search across any translation, 200-result cap, result-click navigates to chapter |
+| **Reading Plans** | 4 plans (7 / 30 / 90 / 365-day) with per-chapter progress tracking |
+| **Bible Academy** | 3 courses, 16 lessons, graded quizzes with explanations and completion tracking |
+| **Hymns & Worship** | 80 hymns with category filter, full-text search, font-size controls, favourites |
+| **Prayer Centre** | 20 fully authored EN/SW topics with scripture, reflection and hymn; personal prayer textarea; prayer history CRUD with stats |
+| **My Journal** | Private local journal with entries list |
+| **Bookmarks & Notes** | Verse/chapter bookmarks, saved items (verses, devotions, hymns), chapter notes |
+| **Settings** | Dark/light theme, EN/SW language toggle, font size, full backup export & import (JSON) |
+
+---
+
+## Requirements
 
 - Node.js 20.19+ or 22.12+
 - npm
-- A modern browser
+- A modern browser (Chrome, Edge, Firefox, Safari)
 
-## 2. Start on Kali Linux
+---
 
-Open a terminal and run:
+## Development
 
 ```bash
-mkdir -p ~/Projects
-cd ~/Projects
-# Extract the supplied ZIP here, so the folder is:
-# ~/Projects/MY-DAILY-WALK-WITH-GOD
-
-cd ~/Projects/MY-DAILY-WALK-WITH-GOD
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally `http://localhost:5173`).
+The dev server starts at `http://localhost:5173`. Note: the service worker does **not** register in dev mode — test offline behaviour with the production build.
 
-## 3. Production build
+---
+
+## Production build
 
 ```bash
-npm run build
-npm run preview
+npm run build      # outputs to dist/
+npm run preview    # serves dist/ locally to verify offline behaviour
 ```
 
-The production files are written to `dist/`.
+Verify PWA artefacts are present:
 
-## 4. Current foundation
+```bash
+ls dist/sw.js dist/manifest.webmanifest
+```
 
-- Responsive dashboard and navigation
-- Daily devotion sample with reflection and prayer
-- Bible book index starter (not yet a complete Bible text)
-- Hymn catalogue starter (metadata only; verify public-domain status before publishing texts/audio)
-- Prayer topic centre with local saving
-- Private local journal
-- Bookmarks for selected items
-- PWA manifest and service-worker generation
-- Dark/light appearance toggle
+---
 
-## 5. Important content and privacy notes
+## Tests
 
-This is the first working foundation, not the finished product. Bible translations, commentaries, maps, audio and hymn texts must be sourced with verified distribution rights. Scripture text is intentionally not bundled yet.
+```bash
+npx vitest run          # single-run, all tests
+npx vitest              # watch mode
+```
 
-Prayer entries and journal notes are stored in this browser's local storage on this device. They are not encrypted or synced yet. Do not use a shared/public browser for sensitive entries. Export, encryption, database migrations and optional sync are planned before a production release.
+190 tests across 26 files covering: i18n key parity, devotion data completeness (365 entries, EN + SW fields), Bible Academy structure, reading plan integrity, storage defensiveness, route coverage, placeholder scanning, backup completeness, search behaviour, hymns filtering, plans view logic, academy quiz flow, and devotion Kiswahili rendering.
 
-## 6. Project roadmap
+---
 
-1. Connect a legally distributable Simple English Bible translation.
-2. Build chapter/verse reading, search, bookmarks, highlights and notes.
-3. Add the 365-day devotional edition and import the supplied Daily Hymns & Prayer Book.
-4. Add prayer history, answered-prayer tracking and export/backup.
-5. Add Bible Academy, reading plans, family resources and special-occasion guides.
-6. Add licensed offline audio and an AI study companion with source citations.
-7. Add encrypted optional sync, accessibility/language improvements and automated tests.
-8. Package desktop builds with Tauri and mobile builds with Capacitor; signing and store publication are separate release steps.
+## Install as an app (PWA)
 
-## 7. Annual editions
+**Android / Chrome / Edge:**  
+A banner appears at the bottom of the screen. Tap **Install Ellines Bible** and follow the prompt.
 
-Keep annual devotional content in versioned content packs (for example `2026`, `2027`). Never overwrite previous editions or personal records when a new year is released.
+**iOS / Safari:**  
+Tap the Share icon → **Add to Home Screen** → **Add**. The app then opens full-screen from your home screen.
+
+**Desktop (Chrome / Edge):**  
+Click the install icon in the address bar, or open the browser menu and choose **Install Ellines Bible**.
+
+Once installed, the app works fully offline. Each Bible translation is cached on first use and served from the local cache on return visits.
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| UI | React 18, TypeScript, CSS custom properties |
+| Build | Vite 6 |
+| PWA | vite-plugin-pwa (Workbox generateSW) |
+| Tests | Vitest + React Testing Library |
+| Scripture data | Public-domain JSON (thiagobodruk/bible) — KJV, WEB, ASV, BBE, DARBY, YLT, GNV, DRA, RV1885, BSB, LSV |
+| Storage | localStorage (all user data) with JSON export/import |
+
+---
+
+## Privacy
+
+All prayer entries, journal notes and reading progress are stored in this browser's local storage on this device only. Nothing is transmitted to any server. Use **Settings → Export data** to back up your data as a JSON file and **Import data** to restore it on another device or browser.
+
+---
+
+## Kiswahili content notes
+
+Two hymn lines in `src/data/prayers/existingTopics.ts` are marked `TODO: native review` — a native Kiswahili speaker should verify the phrasing before a public release targeting Kiswahili-first users. The rest of the SW interface translation layer and prayer/hymn content is structurally validated (key parity, non-empty values) but has not been read by a native speaker.
